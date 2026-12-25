@@ -243,9 +243,13 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .bars i::after{content:"";height:var(--h);min-height:6px;background:#a9d8f2;border-radius:10px 10px 4px 4px}.bars i.now::after{background:linear-gradient(#ff8a00,#ff2e88)}
 .box .cmp{font-size:22px;font-weight:800;color:var(--violet);margin:2px 0}.box.sc{overflow-y:auto;max-height:100%;padding-block:10px 18px}.box.sc>#wl img{width:70px}.box.sc .stars{width:150px!important}.box.sc h2{font-size:32px}.box.sc p{margin-bottom:4px;font-size:18px}
 #who{min-height:100%;background:linear-gradient(160deg,#ff2e88,#ff8a00 55%,#ffd60a);padding:20px max(16px,4vw) 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
-#who:has(.start){padding:0;justify-content:center}.start{flex:1;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:18px 6px}.start>span{flex-basis:auto}
-.start .logo{flex:0 0 100%;font-size:clamp(52px,13vw,96px);font-weight:800;line-height:1.3;color:#fff;-webkit-text-stroke:11px var(--violet);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #4a12ad)}
-.start i{width:min(40vw,190px);aspect-ratio:600/930;background:var(--p) 0 0/300% 100%;animation:wave 1.3s steps(1) infinite}.start .big{font-size:clamp(24px,6vw,32px);padding:16px 40px;margin:0 20vw;white-space:nowrap;animation:bob 1.8s ease-in-out infinite}
+#who:has(.start){padding:0;justify-content:center}.start{flex:1;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,26px);padding:16px}
+.start .logo{font-size:min(clamp(52px,13vw,104px),19vh);font-weight:800;line-height:1.3;color:#fff;-webkit-text-stroke:11px var(--violet);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #4a12ad);white-space:nowrap}
+.pals{display:flex;justify-content:center;gap:clamp(4px,3vw,40px)}.pals i{height:clamp(130px,36vh,300px);aspect-ratio:600/930;background:var(--p) 0 0/300% 100%;animation:wave 1.3s steps(1) infinite;filter:drop-shadow(0 12px 8px #7a1a0040)}.pals i:last-child{animation-delay:-.6s}
+.go{position:relative;display:flex;align-items:center;gap:14px;margin-top:6px;padding:10px 34px 10px 12px;border-radius:99px;border:5px solid #fff;color:#fff;font-weight:800;font-size:clamp(25px,6.4vw,36px);line-height:1.2;white-space:nowrap;background:linear-gradient(#ff6ab0,#f0267f 48%,#c8128f);box-shadow:0 8px 0 #8a0f6b,0 18px 26px #7a1a0059,inset 0 3px 0 #ffffff8c;text-shadow:0 2px 3px #6b0a4d99;animation:beat 1.7s ease-in-out infinite}[dir=rtl] .go{padding:10px 12px 10px 34px}[dir=rtl] .go svg{transform:scaleX(-1)}
+.go svg{width:clamp(48px,12vw,62px);height:clamp(48px,12vw,62px);flex:none;filter:drop-shadow(0 3px 2px #6b0a4d66)}.go:active{transform:translateY(6px);animation:none;box-shadow:0 2px 0 #8a0f6b,inset 0 3px 0 #ffffff8c}
+.go::before{content:"";position:absolute;inset:-5px;border-radius:99px;border:4px solid #fff;animation:ring 1.7s ease-out infinite}.go::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(105deg,#fff0 42%,#ffffffa6 50%,#fff0 58%) 0 0/260% 100%;animation:shine 3.4s linear infinite;pointer-events:none}
+@keyframes beat{50%{transform:scale(1.05)}}@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.16,1.42);opacity:0}}@keyframes shine{0%{background-position:130% 0}55%,100%{background-position:-60% 0}}
 #who h2{color:#fff;font-size:clamp(34px,8vw,52px);-webkit-text-stroke:8px var(--violet);paint-order:stroke fill}
 .kids{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:100%;max-width:820px}
 .kidc{width:140px}.kidc>button:first-child{width:100%;font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
@@ -343,7 +347,7 @@ const T={
   setupHow:['Choose all the audio files together. They are saved on this device only.','تمام آڈیو فائلیں ایک ساتھ چنیں۔ یہ صرف اسی ڈیوائس پر محفوظ ہوں گی۔','اختر كل الملفات الصوتية معاً. تُحفظ على هذا الجهاز فقط.'],
   pickAll:['Choose the files','فائلیں چنیں','اختر الملفات'],match:['Is each file next to the right name?','کیا ہر فائل صحیح نام کے ساتھ ہے؟','هل كل ملف بجانب الاسم الصحيح؟'],skip:['Don’t use','استعمال نہ کریں','لا تستخدمه'],
   saveAll:['Save','محفوظ کریں','احفظ'],saving:['Saving the voices… {n}','آوازیں محفوظ ہو رہی ہیں… {n}','جارٍ حفظ الأصوات… {n}'],ready:['The voices are ready!','آوازیں تیار ہیں!','الأصوات جاهزة!'],twice:['Two files have the same name chosen.','دو فائلوں کے لیے ایک ہی نام چنا گیا ہے۔','اخترت الاسم نفسه لملفين.'],
-  enter:['Tap to start','شروع کرنے کے لیے چھوئیں','المس للبدء'],welcome:['Welcome to Noor Nagar!','نور نگر میں خوش آمدید!','أهلاً بك في نور نگر!'],
+  enter:['Tap to start','شروع کریں','ابدأ'],welcome:['Welcome to Noor Nagar houses!','نور نگر کے گھروں میں خوش آمدید!','أهلاً بك في بيوت نور نگر!'],startSay:['Welcome to Noor Nagar! Tap to start.','نور نگر میں خوش آمدید! شروع کرنے کے لیے چھوئیں۔','أهلاً بك في نور نگر! المس للبدء.'],
   enterName:['Welcome to Noor Nagar! Enter your name, and choose boy or girl.','نور نگر میں خوش آمدید! اپنا نام لکھیں، اور لڑکا یا لڑکی چنیں۔','أهلاً بك في نور نگر! اكتب اسمك، واختر ولد أو بنت.'],
   toNight:['Show the night','رات دکھائیں','أظهر الليل'],toDay:['Show the day','دن دکھائیں','أظهر النهار'],
   pairs:['Find the pairs!','جوڑے ڈھونڈیں!','ابحث عن الأزواج!'],card:['Hidden card','چھپا ہوا کارڈ','بطاقة مخفية'],
@@ -367,7 +371,7 @@ let ac;
 const tone=(f,at=0,len=.14,type='triangle',to=f)=>{if(!sound)return;try{audio();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+len);g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch{}};
 const good=()=>{tone(520,0,.12);tone(780,.09,.2)}, bad=()=>tone(210,0,.2,'sine',150), popS=()=>tone(700,0,.09,'square',120);
 // Every phrase is a recorded clip in voice-en.json, voice-ur.json or voice-ar.json, so all devices can speak it.
-// English: Piper voice "Cori" (public domain). Urdu: Piper voice "Fasih" (MIT). Arabic: Piper voice "Dii" by OpenVoiceOS and TigreGotico (CC BY-NC-SA 4.0, so only while the game is free).
+// English and Urdu: Kokoro (Apache 2.0). Arabic: Piper voice "Dii" by OpenVoiceOS and TigreGotico (CC BY-NC-SA 4.0, so only while the game is free).
 // Only a child's own name is said by the device's voice, because no clip can know it.
 const clips={};let talking=null,gen=0,pend=0,guard=null;
 const loadClips=(l)=>clips[l]??=fetch(`voice-${l}.json`).then((x)=>x.ok?x.json():Promise.reject()).catch(()=>{delete clips[l];return {}});
@@ -383,9 +387,7 @@ const nap=(ms)=>new Promise((ok)=>setTimeout(ok,ms));
 async function clip(text,l,live){
   try{
     const c=(await loadClips(l))[text];if(!c||!live())return !!c;
-    const x=audio(), buf=await x.decodeAudioData(Uint8Array.from(atob(c),(y)=>y.charCodeAt(0)).buffer);if(!live()||!sound)return true;
-    const n=x.createBufferSource();n.buffer=buf;n.connect(x.destination);talking=n;
-    await Promise.race([new Promise((ok)=>{n.onended=ok;n.start()}),nap(buf.duration*1000+400)]);return true;
+    return playData(c,live);
   }catch{return false}
 }
 /** Says text with a voice that is on this device, so a name is never sent anywhere. Answers false if there is none. */
@@ -401,18 +403,27 @@ async function say(text,l=lang,first=false){
   if(!text)return hush();text=String(text);
   if(guard&&!first){const p=++pend,g=gen;await guard;if(p!==pend||g!==gen)return}else hush();
   if(!sound)return;const g=gen, job=clip(text,l,()=>g===gen);
-  if(first){const mine_=guard=Promise.race([job,nap(4500)]).then(()=>{if(guard===mine_)guard=null})}
+  if(first){const mine_=guard=Promise.race([job,nap(6000)]).then(()=>nap(1000)).then(()=>{if(guard===mine_)guard=null})}
   return job;
 }
-/** "Welcome Ali to Noor Nagar". English uses one voice for the whole line. Urdu and Arabic say the name, then the welcome. */
+/** "Welcome Ali, to Noor Nagar houses!" Common names are recorded in the game's own voice, one small file per first letter. Other names use the device's voice, if it has one. */
+const plain=(x)=>x.trim().split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670'’`-]/g,'');
+const NAMED={};
+const nameClips=(n,l)=>{const k=/^[a-z]/.test(n)?n[0]:'x';return NAMED[l+k]??=fetch(`names/${l}-${k}.json`).then((x)=>x.ok?x.json():{}).catch(()=>({}))};
+async function playData(c,live){
+  try{const x=audio(), buf=await x.decodeAudioData(Uint8Array.from(atob(c),(y)=>y.charCodeAt(0)).buffer);if(!live()||!sound)return true;
+    const n=x.createBufferSource();n.buffer=buf;n.connect(x.destination);talking=n;await Promise.race([new Promise((ok)=>{n.onended=ok;n.start()}),nap(buf.duration*1000+400)]);return true;
+  }catch{return false}
+}
 function welcome(){
-  hush();if(!sound||!kid)return;const g=gen, live=()=>g===gen, l=lang;
+  hush();if(!sound||!kid)return;const g=gen, live=()=>g===gen, l=lang, n=plain(kid.name);
   const job=(async()=>{
+    if(l!=='ar'){let c=(await nameClips(n,l))[n];if(typeof c==='string'&&c.length<40)c=(await nameClips(c,l))[c];if(!live())return;if(c&&await playData(c,live))return}
     const latin=/^[\x00-\u024f\s]+$/.test(kid.name);
-    if(l==='en'&&latin&&await device(`Welcome ${kid.name}, to Noor Nuhgurr!`,'en'))return;
+    if(l==='en'&&latin&&await device(`Welcome, ${kid.name}!`,'en')){if(live())await clip(T.welcome[0],l,live);return}
     if(!live())return;if(l!=='en')await device(kid.name,latin?'en':l);if(live())await clip(T.welcome[LANGS.indexOf(l)],l,live);
   })();
-  const mine_=guard=Promise.race([job,nap(9000)]).then(()=>{if(guard===mine_)guard=null});
+  const mine_=guard=Promise.race([job,nap(10000)]).then(()=>nap(1000)).then(()=>{if(guard===mine_)guard=null});
 }
 try{window.speechSynthesis?.getVoices()}catch{}
 
@@ -435,7 +446,7 @@ const WUDU=[
  ['Say Bismillah','بسم اللہ پڑھیں','قل: بسم الله','mouth'],['Wash hands','ہاتھ دھوئیں','اغسل يديك','hands'],['Rinse mouth','کلی کریں','تمضمض','mouth'],
  ['Rinse nose','ناک میں پانی ڈالیں','استنشق','nose'],['Wash face','چہرہ دھوئیں','اغسل وجهك','face'],['Wash arms to the elbows','کہنیوں تک بازو دھوئیں','اغسل ذراعيك إلى المرفقين','arms'],
  ['Wipe head','سر کا مسح کریں','امسح رأسك','head'],['Wipe ears','کانوں کا مسح کریں','امسح أذنيك','ears'],['Wash feet to the ankles','ٹخنوں تک پاؤں دھوئیں','اغسل قدميك إلى الكعبين','feet']];
-const SPOT={mouth:[[100,96]],nose:[[100,82]],face:[[100,76]],hands:[[40,196],[160,196]],arms:[[50,166],[150,166]],head:[[100,34]],ears:[[55,78],[145,78]],feet:[[80,284],[120,284]]};
+const SPOT={mouth:[[100,112]],nose:[[100,101]],face:[[100,92]],hands:[[52,214],[148,214]],arms:[[60,186],[140,186]],head:[[100,42]],ears:[[52,93],[148,93]],feet:[[84,293],[116,293]]};
 // Letter, its English name, its Arabic name (also shown in Urdu), and a look-alike or sound-alike group.
 const ABC=[['ا','Alif','ألف'],['ب','Baa','باء'],['ت','Taa','تاء','t'],['ث','Thaa','ثاء','s'],['ج','Jeem','جيم'],['ح','Haa (from the throat)','حاء','h'],['خ','Khaa','خاء'],['د','Daal','دال','d'],['ذ','Dhaal','ذال','z'],['ر','Raa','راء'],['ز','Zaay','زاي','z'],['س','Seen','سين','s'],['ش','Sheen','شين'],['ص','Saad','صاد','s'],['ض','Daad','ضاد','d'],['ط','Taa (heavy)','طاء','t'],['ظ','Zaa (heavy)','ظاء','z'],['ع','Ayn','عين'],['غ','Ghayn','غين'],['ف','Faa','فاء'],['ق','Qaaf','قاف','k'],['ك','Kaaf','كاف','k'],['ل','Laam','لام'],['م','Meem','ميم'],['ن','Noon','نون'],['ه','Haa (light)','هاء','h'],['و','Waaw','واو'],['ي','Yaa','ياء']];
 const EASY='ابتجدرسفلمنو';
@@ -481,7 +492,7 @@ function addKid(greet=false){
   say(t(greet===true?'enterName':'kidName'));
   p.querySelector('form').onsubmit=(e)=>{
     e.preventDefault();const name=$('kn').value.trim();if(!name){shake($('kn'));$('kn').focus();return}if(!hero){shake(p.querySelector('.heroes'));p.querySelector('.heroes').scrollIntoView({block:'center'});return}
-    const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town();
+    const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town(false);welcome();say(t('hello'));
   };
 }
 function scoresOf(k){
@@ -496,7 +507,7 @@ function scoresOf(k){
 const bestKey=(g,l)=>g==='deeds'?'best'+l:`${g}-best${l}`;
 
 const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${x}</a>`;
-const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Piper “Fasih”, MIT. English voice: Piper “Cori”, public domain. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
+const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
 // ---- Day and night
 /** Rough places for common time zones, so sunset is close to the real one without asking for a location. */
 const PLACES={'Australia/Sydney':[-34,151],'Australia/Brisbane':[-27.5,153],'Australia/Melbourne':[-38,145],'Australia/Perth':[-32,116],'Australia/Adelaide':[-35,139],'Australia/Hobart':[-43,147],'Australia/Darwin':[-12,131],'Pacific/Auckland':[-37,175],'Asia/Karachi':[28,69],'Asia/Kolkata':[23,79],'Asia/Calcutta':[23,79],'Asia/Dhaka':[24,90],'Asia/Kabul':[34,69],'Asia/Dubai':[25,55],'Asia/Riyadh':[24,44],'Asia/Qatar':[25,51],'Asia/Kuwait':[29,48],'Asia/Istanbul':[41,29],'Europe/Istanbul':[41,29],'Africa/Cairo':[30,31],'Asia/Kuala_Lumpur':[3,102],'Asia/Singapore':[1,104],'Asia/Jakarta':[-6,107],'Europe/London':[52,0],'Europe/Paris':[49,2],'Europe/Berlin':[52,13],'America/New_York':[41,-74],'America/Toronto':[44,-79],'America/Chicago':[42,-88],'America/Los_Angeles':[34,-118]};
@@ -626,7 +637,7 @@ function finish(extra='',more=''){
     stars[game+level]=1;mine.set('stars',stars);
     $('wl').innerHTML=lantern(true,GAMES[game].c);$('wt').textContent=t('win');$('wp').textContent=t('won');$('wp').insertAdjacentHTML('beforeend',extra);$('wx').innerHTML=more;$('win').firstElementChild.classList.toggle('sc',!!more);$('more').textContent=t('more');$('back').textContent=t('home');
     $('win').hidden=false;$('more').focus();[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
-    say(T.win[lang==='ur'?1:2],lang==='ur'?'ur':'ar',true);say(t('won'));confetti();
+    say(t('win'),lang,true);say(t('won'));confetti();
   },700);
 }
 function confetti(){
@@ -1145,8 +1156,11 @@ function dua(r){
   list();loadTapes().then(()=>{if(TAPED.every((d)=>tapes.has(key(d))))st.querySelector('[data-setup]')?.remove()});
 }
 { // Phones allow no sound before the first touch, so the game begins with one.
-  const p=page(`<button class="start" id="start"><span class="logo">${t('name')}</span><i style="--p:url(${pic(kid&&isGirl()?'wave-girl':'wave-boy')})" aria-hidden="true"></i>${kid?'':`<i style="--p:url(${pic('wave-girl')})" aria-hidden="true"></i>`}<span class="big">${t('enter')}</span></button>`);
-  loadClips(lang);p.onclick=()=>{p.onclick=null;good();if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
+  const p=page(`<div class="start"><span class="logo">${t('name')}</span><div class="pals" aria-hidden="true"><i style="--p:url(${pic('wave-boy')})"></i><i style="--p:url(${pic('wave-girl')})"></i></div><button class="go" id="start"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd60a"/><path d="M15 11.5q0-2.500 2.300-1.300l12.200 8q2 1.800 0 3.600l-12.200 8q-2.300 1.200-2.300-1.300z" fill="#7a2ff2"/></svg><span>${t('enter')}</span></button></div>`);
+  loadClips(lang);const hi=()=>say(t('startSay'));
+  // Some browsers allow sound at once. Others wait for a touch, so touching anywhere but the button says it too.
+  try{const x=audio();setTimeout(()=>{if(x.state==='running'&&$('start'))hi()},500)}catch{}
+  p.onclick=(e)=>{if(!e.target.closest('#start'))return hi();p.onclick=null;good();if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
 }
 }
 </script>

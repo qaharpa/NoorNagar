@@ -16,8 +16,8 @@ This game must stay free and without ads, because some of the parts below may no
 - **Quran text**: IndoPak text of the King Fahd Quran Printing Complex, through github.com/fawazahmed0/quran-api.
 - **Quran font** (`fonts/quran.woff2`): Digital Khatt IndoPak by Amine Anane and Tarteel, SIL Open Font License 1.1 (licence text in `fonts/OFL.txt`). Changed only to a web format.
 - **Arabic voice** (`voice-ar.json`): "Dii" by OpenVoiceOS and TigreGotico, CC BY-NC-SA 4.0. The clips are shared under the same licence.
-- **English voice** (`voice-en.json`): Piper "Cori", public domain recordings.
-- **Urdu voice** (`voice-ur.json`): Piper "Fasih", MIT.
+- **English voice** (`voice-en.json`): Kokoro, Apache 2.0.
+- **Urdu voice** (`voice-ur.json`): Kokoro, Apache 2.0.
 - **Moon** (`img/fullmoon.webp`): map by Ruslan Kabatsayev for Stellarium, from NASA LROC data, CC BY-SA 4.0. Changed: projected to a disc and brightened. Shared under the same licence.
 - **Stars** (`img/milky.webp`): NASA star map, through CesiumJS (Apache 2.0). Changed: cropped, turned and brightened.
 - **Fonts**: Baloo Bhaijaan 2, SIL Open Font License, loaded from Google Fonts.
