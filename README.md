@@ -14,6 +14,7 @@ This game must stay free and without ads, because some of the parts below may no
 
 - **Quran recitation** (`audio/`): Mishary Alafasy, from EveryAyah.com, for personal and educational use. The reciter keeps the copyright.
 - **Quran text**: IndoPak text of the King Fahd Quran Printing Complex, through github.com/fawazahmed0/quran-api.
+- **Word timings** (in `index.html`): quran-align by Collin Fair, CC BY 4.0. Changed: only the ayahs in the game, start times only.
 - **Quran font** (`fonts/quran.woff2`): Digital Khatt IndoPak by Amine Anane and Tarteel, SIL Open Font License 1.1 (licence text in `fonts/OFL.txt`). Changed only to a web format.
 - **Arabic voice** (`voice-ar.json`): "Dii" by OpenVoiceOS and TigreGotico, CC BY-NC-SA 4.0. The clips are shared under the same licence.
 - **English voice** (`voice-en.json`): Kokoro, Apache 2.0.
