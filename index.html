@@ -9,8 +9,9 @@
 <meta property="og:title" content="Noor Nagar"><meta property="og:description" content="Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts."><meta property="og:type" content="website"><meta property="og:url" content="https://qaharpa.github.io/NoorNagar/"><meta property="og:image" content="https://qaharpa.github.io/NoorNagar/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Noor Nagar">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
 <style>
+@font-face{font-family:Quran;src:url(fonts/quran.woff2) format('woff2');font-display:block}
 :root{color-scheme:light;--ink:#2b1055;--pink:#ff2e88;--orange:#ff8a00;--yellow:#ffd60a;--green:#1fae4b;--teal:#00b8b0;--violet:#7a2ff2;--blue:#1687f5}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -80,9 +81,9 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 @keyframes turn{from{transform:rotate(-2.5deg) scale(1.08)}to{transform:rotate(3deg) translateX(-3%) scale(1.14)}}
 #twinkle{position:absolute;inset:0;width:100%;height:100%}
 #moon{position:absolute;top:92px;inset-inline-end:5vw;width:150px;height:150px}
-#moon::before{content:"";position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(#dfe8ffb0 0 14%,#b9ccff4d 24%,#8fa9ff1f 42%,#0000 68%);opacity:var(--full,1);animation:breathe 9s ease-in-out infinite}
+#moon::before{content:"";position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(#fff3cfd0 0 14%,#ffe9b566 21%,#d9d8ff2e 38%,#0000 68%);opacity:var(--full,1);animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.07)}}
-#moon canvas{position:relative;width:100%;height:100%;display:block}
+#moon canvas{filter:drop-shadow(0 0 10px #fff0c0aa);position:relative;width:100%;height:100%;display:block}
 .night #moon{display:none}
 #play.night::before{display:none}
 #play.night #heaven{--gy:78vh}
@@ -188,7 +189,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .tile.done{background:#fff3b0;border-color:var(--yellow)}
 /* older children */
 .steps{width:100%;max-width:760px;display:grid;gap:12px;align-self:start}.steps .page{padding:4px 18px 12px;min-height:84px;font-size:clamp(22px,5vw,32px);line-height:2.1;margin:0}.steps .page:empty{display:none}
-.steps .cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.steps .card{font:400 clamp(23px,5.6vw,31px)/2.1 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;padding:0 14px 10px;color:#1c0f45}
+.steps .cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.steps .card{font:400 clamp(23px,5.6vw,31px)/2.1 "Quran","Noto Naskh Arabic",serif;word-spacing:.12em;padding:0 14px 10px;color:#1c0f45}
 .ask4{width:100%;max-width:760px;display:grid;gap:18px;justify-items:center}.ask4 .cards{width:100%;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ask4 .card{font-size:clamp(20px,5vw,25px);min-height:78px;color:var(--ink)}
 .ask4.num .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.ask4.num .card{font-size:34px}
 .card.yes{background:linear-gradient(#d8ffd2,#9df08f)}
@@ -223,7 +224,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:560px;margin:auto}
 .two button{background:var(--c);color:#fff;border-radius:34px;border:6px solid #fff;padding:22px 10px;font-weight:800;font-size:clamp(24px,6vw,34px);animation:in .35s backwards}.two svg{display:block;width:62%;margin:0 auto 6px}
 .lamps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%}.lamps img{width:30px}
-.page{background:#fffbea;border:6px solid var(--yellow);border-radius:32px;width:100%;max-width:760px;margin:auto;padding:12px 20px 18px;text-align:center;font:400 clamp(27px,6.6vw,44px)/2.25 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;color:#1c0f45}
+.page{background:#fffbea;border:6px solid var(--yellow);border-radius:32px;width:100%;max-width:760px;margin:auto;padding:12px 20px 18px;text-align:center;font:400 clamp(27px,6.6vw,44px)/2.25 "Quran","Noto Naskh Arabic",serif;word-spacing:.12em;color:#1c0f45}
 .page .hide{color:#0000;background:#e4dcff;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .page.all{font-size:clamp(23px,5.4vw,34px);max-height:52vh;overflow-y:auto}.page.all span+span::before{content:" "}.page .now{background:#ffe27a;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .count{font:800 64px/1.1 "Baloo Bhaijaan 2",sans-serif;color:var(--pink);display:block}
@@ -240,6 +241,9 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .bars i::after{content:"";height:var(--h);min-height:6px;background:#a9d8f2;border-radius:10px 10px 4px 4px}.bars i.now::after{background:linear-gradient(#ff8a00,#ff2e88)}
 .box .cmp{font-size:22px;font-weight:800;color:var(--violet);margin:2px 0}.box.sc{overflow-y:auto;max-height:100%;padding-block:10px 18px}.box.sc>#wl img{width:70px}.box.sc .stars{width:150px!important}.box.sc h2{font-size:32px}.box.sc p{margin-bottom:4px;font-size:18px}
 #who{min-height:100%;background:linear-gradient(160deg,#ff2e88,#ff8a00 55%,#ffd60a);padding:20px max(16px,4vw) 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#who:has(.start){padding:0;justify-content:center}.start{flex:1;width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:18px 6px}.start>span{flex-basis:auto}
+.start .logo{flex:0 0 100%;font-size:clamp(52px,13vw,96px);font-weight:800;line-height:1.3;color:#fff;-webkit-text-stroke:11px var(--violet);paint-order:stroke fill;filter:drop-shadow(0 6px 0 #4a12ad)}
+.start i{width:min(40vw,190px);aspect-ratio:600/930;background:var(--p) 0 0/300% 100%;animation:wave 1.3s steps(1) infinite}.start .big{font-size:clamp(24px,6vw,32px);padding:16px 40px;margin:0 20vw;white-space:nowrap;animation:bob 1.8s ease-in-out infinite}
 #who h2{color:#fff;font-size:clamp(34px,8vw,52px);-webkit-text-stroke:8px var(--violet);paint-order:stroke fill}
 .kids{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:100%;max-width:820px}
 .kidc{width:140px}.kidc>button:first-child{width:100%;font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
@@ -261,6 +265,26 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .box div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.box .alt{background:#c9f5ff;box-shadow:0 6px 0 #5fc3e4}
 .bit{position:fixed!important;top:-20px;width:13px;height:18px;z-index:9;pointer-events:none;animation:fall 2.8s ease-in forwards}
 @media(max-width:640px){.wudu{grid-template-columns:1fr;gap:8px}.kid{max-height:34vh}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{font-size:17px;min-height:60px;padding:7px 8px}.easy .card{font-size:22px;min-height:78px}}
+/* ---- Phones: the whole town fits on one screen, even with the browser's bars showing. */
+@media(max-width:640px){
+#town{min-height:100vh;min-height:100dvh}
+header{padding:8px 10px 0;gap:6px;flex-direction:column}h1{font-size:clamp(30px,5.6vh,42px);-webkit-text-stroke-width:7px;line-height:1.1}
+.tools{gap:6px}.tools .seg{padding:2px}.tools .seg button,.tools .round{min-height:44px;min-width:42px;padding:0 11px;font-size:15px}.tools .round{padding:0;min-height:48px;min-width:48px}.tools .chip{min-height:48px;max-width:calc(100vw - 238px);padding-inline:4px 11px}.tools .chip .face{width:36px;height:36px}
+.lanterns{margin-top:5px;padding:0 6px}.lanterns::before{height:15px;border-width:3px}.lanterns img{width:auto;height:clamp(36px,7.4vh,58px);margin-top:6px}
+.greet{margin:0 10px -4px;justify-content:center}#hero{width:auto;height:clamp(70px,14.5vh,122px)}.hello{font-size:16px;padding:7px 14px;margin-bottom:22px;max-width:none;border-radius:18px}
+.street{flex:1 1 0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(116px,1fr));gap:5px 7px;padding:0 7px;margin:0;align-items:stretch}
+.house{display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.house>img:first-of-type{flex:1 1 0;min-height:0;max-height:154px;width:100%;object-fit:contain;object-position:50% 100%}
+.sign{flex:none;margin-top:-9px;font-size:clamp(12.5px,3.65vw,15px);line-height:1.12;padding:3px 3px;border-width:3px;border-radius:12px;min-height:40px;display:grid;place-items:center;overflow-wrap:anywhere}
+.house .won{width:22%}
+.ground{padding:0 12px 4px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px}.ground details{padding:0;margin:0}.ground details[open]{flex:1 0 100%;padding:4px 14px}.by{font-size:14px}.ground summary{font-size:15px}
+#moon{width:58px;height:58px;top:6px;inset-inline-end:8px}
+.bar{padding:6px 10px}.ask{margin-top:4px;min-height:52px;padding:5px 16px;font-size:18px}#stage{padding:8px 10px 12px}.night #stage{gap:8px}
+.songs{gap:7px}.night h3{font-size:16px;margin:0}.song{min-height:56px;padding:6px 10px;border-radius:16px;font-size:14.5px;line-height:1.15;gap:7px}.song svg{width:30px;height:30px}.song small{font-size:12px;margin:1px 0 0}
+.songs.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.songs:not(.trio){grid-template-columns:repeat(2,minmax(0,1fr))}.trio .song{text-align:center;justify-content:center;position:relative;min-height:54px;padding:5px;font-size:13.5px}.trio .song[data-setup]{grid-column:span 2}.trio .song .tick{position:absolute;top:-5px;inset-inline-end:-4px;width:20px;height:20px}
+.trio .song>span,.song>span{min-width:0;overflow-wrap:anywhere}
+#who:not(:has(.start)){padding:10px 12px 14px;gap:9px}#who h2{font-size:32px}#who .panel{padding:10px 14px}.picks{grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0 10px}.picks .face{width:44px;height:44px;border-width:3px}.heroes{margin:6px 0}.heroes button{width:104px;font-size:17px;border-radius:20px}.heroes i{height:84px}
+}
+@media(max-width:640px) and (max-height:600px){.song{min-height:44px!important;font-size:13px}.trio .song{min-height:40px!important}.song svg{width:24px;height:24px}.night h3{font-size:14px;line-height:1}.ask{min-height:42px}.songs{gap:5px}.night #stage{gap:5px}.street{grid-template-rows:repeat(2,minmax(108px,1fr))}.greet{margin-bottom:-8px}.heroes i{height:62px}}
 </style>
 <main id="play" hidden>
   <div class="bar"><button class="round" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1055" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><h2 id="gname"></h2><button class="round" id="again"><svg viewBox="0 0 24 24" fill="#2b1055"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="#2b1055" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
@@ -282,7 +306,7 @@ const T={
   by:['Developed by Muhammad Qasim','تیار کردہ: محمد قاسم','تطوير: محمد قاسم'],
   pt:['For parents','والدین کے لیے','للوالدين'],
   p1:['This is a first version. An Islamic teacher hasn’t checked it yet, so please go through it with your child. The wudu order is the one commonly taught in Sunni schools.','یہ پہلا ورژن ہے۔ ابھی کسی دینی استاد نے اس کا جائزہ نہیں لیا، اس لیے بچے کے ساتھ مل کر کھیلیں۔ وضو کی ترتیب وہ ہے جو عام طور پر اہلِ سنت کے مدارس میں سکھائی جاتی ہے۔','هذه نسخة أولى لم يراجعها معلّم شرعي بعد، فنرجو أن تتابعها مع طفلك. ترتيب الوضوء هو الشائع تعليمه في مدارس أهل السنة.'],
-  p2:['There are no ads or accounts. Names, lanterns and scores are saved only on this device. Urdu and Arabic are spoken by computer voices, which can sometimes say a word slightly wrong. They never read the Quran or duas. The Quran is recited by Mishary Alafasy, from EveryAyah.com, for personal and educational use.','اس میں نہ اشتہار ہیں نہ اکاؤنٹ۔ نام، لالٹینیں اور اسکور صرف اسی ڈیوائس پر محفوظ رہتے ہیں۔ اردو اور عربی آوازیں کمپیوٹر کی ہیں، اس لیے کبھی کوئی لفظ تھوڑا غلط ہو سکتا ہے۔ یہ قرآن یا دعائیں کبھی نہیں پڑھتیں۔ قرآن کی تلاوت مشاری العفاسی کی ہے (EveryAyah.com)، ذاتی اور تعلیمی استعمال کے لیے۔','لا إعلانات ولا حسابات. تُحفظ الأسماء والفوانيس والنتائج على هذا الجهاز فقط. الأصوات الأردية والعربية حاسوبية وقد تخطئ أحياناً في نطق كلمة، وهي لا تقرأ القرآن أو الأذكار أبداً. التلاوة بصوت مشاري العفاسي من EveryAyah.com للاستخدام الشخصي والتعليمي.'],
+  p2:['There are no ads or accounts. Names, lanterns and scores are saved only on this device. The speaking voices are computer voices, which can sometimes say a word slightly wrong. They never read the Quran or duas. The Quran is recited by Mishary Alafasy, from EveryAyah.com, for personal and educational use.','اس میں نہ اشتہار ہیں نہ اکاؤنٹ۔ نام، لالٹینیں اور اسکور صرف اسی ڈیوائس پر محفوظ رہتے ہیں۔ بولنے والی آوازیں کمپیوٹر کی ہیں، اس لیے کبھی کوئی لفظ تھوڑا غلط ہو سکتا ہے۔ یہ قرآن یا دعائیں کبھی نہیں پڑھتیں۔ قرآن کی تلاوت مشاری العفاسی کی ہے (EveryAyah.com)، ذاتی اور تعلیمی استعمال کے لیے۔','لا إعلانات ولا حسابات. تُحفظ الأسماء والفوانيس والنتائج على هذا الجهاز فقط. الأصوات المتحدثة حاسوبية وقد تخطئ أحياناً في نطق كلمة، وهي لا تقرأ القرآن أو الأذكار أبداً. التلاوة بصوت مشاري العفاسي من EveryAyah.com للاستخدام الشخصي والتعليمي.'],
   reset:['Clear this child’s lanterns and scores','اس بچے کی لالٹینیں اور اسکور صاف کریں','امسح فوانيس هذا الطفل ونتائجه'],
   home:['Back to town','واپس نگر','العودة إلى المدينة'],hear:['Hear it again','دوبارہ سنیں','اسمع مرة أخرى'],
   soundOn:['Turn sound on','آواز کھولیں','شغّل الصوت'],soundOff:['Turn sound off','آواز بند کریں','أوقف الصوت'],
@@ -317,6 +341,8 @@ const T={
   setupHow:['Choose all the audio files together. They are saved on this device only.','تمام آڈیو فائلیں ایک ساتھ چنیں۔ یہ صرف اسی ڈیوائس پر محفوظ ہوں گی۔','اختر كل الملفات الصوتية معاً. تُحفظ على هذا الجهاز فقط.'],
   pickAll:['Choose the files','فائلیں چنیں','اختر الملفات'],match:['Is each file next to the right name?','کیا ہر فائل صحیح نام کے ساتھ ہے؟','هل كل ملف بجانب الاسم الصحيح؟'],skip:['Don’t use','استعمال نہ کریں','لا تستخدمه'],
   saveAll:['Save','محفوظ کریں','احفظ'],saving:['Saving the voices… {n}','آوازیں محفوظ ہو رہی ہیں… {n}','جارٍ حفظ الأصوات… {n}'],ready:['The voices are ready!','آوازیں تیار ہیں!','الأصوات جاهزة!'],twice:['Two files have the same name chosen.','دو فائلوں کے لیے ایک ہی نام چنا گیا ہے۔','اخترت الاسم نفسه لملفين.'],
+  enter:['Tap to start','شروع کرنے کے لیے چھوئیں','المس للبدء'],welcome:['Welcome to Noor Nagar!','نور نگر میں خوش آمدید!','أهلاً بك في نور نگر!'],
+  enterName:['Welcome to Noor Nagar! Enter your name, and choose boy or girl.','نور نگر میں خوش آمدید! اپنا نام لکھیں، اور لڑکا یا لڑکی چنیں۔','أهلاً بك في نور نگر! اكتب اسمك، واختر ولد أو بنت.'],
   toNight:['Show the night','رات دکھائیں','أظهر الليل'],toDay:['Show the day','دن دکھائیں','أظهر النهار'],
   pairs:['Find the pairs!','جوڑے ڈھونڈیں!','ابحث عن الأزواج!'],card:['Hidden card','چھپا ہوا کارڈ','بطاقة مخفية'],
 };
@@ -336,29 +362,55 @@ const PAINT=['#ff2e88','#f56a00','#1687f5','#1a9e43','#7a2ff2','#e0263c','#00958
 
 // ---- Sound: short effects only, no music. Speech uses the device's own voices.
 let ac;
-const tone=(f,at=0,len=.14,type='triangle',to=f)=>{if(!sound)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+len);g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch{}};
+const tone=(f,at=0,len=.14,type='triangle',to=f)=>{if(!sound)return;try{audio();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+len);g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch{}};
 const good=()=>{tone(520,0,.12);tone(780,.09,.2)}, bad=()=>tone(210,0,.2,'sine',150), popS=()=>tone(700,0,.09,'square',120);
-// Urdu and Arabic are recorded clips in voice-ur.json and voice-ar.json, so every device can speak them. English uses the device's own voice.
-// Urdu: Piper voice "Fasih" (MIT). Arabic: Piper voice "Dii" by OpenVoiceOS and TigreGotico (CC BY-NC-SA 4.0, so only while the game is free).
-const clips={};let talking=null,talkId=0;
-const loadClips=(l)=>clips[l]??=fetch(`voice-${l}.json`).then((x)=>x.ok?x.json():{}).catch(()=>({}));
-const voice=(l)=>{try{return window.speechSynthesis?.getVoices().find((v)=>v.lang.toLowerCase().startsWith(l))}catch{}};
-const hush=()=>{talkId++;try{talking?.stop()}catch{}talking=null;try{window.speechSynthesis?.cancel()}catch{}};
-async function say(text,l=lang){
-  hush();if(!sound||!text)return;const id=talkId;text=String(text);
-  if(l!=='en'){
-    try{
-      const c=(await loadClips(l))[text];if(id!==talkId)return;
-      if(c){
-        ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();
-        const buf=await ac.decodeAudioData(Uint8Array.from(atob(c),(x)=>x.charCodeAt(0)).buffer);if(id!==talkId||!sound)return;
-        const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.start();talking=n;return;
-      }
-    }catch{}
-    if(id!==talkId)return;
-  }
-  const v=voice(l);if(!v)return;
-  try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)}catch{}
+// Every phrase is a recorded clip in voice-en.json, voice-ur.json or voice-ar.json, so all devices can speak it.
+// English: Piper voice "Cori" (public domain). Urdu: Piper voice "Fasih" (MIT). Arabic: Piper voice "Dii" by OpenVoiceOS and TigreGotico (CC BY-NC-SA 4.0, so only while the game is free).
+// Only a child's own name is said by the device's voice, because no clip can know it.
+const clips={};let talking=null,gen=0,pend=0,guard=null;
+const loadClips=(l)=>clips[l]??=fetch(`voice-${l}.json`).then((x)=>x.ok?x.json():Promise.reject()).catch(()=>{delete clips[l];return {}});
+const audio=()=>{ac??=new (window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
+/** iPhones mute this kind of sound with their silent switch unless the page says it is playing media. */
+const session=(x)=>{try{if(navigator.audioSession)navigator.audioSession.type=x}catch{}};session('playback');
+// Phones only allow sound after a touch, and stop it again after a call or a locked screen, so each touch wakes it.
+let woken=false;
+for(const e of ['pointerup','touchend','click','keydown'])addEventListener(e,()=>{try{const x=audio();if(!woken){woken=true;const n=x.createBufferSource();n.buffer=x.createBuffer(1,1,22050);n.connect(x.destination);n.start()}}catch{}},{capture:true,passive:true});
+const hush=()=>{gen++;pend++;guard=null;try{talking?.stop()}catch{}talking=null;try{window.speechSynthesis?.cancel()}catch{}};
+const nap=(ms)=>new Promise((ok)=>setTimeout(ok,ms));
+/** Plays one clip and waits for its end. */
+async function clip(text,l,live){
+  try{
+    const c=(await loadClips(l))[text];if(!c||!live())return !!c;
+    const x=audio(), buf=await x.decodeAudioData(Uint8Array.from(atob(c),(y)=>y.charCodeAt(0)).buffer);if(!live()||!sound)return true;
+    const n=x.createBufferSource();n.buffer=buf;n.connect(x.destination);talking=n;
+    await Promise.race([new Promise((ok)=>{n.onended=ok;n.start()}),nap(buf.duration*1000+400)]);return true;
+  }catch{return false}
+}
+/** Says text with a voice that is on this device, so a name is never sent anywhere. Answers false if there is none. */
+const device=(text,l)=>new Promise((ok)=>{
+  try{
+    const y=window.speechSynthesis, v=y?.getVoices().filter((z)=>z.localService&&z.lang.toLowerCase().startsWith(l));if(!v?.length)return ok(false);
+    const u=new SpeechSynthesisUtterance(text);u.voice=v.find((z)=>z.default)??v[0];u.lang=u.voice.lang;u.rate=.9;let began=false;
+    u.onstart=()=>began=true;u.onend=()=>ok(true);u.onerror=()=>ok(began);window.lastSaid=u;y.speak(u);setTimeout(()=>began||(y.cancel(),ok(false)),1500);setTimeout(()=>ok(began),6000);
+  }catch{ok(false)}
+});
+/** Speaks. With "first", whatever is asked for next waits politely until this has finished. */
+async function say(text,l=lang,first=false){
+  if(!text)return hush();text=String(text);
+  if(guard&&!first){const p=++pend,g=gen;await guard;if(p!==pend||g!==gen)return}else hush();
+  if(!sound)return;const g=gen, job=clip(text,l,()=>g===gen);
+  if(first){const mine_=guard=Promise.race([job,nap(4500)]).then(()=>{if(guard===mine_)guard=null})}
+  return job;
+}
+/** "Welcome Ali to Noor Nagar". English uses one voice for the whole line. Urdu and Arabic say the name, then the welcome. */
+function welcome(){
+  hush();if(!sound||!kid)return;const g=gen, live=()=>g===gen, l=lang;
+  const job=(async()=>{
+    const latin=/^[\x00-\u024f\s]+$/.test(kid.name);
+    if(l==='en'&&latin&&await device(`Welcome ${kid.name}, to Noor Nuhgurr!`,'en'))return;
+    if(!live())return;if(l!=='en')await device(kid.name,latin?'en':l);if(live())await clip(T.welcome[LANGS.indexOf(l)],l,live);
+  })();
+  const mine_=guard=Promise.race([job,nap(9000)]).then(()=>{if(guard===mine_)guard=null});
 }
 try{window.speechSynthesis?.getVoices()}catch{}
 
@@ -409,20 +461,22 @@ const isGirl=()=>kid?.who==='girl';
 const heroes=(now)=>`<div class="heroes" role="group" aria-label="${t('which')}">${['boy','girl'].map((x)=>`<button type="button" data-who="${x}" aria-pressed="${x===now}"><i style="--p:url(${pic(x==='girl'?'girl':'kid')})"></i>${t(x)}</button>`).join('')}</div>`;
 const setWho=(k,x)=>{k.who=x;store.set('kids',kids);good()};
 /** Asked once for a child whose profile was made before there was a choice. */
-function pickWho(){const p=page(`<h2>${t('which')}</h2>${face(kid)}<p style="font-weight:800;font-size:22px"><bdi>${esc(kid.name)}</bdi></p>${heroes()}`);p.onclick=(e)=>{const b=e.target.closest('[data-who]');if(b){setWho(kid,b.dataset.who);town()}}}
+function pickWho(){const p=page(`<h2>${t('which')}</h2>${face(kid)}<p style="font-weight:800;font-size:22px"><bdi>${esc(kid.name)}</bdi></p>${heroes()}`);say(t('which'));p.onclick=(e)=>{const b=e.target.closest('[data-who]');if(b){setWho(kid,b.dataset.who);say(t(b.dataset.who),lang,true);town()}}}
 const face=(k)=>{const f=FACES[k?.pic]??FACES[0];return `<span class="face" style="--c:${f[1]}"><svg viewBox="0 0 100 100" aria-hidden="true">${PIC[f[0]]}</svg></span>`};
 const bars=(list,now)=>{const top=Math.max(1,...list);return `<div class="bars" aria-hidden="true">${list.map((n,i)=>`<i class="${now&&i===list.length-1?'now':''}" style="--h:${Math.round(n/top*76)}%">${n}</i>`).join('')}</div>`};
 const page=(html)=>{run++;game=null;quiet();$('town').hidden=$('play').hidden=true;const p=$('who');p.hidden=false;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';p.innerHTML=html;scrollTo(0,0);return p};
 function who(){
   if(!kids.length)return addKid();
   const p=page(`<h2>${t('who')}</h2><div class="kids">${kids.map((k,i)=>`<div class="kidc${k===kid?' on':''}"><button data-k="${i}">${face(k)}<bdi>${esc(k.name)}</bdi></button><button class="soft" data-h="${i}" aria-label="${t('scores')}: ${esc(k.name)}">${t('scores')}</button></div>`).join('')}<div class="kidc"><button data-add><span class="face" style="--c:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68M16 50h68" stroke="#1a9e43" stroke-width="15" stroke-linecap="round"/></svg></span>${t('newKid')}</button></div></div>`);
-  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town()}};
+  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town(false);if(kid.who){welcome();say(t('hello'))}}};
+  say(t('who'));
 }
-function addKid(){
+function addKid(greet=false){
   let face_=kids.length%FACES.length, hero='';
   const p=page(`<h2>${t('kidName')}</h2><form class="panel"><input type="text" id="kn" maxlength="20" dir="auto" autocomplete="off" aria-label="${t('kidName')}"><p style="margin-top:14px;font-weight:700">${t('which')}</p>${heroes('')}<p style="font-weight:700">${t('pickPic')}</p><div class="picks">${FACES.map((f,i)=>`<button type="button" data-p="${i}" aria-label="${t('pickPic')} ${i+1}">${face({pic:i})}</button>`).join('')}</div><button class="big">${t('go')}</button>${kids.length?`<div class="row"><button type="button" class="soft" data-back>${t('backTo')}</button></div>`:''}</form>`);
   const mark=()=>p.querySelectorAll('[data-p]').forEach((b)=>b.setAttribute('aria-pressed',+b.dataset.p===face_));mark();
-  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)who();else if(b.dataset.p){face_=+b.dataset.p;mark();tone(500+face_*60)}else if(b.dataset.who){hero=b.dataset.who;p.querySelectorAll('[data-who]').forEach((x)=>x.setAttribute('aria-pressed',x===b));tone(620)}};
+  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)who();else if(b.dataset.p){face_=+b.dataset.p;mark();tone(500+face_*60)}else if(b.dataset.who){hero=b.dataset.who;say(t(hero));p.querySelectorAll('[data-who]').forEach((x)=>x.setAttribute('aria-pressed',x===b));tone(620)}};
+  say(t(greet===true?'enterName':'kidName'));
   p.querySelector('form').onsubmit=(e)=>{
     e.preventDefault();const name=$('kn').value.trim();if(!name){shake($('kn'));$('kn').focus();return}if(!hero){shake(p.querySelector('.heroes'));p.querySelector('.heroes').scrollIntoView({block:'center'});return}
     const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town();
@@ -432,7 +486,7 @@ function scoresOf(k){
   const lv=mine.get('level',0,k)?1:0, st=mine.get('stars',{},k), lit=SETS[lv].filter((g)=>st[g+lv]).length+!!st.sleep0+!!st.dua0, rows=GAME_KEYS.flatMap((g)=>[0,1].map((l)=>({g,l,log:mine.get('log-'+g+l,[],k)}))).filter((x)=>x.log.length);
   const p=page(`<h2><bdi>${esc(k.name)}</bdi></h2>${face(k)}<p style="font-weight:800;font-size:20px">${t('lit',lit)}</p>${heroes(k.who)}${rows.length?`<div class="hist">${rows.map((x)=>`<section style="--c:${GAMES[x.g].c}"><h3>${w(GAMES[x.g].name)} <span dir="ltr">(${x.l?'7–10':'4–6'})</span></h3>${bars(x.log.slice(-5).map((y)=>+y.s||0))}<p>${t('best')}: <b>${Math.max(...x.log.map((y)=>+y.s||0),+mine.get(bestKey(x.g,x.l),0,k)||0)}</b></p></section>`).join('')}</div>`:`<p style="font-weight:700">${t('noScores')}</p>`}<button class="big" data-back>${t('backTo')}</button><button class="kid-del" data-del>${t('delKid')}</button>`);
   p.onclick=(e)=>{
-    const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)return who();if(b.dataset.who){setWho(k,b.dataset.who);return scoresOf(k)}
+    const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)return who();if(b.dataset.who){setWho(k,b.dataset.who);say(t(b.dataset.who));return scoresOf(k)}
     if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}
     mine.wipe(k);kids=kids.filter((x)=>x!==k);store.set('kids',kids);if(kid===k){kid=kids[0]??null;store.set('kid',kid?.id??'');loadKid()}who();
   };
@@ -440,7 +494,7 @@ function scoresOf(k){
 const bestKey=(g,l)=>g==='deeds'?'best'+l:`${g}-best${l}`;
 
 const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${x}</a>`;
-const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Piper “Fasih”, MIT. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
+const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Piper “Fasih”, MIT. English voice: Piper “Cori”, public domain. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
 // ---- Day and night
 /** Rough places for common time zones, so sunset is close to the real one without asking for a location. */
 const PLACES={'Australia/Sydney':[-34,151],'Australia/Brisbane':[-27.5,153],'Australia/Melbourne':[-38,145],'Australia/Perth':[-32,116],'Australia/Adelaide':[-35,139],'Australia/Hobart':[-43,147],'Australia/Darwin':[-12,131],'Pacific/Auckland':[-37,175],'Asia/Karachi':[28,69],'Asia/Kolkata':[23,79],'Asia/Calcutta':[23,79],'Asia/Dhaka':[24,90],'Asia/Kabul':[34,69],'Asia/Dubai':[25,55],'Asia/Riyadh':[24,44],'Asia/Qatar':[25,51],'Asia/Kuwait':[29,48],'Asia/Istanbul':[41,29],'Europe/Istanbul':[41,29],'Africa/Cairo':[30,31],'Asia/Kuala_Lumpur':[3,102],'Asia/Singapore':[1,104],'Asia/Jakarta':[-6,107],'Europe/London':[52,0],'Europe/Paris':[49,2],'Europe/Berlin':[52,13],'America/New_York':[41,-74],'America/Toronto':[44,-79],'America/Chicago':[42,-88],'America/Los_Angeles':[34,-118]};
@@ -515,7 +569,7 @@ const place=()=>{
   $('town').style.setProperty('--gy',Math.max(120,Math.round(y))+'px');
 };
 addEventListener('resize',place);$('street').addEventListener('load',place,true);document.fonts?.ready.then(place);addEventListener('load',place);
-function town(){
+function town(speakUp=true){
   game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
   if(kid&&!kid.who)return pickWho();
@@ -530,7 +584,7 @@ function town(){
   $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
   $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
   $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${pic((dark?'n-':'h-')+k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
-  dayNightButton();scrollTo(0,0);loadClips('ar');if(lang==='ur')loadClips('ur');
+  dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');if(speakUp!==false)say(t('hello'));
 }
 $('langs').onclick=(e)=>{const v=e.target.dataset.v;if(v){lang=v;mine.set('lang',v);store.set('lang',v);town()}};
 $('levels').onclick=(e)=>{const v=e.target.dataset.v;if(v){level=+v;mine.set('level',level);tone(500+level*200);town()}};
@@ -538,7 +592,7 @@ $('mute').onclick=()=>{sound=!sound;store.set('sound',sound);town();good()};
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}mine.wipe();mine.set('lang',lang);mine.set('level',level);stars={};town()};
 $('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();open(b.dataset.g)}};
 $('dayNight').onclick=()=>{peek=!dark;tone(dark?700:420,0,.3,'sine');sunset();};
-$('home').onclick=$('back').onclick=town;$('me').onclick=who;addEventListener('pagehide',()=>{quiet();hush()});
+$('home').onclick=$('back').onclick=()=>town();$('hero').onclick=$('hello').onclick=()=>say(t('hello'));$('me').onclick=who;addEventListener('pagehide',()=>{quiet();hush()});
 $('more').onclick=()=>open(game);
 $('again').onclick=()=>speak();
 
@@ -558,6 +612,7 @@ function open(k){
   $('play').style.setProperty('--bg1',g.bg[0]);$('play').style.setProperty('--bg2',g.bg[1]);
   $('gname').textContent=w(g.name);$('home').setAttribute('aria-label',t('home'));$('again').setAttribute('aria-label',t('hear'));
   $('stage').className=level?'hard':'easy';$('stage').onclick=null;$('stage').innerHTML='';$('board').innerHTML='';document.querySelectorAll('.round-up,.pts').forEach((b)=>b.remove());progress(0);scrollTo(0,0);
+  say(w(g.name),lang,true);
   const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
   if(!(sv?.round>0))return play(r);
   $('stage').innerHTML=`<div class="panel"><p style="font-size:22px;font-weight:800">${t('round')} ${+sv.round+1} · ${t('score')}: ${+sv.score||0}</p><div class="row"><button class="big" id="cont">${t('cont')}</button><button class="soft" id="anew">${t('restart')}</button></div></div>`;ask(t('saved'));
@@ -569,7 +624,7 @@ function finish(extra='',more=''){
     stars[game+level]=1;mine.set('stars',stars);
     $('wl').innerHTML=lantern(true,GAMES[game].c);$('wt').textContent=t('win');$('wp').textContent=t('won');$('wp').insertAdjacentHTML('beforeend',extra);$('wx').innerHTML=more;$('win').firstElementChild.classList.toggle('sc',!!more);$('more').textContent=t('more');$('back').textContent=t('home');
     $('win').hidden=false;$('more').focus();[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
-    say(T.win[lang==='ur'?1:2],lang==='ur'?'ur':'ar');confetti();
+    say(T.win[lang==='ur'?1:2],lang==='ur'?'ur':'ar',true);say(t('won'));confetti();
   },700);
 }
 function confetti(){
@@ -735,16 +790,16 @@ function memory(r,sv){
 
 // ---- 5. Surah Steps: put the ayahs of a short surah in order. No machine voice reads them.
 const SURAHS=[
- {"no":103,"name":["Al-Asr","سورۃ العصر","العصر"],"round":1,"lines":["وَٱلۡعَصۡرِ","إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"]},
- {"no":108,"name":["Al-Kawthar","سورۃ الکوثر","الكوثر"],"round":1,"lines":["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"]},
- {"no":110,"name":["An-Nasr","سورۃ النصر","النصر"],"round":1,"lines":["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجًا","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"]},
- {"no":112,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"round":1,"lines":["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]},
- {"no":105,"name":["Al-Fil","سورۃ الفیل","الفيل"],"round":2,"lines":["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٍ","وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","تَرۡمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ","فَجَعَلَهُمۡ كَعَصۡفٍ مَّأۡكُولِۭ"]},
- {"no":106,"name":["Quraysh","سورۃ قریش","قريش"],"round":2,"lines":["لِإِيلَٰفِ قُرَيۡشٍ","إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"]},
- {"no":111,"name":["Al-Masad","سورۃ المسد","المسد"],"round":2,"lines":["تَبَّتۡ يَدَآ أَبِي لَهَبٍ وَتَبَّ","مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصۡلَىٰ نَارًا ذَاتَ لَهَبٍ","وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","فِي جِيدِهَا حَبۡلٌ مِّن مَّسَدِۭ"]},
- {"no":113,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"round":2,"lines":["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
- {"no":114,"name":["An-Nas","سورۃ الناس","الناس"],"round":3,"lines":["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]},
- {"no":1,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"round":3,"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]}
+ {"no":103,"name":["Al-Asr","سورۃ العصر","العصر"],"round":1,"lines":["وَالْعَصْرِ","اِنَّ الْاِنْسَانَ لَفِيْ خُسْرٍ","اِلَّا الَّذِيْنَ اٰمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ وَتَوَاصَوْا بِالْحَقِّ ࣢ۙ وَتَوَاصَوْا بِالصَّبْرِ"]},
+ {"no":108,"name":["Al-Kawthar","سورۃ الکوثر","الكوثر"],"round":1,"lines":["اِنَّا͏ٓ اَعْطَيْنٰكَ الْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَانْحَرْ","اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ"]},
+ {"no":110,"name":["An-Nasr","سورۃ النصر","النصر"],"round":1,"lines":["اِذَا جَا࢜ءَ نَصْرُ اللّٰهِ وَالْفَتْحُ","وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا","فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُؕؔ اِنَّهٗ كَانَ تَوَّابًا"]},
+ {"no":112,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"round":1,"lines":["قُلْ هُوَ اللّٰهُ اَحَدٌ","اَللّٰهُ الصَّمَدُ","لَمْ يَلِدْ ࣢ۙ وَلَمْ يُوْلَدْ","وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ"]},
+ {"no":105,"name":["Al-Fil","سورۃ الفیل","الفيل"],"round":2,"lines":["اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ","اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ","وَّاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيْلَ","تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ","فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ"]},
+ {"no":106,"name":["Quraysh","سورۃ قریش","قريش"],"round":2,"lines":["لِاِيْلٰفِ قُرَيْشٍ","اٖلٰفِهِمْ رِحْلَةَ الشِّتَا࢜ءِ وَالصَّيْفِ","فَلْيَعْبُدُوْا رَبَّ هٰذَا الْبَيْتِ","الَّذِيْ͏ٓ اَطْعَمَهُمْ مِّنْ جُوْعٍ ࣢ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ"]},
+ {"no":111,"name":["Al-Masad","سورۃ المسد","المسد"],"round":2,"lines":["تَبَّتْ يَدَا͏ٓ اَبِيْ لَهَبٍ وَّتَبَّ","مَا͏ٓ اَغْنٰي عَنْهُ مَالُهٗ وَمَا كَسَبَ","سَيَصْلٰي نَارًا ذَاتَ لَهَبٍ","وَّامْرَاَتُهٗؕ حَمَّالَةَ الْحَطَبِ","فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ"]},
+ {"no":113,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"round":2,"lines":["قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ","مِنْ شَرِّ مَا خَلَقَ","وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ","وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ","وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ"]},
+ {"no":114,"name":["An-Nas","سورۃ الناس","الناس"],"round":3,"lines":["قُلْ اَعُوْذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","اِلٰهِ النَّاسِ","مِنْ شَرِّ الْوَسْوَاسِ ࣢ۙ الْخَنَّاسِ","الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"]},
+ {"no":1,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"round":3,"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ","الرَّحْمٰنِ الرَّحِيْمِ","مٰلِكِ يَوْمِ الدِّيْنِ","اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ","اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ","صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ࣢ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّا࢜لِّيْنَ"]}
 ];
 const seen={};
 /** Picks something that hasn't come up recently in this visit. */
@@ -878,7 +933,7 @@ let player=null,recorder=null,wake=null;
 function light(){const d=$('dim');d.style.transition='none';d.style.opacity=0;void d.offsetWidth;d.style.transition=''}
 function quiet(){
   if(player){player.onended=player.ontimeupdate=player.onerror=null;player.pause();player=null}
-  if(recorder){const x=recorder;recorder=null;x.onstop=null;try{x.stop()}catch{}x.stream.getTracks().forEach((k)=>k.stop())}
+  if(recorder){const x=recorder;recorder=null;x.onstop=null;try{x.stop()}catch{}x.stream.getTracks().forEach((k)=>k.stop());session('playback')}
   try{wake?.release()}catch{}wake=null;
 }
 const STARS=[[70,70],[200,38],[400,44],[530,84]];
@@ -914,13 +969,14 @@ function deck(r,{title,show,list,end,help,all,own=()=>false,removed=()=>{},text}
       if(recorder){recorder.stop();return}
       try{
         hush();
+        session('play-and-record');
         const stream=await navigator.mediaDevices.getUserMedia({audio:true});
         if(r!==run||!$('rec')){stream.getTracks().forEach((k)=>k.stop());return}
         const m=recorder=new MediaRecorder(stream), bits=[];
         m.ondataavailable=(e)=>e.data.size&&bits.push(e.data);
-        m.onstop=()=>{recorder=null;stream.getTracks().forEach((k)=>k.stop());keep(new Blob(bits,{type:m.mimeType}))};
+        m.onstop=()=>{recorder=null;stream.getTracks().forEach((k)=>k.stop());session('playback');keep(new Blob(bits,{type:m.mimeType}))};
         m.start();$('rec').textContent=t('stop');$('ask').textContent=t('recNow');
-      }catch{if(r===run&&$('rec')){$('ask').textContent=t('noMic');$('rec').hidden=true}}
+      }catch{session('playback');if(r===run&&$('rec')){$('ask').textContent=t('noMic');$('rec').hidden=true}}
     };
   };
   return {play,edit};
@@ -969,24 +1025,26 @@ function sleep(r){
 }
 
 // ---- 10. Night Duas
-// Quran: Uthmani text from the Noble Quran Encyclopedia (via quran-json 3.1.2), compared with two other published copies.
-// Long ayahs are split only at their own pause marks. A machine voice never reads these: children hear a Qari or their family.
+// Quran: IndoPak text of the King Fahd Quran Printing Complex, through github.com/fawazahmed0/quran-api. Built by a script, never typed by hand,
+// and compared mark by mark with the separate IndoPak text of the Digital Khatt project: all 54 ayahs agree.
+// Long ayahs are split only at their own pause marks. "ends" holds each ayah's number and its last pause sign.
+// The kalmas and the sleeping dua follow the same spelling style. A machine voice never reads any of these.
 const DUAS=[
- {"id":"fatiha","g":0,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]},
- {"id":"kursi","g":0,"name":["Ayatul Kursi","آیت الکرسی","آية الكرسي"],"lines":["ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ","لَا تَأۡخُذُهُۥ سِنَةٌ وَلَا نَوۡمٌۚ","لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ","مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ","يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ","وَلَا يُحِيطُونَ بِشَيۡءٍ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ","وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ","وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ","وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ"]},
- {"id":"baqara","g":0,"name":["Last two ayahs of Al-Baqarah","سورۃ البقرہ کی آخری دو آیات","آخر آيتين من البقرة"],"lines":["ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ","كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٍ مِّن رُّسُلِهِۦۚ","وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ","غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ","لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ","لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ","رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ","رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرًا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ","رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ","وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ","أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ"]},
- {"id":"kafirun","g":0,"name":["Al-Kafirun","سورۃ الکافرون","الكافرون"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمۡ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ"]},
- {"id":"ikhlas","g":0,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]},
- {"id":"falaq","g":0,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
- {"id":"nas","g":0,"name":["An-Nas","سورۃ الناس","الناس"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]},
- {"id":"k1","g":1,"name":["First Kalma: Tayyab","پہلا کلمہ: طیب","الكلمة الأولى: الطيبة"],"lines":["لَا إِلَٰهَ إِلَّا اللَّهُ","مُحَمَّدٌ رَسُولُ اللَّهِ"]},
- {"id":"k2","g":1,"name":["Second Kalma: Shahadat","دوسرا کلمہ: شہادت","الكلمة الثانية: الشهادة"],"lines":["أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ","وَحْدَهُ لَا شَرِيكَ لَهُ","وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"]},
- {"id":"k3","g":1,"name":["Third Kalma: Tamjeed","تیسرا کلمہ: تمجید","الكلمة الثالثة: التمجيد"],"lines":["سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ","وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ","وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","الْعَلِيِّ الْعَظِيمِ"]},
- {"id":"k4","g":1,"name":["Fourth Kalma: Tauheed","چوتھا کلمہ: توحید","الكلمة الرابعة: التوحيد"],"lines":["لَا إِلَٰهَ إِلَّا اللَّهُ","وَحْدَهُ لَا شَرِيكَ لَهُ","لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ","يُحْيِي وَيُمِيتُ","وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا","ذُو الْجَلَالِ وَالْإِكْرَامِ","بِيَدِهِ الْخَيْرُ","وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"]},
- {"id":"k5","g":1,"name":["Fifth Kalma: Astaghfar","پانچواں کلمہ: استغفار","الكلمة الخامسة: الاستغفار"],"lines":["أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ","أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً","سِرًّا أَوْ عَلَانِيَةً","وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ","وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ","إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ","وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ","وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","الْعَلِيِّ الْعَظِيمِ"]},
- {"id":"k6","g":1,"name":["Sixth Kalma: Radd-e-Kufr","چھٹا کلمہ: ردِ کفر","الكلمة السادسة: رد الكفر"],"lines":["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ","وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ","تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ","وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ","وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ","وَالْمَعَاصِي كُلِّهَا","وَأَسْلَمْتُ وَأَقُولُ","لَا إِلَٰهَ إِلَّا اللَّهُ","مُحَمَّدٌ رَسُولُ اللَّهِ"]},
- {"id":"tasbih","g":2,"name":["Tasbih: 33, 33, 34","تسبیح: 33، 33، 34","التسبيح: 33، 33، 34"],"count":[["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["اللَّهُ أَكْبَرُ",34]]},
- {"id":"sleep","g":2,"name":["Dua before sleeping","سونے کی دعا","دعاء النوم"],"lines":["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"]}
+ {"id":"fatiha","g":0,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ","الرَّحْمٰنِ الرَّحِيْمِ","مٰلِكِ يَوْمِ الدِّيْنِ","اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ","اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ","صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ࣢ۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّا࢜لِّيْنَ"],"ends":[" ۝١"," ۝٢ۙ"," ۝٣ۙ"," ۝٤ؕ"," ۝٥ؕ"," ۝٦ۙ"," ۝٧ࣖ"]},
+ {"id":"kursi","g":0,"name":["Ayatul Kursi","آیت الکرسی","آية الكرسي"],"lines":["اَللّٰهُ لَا͏ٓ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ࣢ۚ","لَا تَاْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌؕ","لَهٗ مَا فِي السَّمٰوٰتِ وَمَا فِي الْاَرْضِؕ","مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗ͏ٓ اِلَّا بِاِذْنِهٖؕ","يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ","وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖ͏ٓ اِلَّا بِمَا شَا࢜ءَۚ","وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ","وَلَا يَـُٔوْدُهٗ حِفْظُهُمَاۚ","وَهُوَ الْعَلِيُّ الْعَظِيْمُ"],"ends":["","","","","","","",""," ۝٢٥٥"]},
+ {"id":"baqara","g":0,"name":["Last two ayahs of Al-Baqarah","سورۃ البقرہ کی آخری دو آیات","آخر آيتين من البقرة"],"lines":["اٰمَنَ الرَّسُوْلُ بِمَا͏ٓ اُنْزِلَ اِلَيْهِ مِنْ رَّبِّهٖ وَالْمُؤْمِنُوْنَؕ","كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰ࢜ئِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖࣞ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِّنْ رُّسُلِهٖࣞ","وَقَالُوْا سَمِعْنَا وَاَطَعْنَا","غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَصِيْرُ","لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَاؕ","لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْؕ","رَبَّنَا لَا تُؤَاخِذْنَا͏ٓ اِنْ نَّسِيْنَا͏ٓ اَوْ اَخْطَاْنَاۚ","رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا͏ٓ اِصْرًا كَمَا حَمَلْتَهٗ عَلَي الَّذِيْنَ مِنْ قَبْلِنَاۚ","رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖۚ","وَاعْفُ عَنَّاࣟ وَاغْفِرْ لَنَاࣟ وَارْحَمْنَاࣟ","اَنْتَ مَوْلٰىنَا فَانْصُرْنَا عَلَي الْقَوْمِ الْكٰفِرِيْنَ"],"ends":["","",""," ۝٢٨٥","","","","","",""," ۝٢٨٦ࣖ"]},
+ {"id":"kafirun","g":0,"name":["Al-Kafirun","سورۃ الکافرون","الكافرون"],"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","قُلْ يٰ͏ٓاَيُّهَا الْكٰفِرُوْنَ","لَا͏ٓ اَعْبُدُ مَا تَعْبُدُوْنَ","وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُ","وَلَا͏ٓ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ","وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُ","لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ"],"ends":[""," ۝١ۙ"," ۝٢ۙ"," ۝٣ۚ"," ۝٤ۙ"," ۝٥ؕ"," ۝٦ࣖ"]},
+ {"id":"ikhlas","g":0,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","قُلْ هُوَ اللّٰهُ اَحَدٌ","اَللّٰهُ الصَّمَدُ","لَمْ يَلِدْ ࣢ۙ وَلَمْ يُوْلَدْ","وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ"],"ends":[""," ۝١ۚ"," ۝٢ۚ"," ۝٣ۙ"," ۝٤ࣖ"]},
+ {"id":"falaq","g":0,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ","مِنْ شَرِّ مَا خَلَقَ","وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ","وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ","وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ"],"ends":[""," ۝١ۙ"," ۝٢ۙ"," ۝٣ۙ"," ۝٤ۙ"," ۝٥ࣖ"]},
+ {"id":"nas","g":0,"name":["An-Nas","سورۃ الناس","الناس"],"lines":["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","قُلْ اَعُوْذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","اِلٰهِ النَّاسِ","مِنْ شَرِّ الْوَسْوَاسِ ࣢ۙ الْخَنَّاسِ","الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"],"ends":[""," ۝١ۙ"," ۝٢ۙ"," ۝٣ۙ"," ۝٤ۙ"," ۝٥ۙ"," ۝٦ࣖ"]},
+ {"id":"k1","g":1,"name":["First Kalma: Tayyab","پہلا کلمہ: طیب","الكلمة الأولى: الطيبة"],"lines":["لَا͏ٓ اِلٰهَ اِلَّا اللّٰهُ","مُحَمَّدٌ رَّسُوْلُ اللّٰهِ"]},
+ {"id":"k2","g":1,"name":["Second Kalma: Shahadat","دوسرا کلمہ: شہادت","الكلمة الثانية: الشهادة"],"lines":["اَشْهَدُ اَنْ لَّا͏ٓ اِلٰهَ اِلَّا اللّٰهُ","وَحْدَهٗ لَا شَرِيْكَ لَهٗ","وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ"]},
+ {"id":"k3","g":1,"name":["Third Kalma: Tamjeed","تیسرا کلمہ: تمجید","الكلمة الثالثة: التمجيد"],"lines":["سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ","وَلَا͏ٓ اِلٰهَ اِلَّا اللّٰهُ وَاللّٰهُ اَكْبَرُ","وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ","الْعَلِيِّ الْعَظِيْمِ"]},
+ {"id":"k4","g":1,"name":["Fourth Kalma: Tauheed","چوتھا کلمہ: توحید","الكلمة الرابعة: التوحيد"],"lines":["لَا͏ٓ اِلٰهَ اِلَّا اللّٰهُ","وَحْدَهٗ لَا شَرِيْكَ لَهٗ","لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ","يُحْيٖ وَيُمِيْتُ","وَهُوَ حَيٌّ لَّا يَمُوْتُ اَبَدًا اَبَدًا","ذُو الْجَلَالِ وَالْاِكْرَامِ","بِيَدِهِ الْخَيْرُ","وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ"]},
+ {"id":"k5","g":1,"name":["Fifth Kalma: Astaghfar","پانچواں کلمہ: استغفار","الكلمة الخامسة: الاستغفار"],"lines":["اَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْۢبٍ","اَذْنَبْتُهٗ عَمْدًا اَوْ خَطَأً","سِرًّا اَوْ عَلَانِيَةً","وَاَتُوْبُ اِلَيْهِ مِنَ الذَّنْبِ الَّذِيْ͏ٓ اَعْلَمُ","وَمِنَ الذَّنْبِ الَّذِيْ لَا͏ٓ اَعْلَمُ","اِنَّكَ اَنْتَ عَلَّامُ الْغُيُوْبِ","وَسَتَّارُ الْعُيُوْبِ وَغَفَّارُ الذُّنُوْبِ","وَلَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ","الْعَلِيِّ الْعَظِيْمِ"]},
+ {"id":"k6","g":1,"name":["Sixth Kalma: Radd-e-Kufr","چھٹا کلمہ: ردِ کفر","الكلمة السادسة: رد الكفر"],"lines":["اَللّٰهُمَّ اِنِّيْ͏ٓ اَعُوْذُ بِكَ","مِنْ اَنْ اُشْرِكَ بِكَ شَيْـًٔا وَّاَنَا اَعْلَمُ بِهٖ","وَاَسْتَغْفِرُكَ لِمَا لَا͏ٓ اَعْلَمُ بِهٖ","تُبْتُ عَنْهُ وَتَبَرَّاْتُ مِنَ الْكُفْرِ وَالشِّرْكِ","وَالْكِذْبِ وَالْغِيْبَةِ وَالْبِدْعَةِ","وَالنَّمِيْمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ","وَالْمَعَاصِيْ كُلِّهَا","وَاَسْلَمْتُ وَاَقُوْلُ","لَا͏ٓ اِلٰهَ اِلَّا اللّٰهُ","مُحَمَّدٌ رَّسُوْلُ اللّٰهِ"]},
+ {"id":"tasbih","g":2,"name":["Tasbih: 33, 33, 34","تسبیح: 33، 33، 34","التسبيح: 33، 33، 34"],"count":[["سُبْحَانَ اللّٰهِ",33],["اَلْحَمْدُ لِلّٰهِ",33],["اَللّٰهُ اَكْبَرُ",34]]},
+ {"id":"sleep","g":2,"name":["Dua before sleeping","سونے کی دعا","دعاء النوم"],"lines":["بِاسْمِكَ اللّٰهُمَّ اَمُوْتُ وَاَحْيَا"]}
 ];
 // Recitation by Mishary Alafasy, from EveryAyah.com. Its use is allowed for personal and educational purposes, so the game must stay free.
 // Each entry is an audio file and how many lines of the text above it covers.
@@ -1003,14 +1061,14 @@ function dua(r){
   const show=(html)=>{quiet();light();st.innerHTML=html;scrollTo(0,0)};
   const list=()=>{
     if(r!==run)return;
-    show(['quran','kalmas','before'].map((h,g)=>`<h3>${t(h)}</h3><div class="songs">${DUAS.map((d,i)=>d.g!==g?'':`<button class="song${done.has(d.id)?' ok':''}" data-d="${i}" style="--c:${PAINT[i%7]}"><span>${w(d.name)}</span>${done.has(d.id)?TICK:''}</button>`).join('')}${g===1&&TAPED.some((d)=>!tapes.has(key(d)))?`<button class="song" data-setup style="--c:#4a2fd0">${ICON.plus}<span>${t('setup')}<small>${t('setupFor')}</small></span></button>`:''}</div>`).join(''));
+    show(['quran','kalmas','before'].map((h,g)=>`<h3>${t(h)}</h3><div class="songs trio">${DUAS.map((d,i)=>d.g!==g?'':`<button class="song${done.has(d.id)?' ok':''}" data-d="${i}" style="--c:${PAINT[i%7]}"><span>${w(d.name)}</span>${done.has(d.id)?TICK:''}</button>`).join('')}${g===1&&TAPED.some((d)=>!tapes.has(key(d)))?`<button class="song" data-setup style="--c:#4a2fd0">${ICON.plus}<span>${t('setup')}<small>${t('setupFor')}</small></span></button>`:''}</div>`).join(''));
     ask(t('duaAsk'));if(done.size)$('ask').textContent=`${t('duaAsk')} ${t('tonight',done.size)}`;
   };
   const finished=(d)=>{
     if(r!==run)return;done.add(d.id);mine.set('tonight',{n:nightOf(),done:[...done]});stars.dua0=1;mine.set('stars',stars);
     [523,659,784].forEach((f,i)=>tone(f,i*.16,.4,'sine'));list();ask(t('win'));$('ask').textContent=`${t('win')} ${t('tonight',done.size)}`;
   };
-  const text=({d})=>`<div class="page all" lang="ar" dir="rtl" tabindex="0">${(d.lines??d.count.map((c)=>c[0])).map((x)=>`<span>${x}</span>`).join('')}</div>`;
+  const text=({d})=>`<div class="page all" lang="ar" dir="rtl" tabindex="0">${(d.lines??d.count.map((c)=>c[0])).map((x,i)=>`<span>${x}${d.ends?.[i]??''}</span>`).join('')}</div>`;
   const wrap=(d)=>Object.assign([key(d)],{d});
   const {play,edit}=deck(r,{title:(s)=>w(s.d.name),show,list,end:(s)=>finished(s.d),help:'duaHelp',all:'allDuas',text});
   const family=(d)=>tapes.has(key(d))?play(wrap(d)):edit(wrap(d));
@@ -1068,7 +1126,7 @@ function dua(r){
     const draw=()=>{
       const [first,...rest]=d.lines[at].split(' '), covered=test&&!peek&&rest.length>0;
       q('.lamps').innerHTML=d.lines.map((_,i)=>lantern(i<at,PAINT[i%7])).join('');
-      q('.page').innerHTML=covered?`${first} <span class="hide" aria-hidden="true">${rest.join(' ')}</span>`:d.lines[at];
+      q('.page').innerHTML=covered?`${first} <span class="hide" aria-hidden="true">${rest.join(' ')}</span>`:d.lines[at]+(d.ends?.[at]??'');
       q('[data-peek]').hidden=!covered;q('[data-test]').setAttribute('aria-pressed',test);
     };
     draw();ask(w(d.name));
@@ -1084,7 +1142,10 @@ function dua(r){
   st.onclick=(e)=>{if(r!==run)return;const b=e.target.closest('button');if(!b)return;if('list' in b.dataset)list();else if('setup' in b.dataset)setup();else if(b.dataset.d)choose(DUAS[+b.dataset.d])};
   list();loadTapes().then(()=>{if(TAPED.every((d)=>tapes.has(key(d))))st.querySelector('[data-setup]')?.remove()});
 }
-kids.length===1?town():who();
+{ // Phones allow no sound before the first touch, so the game begins with one.
+  const p=page(`<button class="start" id="start"><span class="logo">${t('name')}</span><i style="--p:url(${pic(kid&&isGirl()?'wave-girl':'wave-boy')})" aria-hidden="true"></i>${kid?'':`<i style="--p:url(${pic('wave-girl')})" aria-hidden="true"></i>`}<span class="big">${t('enter')}</span></button>`);
+  loadClips(lang);p.onclick=()=>{p.onclick=null;good();if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
+}
 }
 </script>
 </body>
