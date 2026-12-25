@@ -408,7 +408,11 @@ const device=(text,l)=>new Promise((ok)=>{
   }catch{ok(false)}
 });
 /** Speaks. With "first", whatever is asked for next waits politely until this has finished. */
-async function say(text,l=lang,first=false){
+let voicing=Promise.resolve(), waitId=0;
+const say=(...a)=>voicing=speakIt(...a);
+/** Runs fn after at least ms, but never before the voice has finished, and then a short breath. */
+const afterVoice=(ms,fn)=>{clearTimeout(askTimer);const id=++waitId;(async()=>{await nap(ms);for(let i=0;i<3;i++){const v=voicing;await Promise.race([v,nap(9000)]);if(v===voicing)break}await nap(750);if(id===waitId)fn()})()};
+async function speakIt(text,l=lang,first=false){
   if(!text)return hush();text=String(text);
   if(guard&&!first){const p=++pend,g=gen;await guard;if(p!==pend||g!==gen)return}else hush();
   if(!sound)return;const g=gen, job=clip(text,l,()=>g===gen);
@@ -627,11 +631,11 @@ let speak=()=>{}, askTimer;
 const progress=(n)=>{$('prog').style.width=n*100+'%'};
 /** Shows the question and reads it aloud. "letter" is an Arabic letter shown large, "arabic" is its spoken name. */
 function ask(text,{letter='',arabic=''}={}){
-  clearTimeout(askTimer);$('ask').textContent=text;
+  clearTimeout(askTimer);waitId++;$('ask').textContent=text;
   if(letter){const b=document.createElement('b');b.textContent=letter;b.lang='ar';$('ask').append(b)}
   speak=()=>arabic?say(arabic,'ar'):say(text);speak();
 }
-const hint=(text,then)=>{bad();const again=speak;$('ask').textContent=text;say(text);clearTimeout(askTimer);const r=run;askTimer=setTimeout(()=>r===run&&then(again),1700)};
+const hint=(text,then)=>{bad();const again=speak;$('ask').textContent=text;say(text);const r=run;afterVoice(1300,()=>r===run&&then(again))};
 const shake=(el)=>{el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong')};
 function open(k){
   game=k;run++;quiet();document.querySelectorAll('.bit').forEach((b)=>b.remove());const g=GAMES[k];$('play').classList.toggle('night',NIGHT.includes(k));hang($(NIGHT.includes(k)?'play':'heavens'));light();$('town').hidden=true;$('play').hidden=false;$('win').hidden=true;
@@ -751,10 +755,10 @@ function wudu(r,sv){
     if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),question)}
     busy=true;if(first){clean++;sc.good(b)}splash(WUDU[at][3]);say(WUDU[at][L()]);clearTimeout(askTimer);$('ask').textContent=WUDU[at][L()];
     at++;progress((round*9+at)/all);if(SHOWN[round]===9)b.remove();else box.innerHTML='';
-    askTimer=setTimeout(()=>{
+    afterVoice(level?700:1000,()=>{
       if(r!==run)return;if(at<9)return deal();
       if(++round<SHOWN.length)begin();else sc.end(clean/all);
-    },level?900:1300);
+    });
   };
   begin();
 }
@@ -772,7 +776,7 @@ function letters(r,sv){
     $('stage').firstChild.onclick=(e)=>{
       const b=e.target.closest('.bal');if(!b||done||r!==run)return;
       if(b.dataset.l!==me[0]){shake(b);setTimeout(()=>b.classList.remove('wrong'),400);sc.miss(b);first=false;return hint(t('try',nm(ABC.find((l)=>l[0]===b.dataset.l))),q)}
-      done=true;if(first){clean++;sc.good(b)}b.classList.add('go');popS();setTimeout(good,90);clearTimeout(askTimer);at++;progress((round*EACH+at)/(EACH*3));
+      done=true;if(first){clean++;sc.good(b)}b.classList.add('go');popS();setTimeout(good,90);clearTimeout(askTimer);waitId++;at++;progress((round*EACH+at)/(EACH*3));
       setTimeout(()=>{if(r!==run)return;if(at<EACH)turn();else if(++round<3)begin();else sc.end(clean/(EACH*3))},650);
     };
   };
@@ -841,7 +845,7 @@ function memory(r,sv){
       if(deck[a].m===deck[c].m){
         known.add(a).add(c);
         for(const j of [a,c])tiles[j].classList.add('done');sc.good(b);here++;found++;progress(found/total);setTimeout(good,150);
-        if(here===set.length)setTimeout(()=>{if(r!==run)return;if(++round<3)begin();else sc.end(found/tries,.55,.38)},1000);
+        if(here===set.length)afterVoice(1000,()=>{if(r!==run)return;if(++round<3)begin();else sc.end(found/tries,.55,.38)});
         return;
       }
       // Turning over new cards is how the game works. It's a mistake only when a matching card had already been seen.
@@ -903,7 +907,7 @@ function choose4(r,sv,rounds,each,make){
       const b=e.target.closest('.card');if(!b||done||r!==run)return;
       if(opts[+b.dataset.o]!==m.right){shake(b);sc.miss(b);first=false;return hint(t('tryAgain'),q)}
       done=true;b.classList.add('yes');good();say(m.right);clearTimeout(askTimer);if(first){clean++;sc.good(b)}at++;progress((round*each+at)/(rounds*each));
-      setTimeout(()=>{if(r!==run)return;if(at<each)turn();else if(++round<rounds)begin();else sc.end(clean/(rounds*each))},1300);
+      afterVoice(1000,()=>{if(r!==run)return;if(at<each)turn();else if(++round<rounds)begin();else sc.end(clean/(rounds*each))});
     };
   };
   begin();
