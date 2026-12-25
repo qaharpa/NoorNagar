@@ -35,7 +35,9 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-
 <style>
 #town{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:clip;background:linear-gradient(#1f8ff0,#6cc6fb 260px,#d5f1ff 460px)}
 .sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.sun{position:absolute;top:-190px;inset-inline-end:-170px;width:520px;height:520px;border-radius:50%;background:radial-gradient(#fff 0 13%,#fff3b0 17%,#ffe27a99 26%,#ffe27a00 66%)}
+/* The sun's middle is exactly where the moon's middle is at night. */
+.sun{--s:540px;--mt:167px;--me:calc(5vw + 75px);position:absolute;width:var(--s);height:var(--s);top:calc(var(--mt) - var(--s)/2);inset-inline-end:calc(var(--me) - var(--s)/2);border-radius:50%;background:radial-gradient(closest-side,#fffdf0 0 14%,#fff0a0 21%,#ffd84a 26%,#ffdf6e8c 30%,#ffe88a4d 48%,#ffe88a00 100%);animation:breathe 7s ease-in-out infinite}
+@media(max-width:640px){.sun{--s:240px;--mt:35px;--me:37px}}
 .bow{position:absolute;left:50%;top:120px;width:max(900px,86vw);translate:-50% 0;opacity:.5;filter:blur(6px)}
 .land{position:absolute;inset:var(--gy,300px) 0 0;background:url(img/hw.webp) 50% 0/cover}
 @media(max-width:940px){.land{background-image:url(img/ht.webp)}}
