@@ -1,1 +1,22 @@
-# NoorNagar
+# Noor Nagar
+
+Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts.
+
+Play: https://qaharpa.github.io/NoorNagar/
+
+Developed by Muhammad Qasim. This is a first version, and an Islamic teacher has not checked it yet.
+
+Names, scores and recordings are saved only in the browser of the device being used.
+
+## Credits and terms
+
+This game must stay free and without ads, because some of the parts below may not be used commercially.
+
+- **Quran recitation** (`audio/`): Mishary Alafasy, from EveryAyah.com, for personal and educational use. The reciter keeps the copyright.
+- **Quran text**: Uthmani text from the Noble Quran Encyclopedia.
+- **Arabic voice** (`voice-ar.json`): "Dii" by OpenVoiceOS and TigreGotico, CC BY-NC-SA 4.0. The clips are shared under the same licence.
+- **Urdu voice** (`voice-ur.json`): Piper "Fasih", MIT.
+- **Moon** (`img/fullmoon.webp`): map by Ruslan Kabatsayev for Stellarium, from NASA LROC data, CC BY-SA 4.0. Changed: projected to a disc and brightened. Shared under the same licence.
+- **Stars** (`img/milky.webp`): NASA star map, through CesiumJS (Apache 2.0). Changed: cropped, turned and brightened.
+- **Fonts**: Baloo Bhaijaan 2 and Amiri Quran, SIL Open Font License, loaded from Google Fonts.
+- **"Twinkle, Twinkle, Little Star"**: Jane Taylor, 1806. The other rhymes were written for Noor Nagar.

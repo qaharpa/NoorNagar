@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Nagar</title>
+<meta name="description" content="Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts.">
+<meta name="theme-color" content="#1f8ff0">
+<meta property="og:title" content="Noor Nagar"><meta property="og:description" content="Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts."><meta property="og:type" content="website"><meta property="og:url" content="https://qaharpa.github.io/NoorNagar/"><meta property="og:image" content="https://qaharpa.github.io/NoorNagar/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Noor Nagar">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1055;--pink:#ff2e88;--orange:#ff8a00;--yellow:#ffd60a;--green:#1fae4b;--teal:#00b8b0;--violet:#7a2ff2;--blue:#1687f5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#35bdfc;color:var(--ink);font:500 17px/1.45 "Baloo Bhaijaan 2","Baloo 2","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:800;line-height:1.05;text-wrap:balance}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:16px}
+.big{background:linear-gradient(#ffe95c,#ffc400);border-radius:999px;padding:12px 28px;font-weight:800;font-size:20px;box-shadow:0 6px 0 #d99a00}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #d99a00}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes no{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+@keyframes pop{40%{transform:scale(1.35)}to{transform:scale(0);opacity:0}}@keyframes in{from{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(900deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#town{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:clip;background:linear-gradient(#1f8ff0,#6cc6fb 260px,#d5f1ff 460px)}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;top:-190px;inset-inline-end:-170px;width:520px;height:520px;border-radius:50%;background:radial-gradient(#fff 0 13%,#fff3b0 17%,#ffe27a99 26%,#ffe27a00 66%)}
+.bow{position:absolute;left:50%;top:120px;width:max(900px,86vw);translate:-50% 0;opacity:.5;filter:blur(6px)}
+.land{position:absolute;inset:var(--gy,300px) 0 0;background:url(img/hw.webp) 50% 0/cover}
+@media(max-width:940px){.land{background-image:url(img/ht.webp)}}
+.cloud{position:absolute;width:230px;left:0;animation:drift 70s linear infinite}
+
+header{position:relative;padding:18px max(16px,4vw) 0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--violet);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #4a12ad)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px}
+.seg button,.round{min-height:44px;min-width:44px;border-radius:999px;padding:0 15px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pink);color:#fff}
+#levels button[aria-pressed=true]{background:var(--violet)}
+.round{background:#fff;display:grid;place-items:center;padding:0}
+.round svg{width:24px;height:24px}
+.lanterns{position:relative;display:flex;justify-content:space-around;max-width:620px;width:100%;margin:12px auto 0;padding:0 12px}
+.lanterns::before{content:"";position:absolute;inset:0 0 auto;height:26px;border-bottom:4px solid #fff;border-radius:0 0 50% 50%}
+.lanterns img{width:min(13vw,66px);margin-top:12px;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite;filter:drop-shadow(0 5px 5px #0003)}.lanterns img.lit{filter:drop-shadow(0 0 12px #fff3a0)}
+.lanterns img:nth-child(even){animation-delay:-1.6s}
+.greet{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 12px -8px}
+#hero{flex:none;width:104px;aspect-ratio:600/930;background:var(--p) 0 0/300% 100%;animation:wave 1.3s steps(1) infinite;filter:drop-shadow(0 8px 5px #0b3d0b59)}
+@keyframes wave{0%{background-position:0 0}25%{background-position:50% 0}50%{background-position:100% 0}75%{background-position:50% 0}}
+.hello{position:relative;font-weight:800;font-size:19px;line-height:1.25;background:#fff;border-radius:22px;padding:10px 18px;max-width:230px;margin-bottom:46px;box-shadow:0 6px 12px #0b2a5533}
+.hello::before{content:"";position:absolute;top:58%;inset-inline-start:-13px;border:9px solid #0000;border-inline-end-color:#fff;border-inline-start-width:0}
+@media(min-width:941px){.greet{order:1;margin:14px auto 0}.ground{order:2;padding-top:6px!important}#hero{width:112px}}
+.street{position:relative;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:10px;max-width:1240px;width:100%;margin:auto auto 0;padding:14px max(12px,3vw) 0}
+.house{display:block;transition:transform .2s;position:relative}
+.house:hover{transform:translateY(-8px) scale(1.02)}.house:active{transform:scale(.96)}
+.house img{display:block;width:100%;aspect-ratio:520/600;max-height:46vh;object-fit:contain;object-position:50% 100%}.house .won{aspect-ratio:auto;position:absolute;top:0;inset-inline-end:4%;width:17%;animation:sway 3s ease-in-out infinite;transform-origin:50% 0;filter:drop-shadow(0 0 9px #ffe98a)}
+.sign{display:block;background:linear-gradient(#fff,#ffe9b8);border:4px solid var(--c);border-radius:16px;font-weight:800;font-size:clamp(16px,2vw,21px);line-height:1.15;padding:8px 6px;margin-top:-8%;position:relative;text-align:center;box-shadow:0 7px 10px #0b3d0b55,inset 0 2px 0 #fff}
+.ground{position:relative;padding:26px max(16px,4vw) 20px;z-index:0;color:#fff;text-shadow:0 1px 5px #06300a,0 0 2px #06300a}.ground details{padding:4px 18px}.ground details[open]{background:#0a3b12c9;border-radius:22px}
+.street{z-index:1}
+.ground details{max-width:760px;margin:0 auto}.ground summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+.ground p{margin-bottom:8px}.by{text-align:center;font-weight:700}
+.link{text-decoration:underline;font-weight:700;min-height:44px}
+@media(max-width:940px){.street{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.house img{max-height:30vh}}
+@media(max-width:640px){.street{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.house img{max-height:25vh}header{justify-content:center;text-align:center}.tools{justify-content:center}.bow{top:190px}}
+</style>
+<style>
+/* ---- Night. "dark" is set on <html> after sunset. */
+#heaven{position:absolute!important;inset:0;overflow:hidden;opacity:0;transition:opacity 2.5s;pointer-events:none;background:linear-gradient(#030719,#0a1544 calc(var(--gy,460px)*.5),#1c2f78 calc(var(--gy,460px)*.86),#3f58a6 calc(var(--gy,460px) + 60px))}
+.dark #heaven,.night #heaven{opacity:1}
+#milky{position:absolute;inset:-6% -8% auto;height:max(calc(var(--gy,300px) + 60px),340px);background:url(img/milky.webp) 50% 40%/cover;mix-blend-mode:screen;animation:turn 160s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes turn{from{transform:rotate(-2.5deg) scale(1.08)}to{transform:rotate(3deg) translateX(-3%) scale(1.14)}}
+#twinkle{position:absolute;inset:0;width:100%;height:100%}
+#moon{position:absolute;top:92px;inset-inline-end:5vw;width:150px;height:150px}
+#moon::before{content:"";position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(#dfe8ffb0 0 14%,#b9ccff4d 24%,#8fa9ff1f 42%,#0000 68%);opacity:var(--full,1);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07)}}
+#moon canvas{position:relative;width:100%;height:100%;display:block}
+.night #moon{display:none}
+#play.night::before{display:none}
+#play.night #heaven{--gy:78vh}
+#play.night #heaven::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:url(img/n-blur.webp) 50% 100%/cover;-webkit-mask:linear-gradient(#0000,#000 60%);mask:linear-gradient(#0000,#000 60%);opacity:.8}
+.land::after{content:"";position:absolute;inset:0;background:url(img/n-hw.webp) 50% 0/cover;opacity:0;transition:opacity 2.5s}
+.dark .land{background-image:none}.dark .land::after{opacity:1}
+@media(max-width:940px){.land::after{background-image:url(img/n-ht.webp)}}
+@media(max-width:640px){#moon{width:70px;height:70px;top:9px;inset-inline-end:9px}#moon::before{inset:-170%}}
+.bow{transition:opacity 2.5s}.dark .bow{opacity:0}
+.cloud{transition:opacity 2.5s}.dark .cloud{opacity:.4;filter:brightness(.5) saturate(1.5)}
+#mist{position:absolute;inset:calc(var(--gy,300px) + 10px) -30% auto;height:130px;opacity:0;transition:opacity 2.5s;background:radial-gradient(closest-side,#c3d3ff52,#0000) 0 0/46% 100% repeat-x;animation:mist 60s linear infinite}
+@keyframes mist{to{background-position:46vw 0}}
+.dark #mist{opacity:.75}
+#flies{position:absolute;inset:calc(var(--gy,300px) + 70px) 0 0;z-index:1;pointer-events:none;display:none;overflow:hidden}.dark #flies{display:block}
+#flies i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(#fffbd0 0 9%,#e6ff6a 15%,#c8ff3a66 30%,#0000 66%);animation:roam var(--t) ease-in-out infinite alternate,blink var(--b) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes roam{25%{translate:calc(var(--x)*.5) calc(var(--y)*-.7)}50%{translate:calc(var(--x)*-.3) calc(var(--y)*-1)}75%{translate:var(--x) calc(var(--y)*.2)}to{translate:calc(var(--x)*.6) var(--y)}}
+@keyframes blink{0%,100%{opacity:0}35%,60%{opacity:1}75%{opacity:.15}}
+.dark .house::before{content:"";position:absolute;inset:38% -14% 6%;background:radial-gradient(closest-side,#ffb84a8c,#ff9a2e33 55%,#0000);animation:glow 4.6s ease-in-out infinite}
+.dark .house:nth-child(even)::before{animation-delay:-2.1s}
+@keyframes glow{50%{opacity:.62}}
+.dark .house>img:first-of-type{position:relative}
+.dark .sign{background:linear-gradient(#fff6d8,#ffd98a);box-shadow:0 0 24px #ffb84a80,0 7px 10px #02081f88}
+.dark #hero{filter:brightness(.8) saturate(.95) drop-shadow(0 8px 5px #02081f99)}
+.dark .lanterns::before{border-color:#c9d6ff}.dark .lanterns img:not(.lit){filter:brightness(.6) drop-shadow(0 5px 5px #0005)}.dark .lanterns img.lit{filter:drop-shadow(0 0 16px #ffd36a) drop-shadow(0 0 5px #fff3a0)}
+.dark body{background:#071038}.dark #town{background:#0a1544}
+.dark .seg,.dark .chip,.dark .round,.dark .hello{background:#eef2ff}
+.dark #play:not(.night){background:#0a1544}
+.dark #play:not(.night)::before{background:radial-gradient(circle at 50% 30%,#ffffff40,#fff0 48%),linear-gradient(color-mix(in srgb,var(--bg1) 55%,#0a1145),color-mix(in srgb,var(--bg2) 42%,#0a1145e6) 40%,color-mix(in srgb,var(--bg2) 20%,#0a114566) 72%,#0000 95%),url(img/n-blur.webp) 50% 100%/cover}
+.dark #who{background:linear-gradient(165deg,#0a1145,#3b1f94 60%,#8a2ea8)}.dark #who>p,.dark .kidc>button:first-child,.dark .kid-del{color:#fff}
+</style>
+<main id="who" hidden></main>
+<main id="town">
+  <div class="sky" aria-hidden="true"><div class="sun"></div><div id="heavens" style="display:contents"></div>
+    <svg class="bow" viewBox="0 0 1000 500" fill="none" stroke-width="21"><path stroke="#ff3b4e" d="M40 500a460 460 0 0 1 920 0"/><path stroke="#ff9a2e" d="M60 500a440 440 0 0 1 880 0"/><path stroke="#ffe14a" d="M80 500a420 420 0 0 1 840 0"/><path stroke="#4fe07a" d="M100 500a400 400 0 0 1 800 0"/><path stroke="#3aa5ff" d="M120 500a380 380 0 0 1 760 0"/><path stroke="#a466ff" d="M140 500a360 360 0 0 1 720 0"/></svg>
+    <div id="heaven"><div id="milky"></div><canvas id="twinkle"></canvas><div id="moon"><canvas width="300" height="300"></canvas></div></div>
+    <img class="cloud" src="img/cloud.webp" alt="" style="top:90px"><img class="cloud" src="img/cloud.webp" alt="" style="top:210px;width:150px;animation-duration:95s;animation-delay:-50s"><img class="cloud" src="img/cloud.webp" alt="" style="top:20px;width:300px;animation-duration:120s;animation-delay:-84s">
+    <div class="land"></div><div id="mist"></div><div id="flies"></div>
+  </div>
+  <header>
+    <h1 id="name">Noor Nagar</h1>
+    <div class="tools">
+      <button class="chip" id="me"></button>
+      <div class="seg" id="langs" role="group" aria-label="Language"><button data-v="en">English</button><button data-v="ur" lang="ur">اردو</button><button data-v="ar" lang="ar">العربية</button></div>
+      <div class="seg" id="levels" role="group" aria-label="Age"><button data-v="0" dir="ltr">4–6</button><button data-v="1" dir="ltr">7–10</button></div>
+      <button class="round" id="mute"></button>
+      <button class="round" id="dayNight"></button>
+    </div>
+  </header>
+  <div class="lanterns" id="lanterns" role="img"></div>
+  <div class="greet"><i id="hero" aria-hidden="true"></i><p class="hello" id="hello"></p></div>
+  <div class="street" id="street"></div>
+  <div class="ground">
+    <details><summary id="pt"></summary><p id="p1"></p><p id="p2"></p><p id="p3" lang="en" dir="ltr"></p><button class="link" id="reset"></button></details>
+    <p class="by" id="by"></p>
+  </div>
+</main>
+
+<style>
+#play{min-height:100%;display:flex;flex-direction:column;background:var(--bg1);position:relative;overflow:clip}
+#play::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#ffffff8c,#fff0 48%),linear-gradient(var(--bg1),color-mix(in srgb,var(--bg2) 92%,#0000) 34%,color-mix(in srgb,var(--bg2) 40%,#0000) 66%,#0000 92%),url(img/blur.webp) 50% 100%/cover}
+#play>*{position:relative}
+.bar{display:flex;align-items:center;gap:10px;padding:12px max(12px,3vw)}
+.bar h2{flex:1;color:#fff;font-size:clamp(22px,5vw,34px);text-align:center;filter:drop-shadow(0 3px 0 #0004)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.track{height:20px;margin:0 max(16px,5vw);border-radius:99px;background:#fff8;overflow:hidden;border:4px solid #fff}
+.track div{height:100%;width:0;background:linear-gradient(90deg,#ff2e88,#ff8a00,#ffd60a);border-radius:99px;transition:width .4s}
+[dir=rtl] .track div{background:linear-gradient(270deg,#ff2e88,#ff8a00,#ffd60a)}
+.ask{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:26px;margin:14px auto 0;padding:8px 20px;font-weight:800;font-size:clamp(19px,4.4vw,27px);line-height:1.25;width:fit-content;max-width:calc(100% - 28px);min-height:64px;text-align:center}
+.ask b{font-size:1.9em;line-height:1.35;color:var(--pink)}
+#stage{flex:1;display:grid;place-items:center;padding:14px max(12px,3vw) 24px;width:100%;max-width:1040px;margin:auto}
+.wrong{animation:no .35s!important}
+/* wudu */
+.wudu{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px;align-items:center;width:100%}
+.kid{width:100%;max-height:62vh;filter:drop-shadow(0 14px 12px #0003)}.kid .drops{transform-box:fill-box}
+.kid .arm{transition:transform .4s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:linear-gradient(#fff,#f1edff);border-radius:22px;border:0;border-bottom:7px solid var(--c);min-height:72px;padding:10px 12px;font-weight:700;font-size:19px;line-height:1.2;animation:in .35s backwards;box-shadow:0 10px 18px #1b0b4a40}
+.easy .cards{grid-template-columns:1fr}.easy .card{font-size:26px;min-height:104px}
+/* letters */
+.sky2{display:flex;flex-wrap:wrap;justify-content:center;gap:12px clamp(10px,4vw,44px);width:100%}
+.bal{width:clamp(96px,24vw,170px);animation:bob 2.4s ease-in-out infinite;position:relative}
+.bal:nth-child(2n){animation-delay:-.8s}.bal:nth-child(3n){animation-delay:-1.5s}
+.bal img{display:block;width:100%;filter:drop-shadow(0 12px 10px #0003)}
+.bal span{position:absolute;inset:0 0 30%;text-shadow:0 3px 6px #0005;display:grid;place-items:center;color:#fff;font-size:clamp(48px,12vw,84px);font-weight:700;line-height:1;padding-bottom:.12em}
+.bal.go{animation:pop .4s forwards}
+/* deeds */
+.field{position:relative;width:100%;height:min(64vh,620px);align-self:stretch;direction:ltr;overflow:clip;border-radius:24px}
+.deed{position:absolute;top:0;left:0;width:clamp(104px,27vw,150px);aspect-ratio:1;border-radius:50%;background:50%/104% var(--img);border:0;text-shadow:0 2px 5px #0007;filter:drop-shadow(0 10px 10px #0004);color:#fff;display:grid;place-content:center;justify-items:center;padding:6px;font-weight:700;font-size:clamp(14px,3.4vw,18px);line-height:1.1;will-change:transform}
+.deed i{font-style:normal;font-size:2.5em;line-height:1.15}
+.deed>span{display:grid;justify-items:center}
+.deed.go>span{animation:pop .35s forwards}
+#board{padding:12px 12px 0}#stage>.field{align-self:start}.board{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.board span{background:#fff;border-radius:99px;padding:5px 16px;font-weight:700}.board b{font-weight:800;color:var(--pink);font-size:1.15em}
+.pts{position:fixed!important;font-weight:800;font-size:32px;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;pointer-events:none;z-index:2;white-space:nowrap}
+.round-up{position:absolute!important;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:3;color:#fff;font-weight:800;font-size:clamp(54px,14vw,96px);line-height:1.1;-webkit-text-stroke:14px var(--violet);paint-order:stroke fill;animation:in .5s}
+.stars{display:block;width:180px!important;margin:0 auto;animation:none!important}
+/* memory */
+.memo{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2vw,12px);width:min(100%,var(--w))}
+@media(min-width:700px){.memo.m12{--n:4!important;--w:600px!important}}
+.tile{aspect-ratio:1;border-radius:22px;background:var(--violet);border:5px solid #fff;box-shadow:0 9px 15px #1b0b4a4d,inset 0 9px 14px #ffffff59,inset 0 -9px 14px #0000002e;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4.1vw,24px);line-height:1.15;transition:transform .2s;padding:4px;text-align:center}
+.tile svg{width:74%;height:74%}.tile .back{width:62%}
+.tile.up{background:#fff;border-color:var(--c)}.tile.up{animation:in .25s}
+.tile.done{background:#fff3b0;border-color:var(--yellow)}
+/* older children */
+.steps{width:100%;max-width:760px;display:grid;gap:12px;align-self:start}.steps .page{padding:4px 18px 12px;min-height:84px;font-size:clamp(22px,5vw,32px);line-height:2.1;margin:0}.steps .page:empty{display:none}
+.steps .cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.steps .card{font:400 clamp(23px,5.6vw,31px)/2.1 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;padding:0 14px 10px;color:#1c0f45}
+.ask4{width:100%;max-width:760px;display:grid;gap:18px;justify-items:center}.ask4 .cards{width:100%;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ask4 .card{font-size:clamp(20px,5vw,25px);min-height:78px;color:var(--ink)}
+.ask4.num .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.ask4.num .card{font-size:34px}
+.card.yes{background:linear-gradient(#d8ffd2,#9df08f)}
+.sum{background:linear-gradient(#fff,#fff2cf);border-radius:28px;padding:16px 24px;font-weight:800;font-size:clamp(20px,5vw,27px);line-height:1.35;text-align:center;box-shadow:0 10px 18px #1b0b4a40}.sum big{display:block;font-size:2.1em;line-height:1.25;direction:ltr}
+.view{width:100%;max-width:560px;aspect-ratio:2/1;border-radius:30px;border:7px solid #fff;position:relative;overflow:hidden;background:linear-gradient(var(--a),var(--b));box-shadow:0 12px 20px #1b0b4a4d}
+.view i{position:absolute;border-radius:50%;width:17%;aspect-ratio:1;left:var(--x);top:var(--y);translate:-50% -50%;background:var(--d);box-shadow:0 0 50px 14px var(--g)}
+.view::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:url(img/hw.webp) 50% 0/cover;filter:brightness(var(--l)) saturate(var(--s,1))}
+.view u{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+@media(max-width:640px){.ask4 .cards{grid-template-columns:1fr}.steps .cards{grid-template-columns:1fr}.ask4 .card{min-height:62px}}
+/* bedtime */
+#play.night{background:linear-gradient(#1a1060,#3b2aa8 60%,#6a3fd0)}#play.night::before{background:linear-gradient(#120a4ae6,#2a1b86cc 55%,#3b2aa8a6),url(img/blur.webp) 50% 60%/cover}.night .track{display:none}
+.night #stage{place-items:start center;align-content:start;gap:16px}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;width:100%}
+.night h3{color:#fff;margin:6px 0 0;font-size:22px;line-height:1.2;width:100%}
+.song{background:var(--c);color:#fff;border-radius:24px;padding:12px 16px;min-height:78px;text-align:start;font-weight:700;font-size:19px;line-height:1.2;display:flex;align-items:center;gap:12px;animation:in .35s backwards}
+.song svg{width:42px;height:42px;flex:none}.song small{display:block;font-size:14px;font-weight:500;margin-top:3px}
+.scene{width:100%;max-width:620px;margin:auto}.scene>svg{display:block;width:100%;max-height:48vh}
+.scene .st{cursor:pointer;transition:opacity 1.2s}.scene .st image{transform-box:fill-box;transform-origin:center;animation:sway 2.4s ease-in-out infinite}
+.scene .st.off{opacity:.28;pointer-events:none}.scene .st.off image{animation:none}
+.zz{animation:bob 3s ease-in-out infinite}
+.verse{color:#fff;text-align:center;font-weight:700;font-size:clamp(20px,5vw,28px);line-height:1.45;min-height:5.8em}
+.verse p{animation:in .8s}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.soft{background:#fff;border-radius:999px;min-height:48px;padding:8px 22px;font-weight:700}.soft[aria-pressed=true]{background:var(--yellow)}
+.soft.rec{background:#ff2e4d;color:#fff}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.panel{background:#fff;border-radius:30px;padding:22px;width:100%;max-width:520px;margin:auto;text-align:center}.panel p{margin:8px 0}.panel .soft{background:#dff6ff}.panel .soft.rec{background:#ff2e4d}
+.panel input[type=text]{font:inherit;font-size:19px;width:100%;border:3px solid var(--violet);border-radius:16px;padding:10px 14px;margin-top:8px}
+.dua{background:#fff;border-radius:28px;padding:16px 22px;margin-top:8px;text-align:center}.dua b{font-size:clamp(25px,6vw,34px);line-height:1.6;color:var(--violet);display:block}
+/* duas */
+.song.ok{outline:5px solid var(--yellow);outline-offset:-5px}.song .tick{margin-inline-start:auto;width:30px;height:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:560px;margin:auto}
+.two button{background:var(--c);color:#fff;border-radius:34px;border:6px solid #fff;padding:22px 10px;font-weight:800;font-size:clamp(24px,6vw,34px);animation:in .35s backwards}.two svg{display:block;width:62%;margin:0 auto 6px}
+.lamps{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%}.lamps img{width:30px}
+.page{background:#fffbea;border:6px solid var(--yellow);border-radius:32px;width:100%;max-width:760px;margin:auto;padding:12px 20px 18px;text-align:center;font:400 clamp(27px,6.6vw,44px)/2.25 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;color:#1c0f45}
+.page .hide{color:#0000;background:#e4dcff;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.page.all{font-size:clamp(23px,5.4vw,34px);max-height:52vh;overflow-y:auto}.page.all span+span::before{content:" "}.page .now{background:#ffe27a;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.count{font:800 64px/1.1 "Baloo Bhaijaan 2",sans-serif;color:var(--pink);display:block}
+.tap{width:min(56vw,230px);aspect-ratio:1;border-radius:50%;background:var(--green);border:9px solid #fff;color:#fff;font-weight:800;font-size:26px;margin:4px auto;display:block}.tap:active{transform:scale(.93)}
+#dim{position:absolute!important;inset:0;background:#070326;opacity:0;pointer-events:none;transition:opacity 4s;z-index:4}
+/* adding several voices at once */
+#files{position:absolute;width:1px;height:1px;opacity:0}label[for=files]:focus-within,#files:focus-visible+button{outline:4px solid var(--violet)}
+.vf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:start;padding:10px 0;border-bottom:2px solid #ece6ff}.vf button{grid-row:span 2;width:48px;height:48px}.vf button svg{width:48px;height:48px;border-radius:50%;box-shadow:0 2px 6px #2b105540}
+.vf bdi{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vf select{font:inherit;font-weight:700;min-height:44px;width:100%;border:3px solid var(--violet);border-radius:14px;background:#fff;color:var(--ink);padding:4px 10px}
+.fill{height:22px;border-radius:99px;background:#e6defc;overflow:hidden;margin:14px 0}.fill i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff2e88,#ff8a00,#ffd60a);transition:width .3s}
+/* save, compare, profiles */
+.bars{display:flex!important;align-items:end;justify-content:center;gap:9px!important;height:112px;margin:8px 0 14px;direction:ltr;flex-wrap:nowrap!important}
+.bars i{font-style:normal;font-weight:700;font-size:15px;line-height:1.2;width:46px;display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center}
+.bars i::after{content:"";height:var(--h);min-height:6px;background:#a9d8f2;border-radius:10px 10px 4px 4px}.bars i.now::after{background:linear-gradient(#ff8a00,#ff2e88)}
+.box .cmp{font-size:22px;font-weight:800;color:var(--violet);margin:2px 0}.box.sc{overflow-y:auto;max-height:100%;padding-block:10px 18px}.box.sc>#wl img{width:70px}.box.sc .stars{width:150px!important}.box.sc h2{font-size:32px}.box.sc p{margin-bottom:4px;font-size:18px}
+#who{min-height:100%;background:linear-gradient(160deg,#ff2e88,#ff8a00 55%,#ffd60a);padding:20px max(16px,4vw) 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#who h2{color:#fff;font-size:clamp(34px,8vw,52px);-webkit-text-stroke:8px var(--violet);paint-order:stroke fill}
+.kids{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:100%;max-width:820px}
+.kidc{width:140px}.kidc>button:first-child{width:100%;font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.face{display:grid;place-items:center;width:124px;height:124px;border-radius:50%;background:var(--c);border:7px solid #fff;margin:0 auto 6px}.face svg{width:66%;height:66%}
+.kidc .face{animation:in .4s}.kidc.on .face{border-color:var(--violet)}
+.kidc .soft{font-size:15px;min-height:44px;padding:4px 14px;margin-top:6px}
+.chip{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;min-height:52px;padding:4px 16px 4px 5px;font-weight:800;max-width:220px}[dir=rtl] .chip{padding:4px 5px 4px 16px}
+.chip .face{width:42px;height:42px;border-width:0;margin:0;flex:none}.chip bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#who .panel{margin:0}.heroes{display:flex;justify-content:center;gap:16px;margin:12px 0}.heroes button{width:128px;border-radius:26px;background:linear-gradient(#dff3ff,#bfe6ff);border:5px solid #fff;box-shadow:0 7px 13px #1b0b4a33;font-weight:800;font-size:20px;padding:6px 6px 4px;line-height:1.2}
+.heroes button[aria-pressed=true]{border-color:var(--violet);background:linear-gradient(#fff3b8,#ffd84a);transform:scale(1.06)}.heroes i{display:block;height:112px;border-radius:18px;background:var(--p) 50% 7%/118% no-repeat}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.picks button{border-radius:50%;justify-self:center}.picks .face{width:84px;height:84px;margin:0;border-color:#e9e2ff}.picks [aria-pressed=true] .face{border-color:var(--violet);transform:scale(1.1)}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;width:100%;max-width:980px}.hist section{background:#fff;border-radius:26px;padding:12px 16px;border-bottom:8px solid var(--c)}.hist h3{margin:0;font-size:20px}.hist p{margin:0}
+.kid-del{background:none;color:var(--ink);text-decoration:underline;font-weight:700;min-height:44px}
+/* win */
+#win{position:absolute!important;inset:0;background:#2b1055d9;display:grid;place-items:center;z-index:5;padding:16px}
+.box{background:#fff;border-radius:36px;border:8px solid var(--yellow);padding:18px 26px 26px;text-align:center;max-width:430px;width:100%;animation:in .5s}
+.box #wl img{width:130px;filter:drop-shadow(0 0 16px #ffd84a);animation:sway 2s ease-in-out infinite;transform-origin:50% 0}
+.box h2{font-size:42px;color:var(--pink);line-height:1.3}.box p{font-size:20px;font-weight:700;margin:4px 0 16px}
+.box div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.box .alt{background:#c9f5ff;box-shadow:0 6px 0 #5fc3e4}
+.bit{position:fixed!important;top:-20px;width:13px;height:18px;z-index:9;pointer-events:none;animation:fall 2.8s ease-in forwards}
+@media(max-width:640px){.wudu{grid-template-columns:1fr;gap:8px}.kid{max-height:34vh}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{font-size:17px;min-height:60px;padding:7px 8px}.easy .card{font-size:22px;min-height:78px}}
+</style>
+<main id="play" hidden>
+  <div class="bar"><button class="round" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1055" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9"/></svg></button><h2 id="gname"></h2><button class="round" id="again"><svg viewBox="0 0 24 24" fill="#2b1055"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="#2b1055" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <div class="track" aria-hidden="true"><div id="prog"></div></div>
+  <div id="board" class="board"></div>
+  <div class="ask" id="ask" role="status"></div>
+  <div id="stage"></div>
+  <div id="dim"></div>
+  <div id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="box"><span id="wl"></span><h2 id="wt"></h2><p id="wp"></p><span id="wx" style="display:block"></span><div><button class="big" id="more"></button><button class="big alt" id="back"></button></div></div></div>
+</main>
+
+<script>
+{
+const $=(id)=>document.getElementById(id), LANGS=['en','ur','ar'];
+// Every text is [English, Urdu, Arabic].
+const T={
+  name:['Noor Nagar','نور نگر','نور نگر'],hello:['Pick a house and light a lantern!','کوئی گھر چنیں اور لالٹین جلائیں!','اختر بيتاً وأضئ فانوساً!'],
+  lit:['{n} of 6 lanterns lit','6 میں سے {n} لالٹینیں روشن','{n} من 6 فوانيس مضاءة'],
+  by:['Developed by Muhammad Qasim','تیار کردہ: محمد قاسم','تطوير: محمد قاسم'],
+  pt:['For parents','والدین کے لیے','للوالدين'],
+  p1:['This is a first version. An Islamic teacher hasn’t checked it yet, so please go through it with your child. The wudu order is the one commonly taught in Sunni schools.','یہ پہلا ورژن ہے۔ ابھی کسی دینی استاد نے اس کا جائزہ نہیں لیا، اس لیے بچے کے ساتھ مل کر کھیلیں۔ وضو کی ترتیب وہ ہے جو عام طور پر اہلِ سنت کے مدارس میں سکھائی جاتی ہے۔','هذه نسخة أولى لم يراجعها معلّم شرعي بعد، فنرجو أن تتابعها مع طفلك. ترتيب الوضوء هو الشائع تعليمه في مدارس أهل السنة.'],
+  p2:['There are no ads or accounts. Names, lanterns and scores are saved only on this device. Urdu and Arabic are spoken by computer voices, which can sometimes say a word slightly wrong. They never read the Quran or duas. The Quran is recited by Mishary Alafasy, from EveryAyah.com, for personal and educational use.','اس میں نہ اشتہار ہیں نہ اکاؤنٹ۔ نام، لالٹینیں اور اسکور صرف اسی ڈیوائس پر محفوظ رہتے ہیں۔ اردو اور عربی آوازیں کمپیوٹر کی ہیں، اس لیے کبھی کوئی لفظ تھوڑا غلط ہو سکتا ہے۔ یہ قرآن یا دعائیں کبھی نہیں پڑھتیں۔ قرآن کی تلاوت مشاری العفاسی کی ہے (EveryAyah.com)، ذاتی اور تعلیمی استعمال کے لیے۔','لا إعلانات ولا حسابات. تُحفظ الأسماء والفوانيس والنتائج على هذا الجهاز فقط. الأصوات الأردية والعربية حاسوبية وقد تخطئ أحياناً في نطق كلمة، وهي لا تقرأ القرآن أو الأذكار أبداً. التلاوة بصوت مشاري العفاسي من EveryAyah.com للاستخدام الشخصي والتعليمي.'],
+  reset:['Clear this child’s lanterns and scores','اس بچے کی لالٹینیں اور اسکور صاف کریں','امسح فوانيس هذا الطفل ونتائجه'],
+  home:['Back to town','واپس نگر','العودة إلى المدينة'],hear:['Hear it again','دوبارہ سنیں','اسمع مرة أخرى'],
+  soundOn:['Turn sound on','آواز کھولیں','شغّل الصوت'],soundOff:['Turn sound off','آواز بند کریں','أوقف الصوت'],
+  win:['MashaAllah!','ماشاءاللہ!','ما شاء الله!'],won:['You lit a lantern!','آپ نے ایک لالٹین جلا دی!','لقد أضأت فانوساً!'],more:['Play again','دوبارہ کھیلیں','العب مرة أخرى'],
+  first:['What comes first?','سب سے پہلے کیا؟','ما أول خطوة؟'],next:['What comes next?','اس کے بعد کیا؟','ما الخطوة التالية؟'],notyet:['Not yet! Try another one.','ابھی نہیں! دوسرا چنیں۔','ليس بعد! جرّب غيرها.'],
+  pop:['Pop','پھوڑیں','فرقع'],try:['That is {n}. Try again!','یہ {n} ہے۔ پھر کوشش کریں!','هذا {n}. حاول مرة أخرى!'],
+  catch:['Tap the good deeds!','اچھے کاموں کو چھوئیں!','المس الأعمال الطيبة!'],oops:['Oops! Let that one float away.','اوہ! اسے جانے دیں۔','عفواً! دع هذا يذهب.'],
+  bed:['Which one tonight?','آج رات کون سی؟','أيّها الليلة؟'],family:['Our family’s songs','ہمارے گھر کے گیت','أغاني عائلتنا'],ours:['Noor Nagar rhymes','نور نگر کی نظمیں','أناشيد نور نگر'],
+  tapRec:['Tap to record','ریکارڈ کرنے کے لیے چھوئیں','المس للتسجيل'],tapPlay:['Tap to play','سننے کے لیے چھوئیں','المس للاستماع'],addSong:['Add another song','ایک اور گیت شامل کریں','أضف أغنية أخرى'],songName:['Name of the song','گیت کا نام','اسم الأغنية'],add:['Add','شامل کریں','أضف'],
+  star:['Tap a star to put it to sleep','ستارے کو چھو کر سلائیں','المس نجمة لتنام'],
+  recHelp:['Ask Mum, Dad or Grandma to sing it here. The recording stays only on this device.','امی، ابو یا دادی سے کہیں کہ یہاں گائیں۔ ریکارڈنگ صرف اسی ڈیوائس پر رہتی ہے۔','اطلب من أمي أو أبي أو جدتي أن يغنوها هنا. يبقى التسجيل على هذا الجهاز فقط.'],
+  rec:['Record','ریکارڈ کریں','سجّل'],stop:['Stop','روکیں','توقف'],recNow:['Recording… sing now!','ریکارڈنگ ہو رہی ہے… اب گائیں!','جارٍ التسجيل… غنِّ الآن!'],pick:['Choose a recording','ریکارڈنگ چنیں','اختر تسجيلاً'],
+  noMic:['The microphone isn’t available here. Record it in your phone’s voice recorder, then tap “Choose a recording”.','یہاں مائیک دستیاب نہیں۔ فون کے وائس ریکارڈر میں ریکارڈ کریں، پھر ”ریکارڈنگ چنیں“ دبائیں۔','الميكروفون غير متاح هنا. سجّل في مسجّل الصوت بهاتفك، ثم اضغط «اختر تسجيلاً».'],
+  noPlay:['This recording can’t be played here. Please try another one.','یہ ریکارڈنگ یہاں نہیں چل سکتی۔ کوئی اور آزمائیں۔','لا يمكن تشغيل هذا التسجيل هنا. جرّب غيره.'],noSave:['This device couldn’t save it.','یہ ڈیوائس اسے محفوظ نہیں کر سکی۔','تعذّر الحفظ على هذا الجهاز.'],
+  again2:['Play again and again','بار بار چلائیں','كرّر التشغيل'],change:['Change or delete','تبدیل یا حذف کریں','تغيير أو حذف'],del:['Delete','حذف کریں','احذف'],list:['All rhymes','تمام نظمیں','كل الأناشيد'],night:['Shab bakhair!','شب بخیر!','تصبحون على خير!'],
+  duaMean:['In Your name, O Allah, I die and I live.','اے اللہ! تیرے نام کے ساتھ میں مرتا ہوں اور جیتا ہوں۔','دعاء النوم'],
+  duaAsk:['What shall we recite tonight?','آج رات کیا پڑھیں؟','ماذا نتلو الليلة؟'],quran:['From the Quran','قرآن سے','من القرآن'],kalmas:['Kalmas','کلمے','الكلمات الست'],before:['Before closing your eyes','آنکھیں بند کرنے سے پہلے','قبل أن تغمض عينيك'],
+  read:['Read','پڑھیں','اقرأ'],listen:['Listen','سنیں','استمع'],how:['Read it or listen to it?','پڑھیں گے یا سنیں گے؟','تقرأ أم تستمع؟'],recited:['I recited it','میں نے پڑھ لیا','قرأتها'],test:['Hide the words','الفاظ چھپائیں','أخفِ الكلمات'],showMe:['Show me','دکھائیں','أرني'],allDuas:['All duas','تمام دعائیں','كل الأذكار'],tap:['Tap','چھوئیں','المس'],
+  duaHelp:['Ask someone at home who recites well to record it here, so you can listen in their voice. The recording stays only on this device.','گھر میں جو اچھا پڑھتا ہو اس سے یہاں ریکارڈ کروائیں، پھر اسی کی آواز میں سنیں۔ ریکارڈنگ صرف اسی ڈیوائس پر رہتی ہے۔','اطلب ممن يحسن التلاوة في البيت أن يسجّلها هنا لتستمع بصوته. يبقى التسجيل على هذا الجهاز فقط.'],
+  tonight:['Done tonight: {n}','آج رات مکمل: {n}','أُنجز الليلة: {n}'],
+  round:['Round','راؤنڈ','الجولة'],score:['Points','پوائنٹس','النقاط'],best:['Best','بہترین','الأفضل'],newBest:['New best!','نیا ریکارڈ!','رقم جديد!'],streak:['{n} in a row!','لگاتار {n}!','{n} على التوالي!'],
+  who:['Who’s playing?','کون کھیل رہا ہے؟','من يلعب؟'],newKid:['Add a child','بچہ شامل کریں','أضف طفلاً'],kidName:['What’s your name?','آپ کا نام کیا ہے؟','ما اسمك؟'],pickPic:['Pick a picture','تصویر چنیں','اختر صورة'],go:['Let’s play!','چلو کھیلیں!','هيا نلعب!'],
+  scores:['Scores','اسکور','النتائج'],noScores:['No games yet','ابھی کوئی گیم نہیں','لا ألعاب بعد'],delKid:['Delete this child and all their scores','اس بچے اور اس کے تمام اسکور حذف کریں','احذف هذا الطفل وكل نتائجه'],sure:['Tap again to delete forever','ہمیشہ کے لیے حذف کرنے کو دوبارہ دبائیں','اضغط مجدداً للحذف نهائياً'],backTo:['Back','واپس','رجوع'],
+  saved:['You have a saved game!','آپ کی محفوظ گیم موجود ہے!','لديك لعبة محفوظة!'],cont:['Continue','جاری رکھیں','تابع'],restart:['Start again','نئے سرے سے','ابدأ من جديد'],
+  last:['Last time','پچھلی بار','المرة السابقة'],up:['{n} more than last time!','پچھلی بار سے {n} زیادہ!','أكثر من المرة السابقة بـ {n}!'],same:['Same as last time!','پچھلی بار کے برابر!','مثل المرة السابقة!'],down:['Last time was {n}. You can beat it!','پچھلی بار {n} تھا۔ آپ کر سکتے ہیں!','كانت {n} في المرة السابقة. يمكنك تجاوزها!'],
+  firstAyah:['Which ayah comes first?','پہلی آیت کون سی ہے؟','ما أول آية؟'],nextAyah:['Which ayah comes next?','اگلی آیت کون سی ہے؟','ما الآية التالية؟'],tryAgain:['Not that one. Try again!','یہ نہیں۔ پھر کوشش کریں!','ليست هذه. حاول مرة أخرى!'],
+  have:['You have','آپ کے پاس ہیں','معك'],left:['How much is left for sadaqah?','صدقے کے لیے کتنا بچا؟','كم بقي للصدقة؟'],dates:['Share {n} dates equally with {k} friends.','{n} کھجوریں {k} دوستوں میں برابر بانٹیں۔','وزّع {n} تمرة على {k} أصدقاء بالتساوي.'],each:['How many does each friend get?','ہر دوست کو کتنی ملیں گی؟','كم يأخذ كل صديق؟'],
+  firstPrayer:['Which prayer is first in the day?','دن کی پہلی نماز کون سی ہے؟','ما أول صلاة في اليوم؟'],nextPrayer:['Which prayer comes next?','اگلی نماز کون سی ہے؟','ما الصلاة التالية؟'],whichPrayer:['Which prayer is at this time?','اس وقت کون سی نماز ہوتی ہے؟','أي صلاة في هذا الوقت؟'],rakats:['How many fard rakats?','کتنی فرض رکعتیں ہیں؟','كم عدد ركعات الفرض؟'],
+  which:['Which one are you?','آپ کون ہیں؟','من أنت؟'],boy:['Boy','لڑکا','ولد'],girl:['Girl','لڑکی','بنت'],
+  qari:['Mishary Alafasy','مشاری العفاسی','مشاري العفاسي'],famVoice:['Family’s voice','گھر والوں کی آواز','صوت العائلة'],pause:['Pause','ٹھہریں','إيقاف مؤقت'],goOn:['Continue','جاری رکھیں','متابعة'],
+  setup:['Add the kalma voices','کلموں کی آوازیں شامل کریں','أضف أصوات الكلمات'],setupFor:['For a grown-up: once on each device','بڑوں کے لیے: ہر ڈیوائس پر ایک بار','للكبار: مرة واحدة على كل جهاز'],
+  setupHow:['Choose all the audio files together. They are saved on this device only.','تمام آڈیو فائلیں ایک ساتھ چنیں۔ یہ صرف اسی ڈیوائس پر محفوظ ہوں گی۔','اختر كل الملفات الصوتية معاً. تُحفظ على هذا الجهاز فقط.'],
+  pickAll:['Choose the files','فائلیں چنیں','اختر الملفات'],match:['Is each file next to the right name?','کیا ہر فائل صحیح نام کے ساتھ ہے؟','هل كل ملف بجانب الاسم الصحيح؟'],skip:['Don’t use','استعمال نہ کریں','لا تستخدمه'],
+  saveAll:['Save','محفوظ کریں','احفظ'],saving:['Saving the voices… {n}','آوازیں محفوظ ہو رہی ہیں… {n}','جارٍ حفظ الأصوات… {n}'],ready:['The voices are ready!','آوازیں تیار ہیں!','الأصوات جاهزة!'],twice:['Two files have the same name chosen.','دو فائلوں کے لیے ایک ہی نام چنا گیا ہے۔','اخترت الاسم نفسه لملفين.'],
+  toNight:['Show the night','رات دکھائیں','أظهر الليل'],toDay:['Show the day','دن دکھائیں','أظهر النهار'],
+  pairs:['Find the pairs!','جوڑے ڈھونڈیں!','ابحث عن الأزواج!'],card:['Hidden card','چھپا ہوا کارڈ','بطاقة مخفية'],
+};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('noor.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('noor.'+k,JSON.stringify(v))}catch{}}};
+// Each child has their own lanterns, level, language, saved games and scores. Songs, recordings and sound are shared by the family.
+// The first child uses the plain names, so anything saved before there were profiles becomes theirs.
+let kids=store.get('kids',[]);if(!Array.isArray(kids))kids=[];
+let kid=kids.find((k)=>k.id===store.get('kid',''))??kids[0]??null;
+const mine={at:(k,who)=>{const id=(who??kid)?.id??'p0';return id==='p0'?k:id+'.'+k},get(k,d,who){return store.get(this.at(k,who),d)},set(k,v){store.set(this.at(k),v)},
+  wipe(who){const all=GAME_KEYS.flatMap((g)=>[0,1].flatMap((l)=>['log-'+g+l,'save-'+g+l,g+'-best'+l]));for(const k of ['stars','level','lang','tonight','best0','best1',...all])try{localStorage.removeItem('noor.'+this.at(k,who))}catch{}}};
+const SETS=[['wudu','letters','deeds','memory'],['surah','quiz','shop','sky']], GAME_KEYS=SETS.flat();
+let lang,level,stars,sound=store.get('sound',true),game=null,run=0;
+const loadKid=()=>{lang=mine.get('lang',store.get('lang','en'));level=mine.get('level',0)?1:0;stars=mine.get('stars',{})};loadKid();
+const L=()=>LANGS.indexOf(lang), t=(k,n='')=>T[k][L()].replace('{n}',n), w=(row)=>row[L()];
+const shuffle=(a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PAINT=['#ff2e88','#f56a00','#1687f5','#1a9e43','#7a2ff2','#e0263c','#00958f'];
+
+// ---- Sound: short effects only, no music. Speech uses the device's own voices.
+let ac;
+const tone=(f,at=0,len=.14,type='triangle',to=f)=>{if(!sound)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+len);g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}catch{}};
+const good=()=>{tone(520,0,.12);tone(780,.09,.2)}, bad=()=>tone(210,0,.2,'sine',150), popS=()=>tone(700,0,.09,'square',120);
+// Urdu and Arabic are recorded clips in voice-ur.json and voice-ar.json, so every device can speak them. English uses the device's own voice.
+// Urdu: Piper voice "Fasih" (MIT). Arabic: Piper voice "Dii" by OpenVoiceOS and TigreGotico (CC BY-NC-SA 4.0, so only while the game is free).
+const clips={};let talking=null,talkId=0;
+const loadClips=(l)=>clips[l]??=fetch(`voice-${l}.json`).then((x)=>x.ok?x.json():{}).catch(()=>({}));
+const voice=(l)=>{try{return window.speechSynthesis?.getVoices().find((v)=>v.lang.toLowerCase().startsWith(l))}catch{}};
+const hush=()=>{talkId++;try{talking?.stop()}catch{}talking=null;try{window.speechSynthesis?.cancel()}catch{}};
+async function say(text,l=lang){
+  hush();if(!sound||!text)return;const id=talkId;text=String(text);
+  if(l!=='en'){
+    try{
+      const c=(await loadClips(l))[text];if(id!==talkId)return;
+      if(c){
+        ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();
+        const buf=await ac.decodeAudioData(Uint8Array.from(atob(c),(x)=>x.charCodeAt(0)).buffer);if(id!==talkId||!sound)return;
+        const n=ac.createBufferSource();n.buffer=buf;n.connect(ac.destination);n.start();talking=n;return;
+      }
+    }catch{}
+    if(id!==talkId)return;
+  }
+  const v=voice(l);if(!v)return;
+  try{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)}catch{}
+}
+try{window.speechSynthesis?.getVoices()}catch{}
+
+// ---- Pictures
+// Rendered in 3D for Noor Nagar. The numbers follow PAINT, and lan7 is an unlit lantern.
+const pic=(name)=>`img/${name}.webp`, hue=(c)=>Math.max(0,PAINT.indexOf(c));
+const lantern=(on,c)=>`<img src="${pic('lan'+(on?hue(c):7))}" alt="" class="${on?'lit':''}">`;
+const PIC={
+moon:'<path d="M58 8a42 42 0 1 0 34 62A36 36 0 0 1 58 8z" fill="#ffb700"/>',star:'<path d="M50 5l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 38l32-3z" fill="#ff8a00"/>',
+mosque:'<path d="M20 92V56h60v36z" fill="#00b8b0"/><path d="M22 58c-4-28 22-26 28-46 6 20 32 18 28 46z" fill="#1fae4b"/><path d="M42 92V76q8-12 16 0v16z" fill="#fff"/><path d="M6 92V34h9v58zM85 92V34h9v58z" fill="#ff8a00"/><path d="M4 35q6-18 13 0zM83 35q6-18 13 0z" fill="#ffd60a"/>',
+dates:'<path d="M50 92Q54 60 48 34" stroke="#8a4b16" stroke-width="9" fill="none"/><g fill="#1fae4b"><path d="M48 34Q20 10 4 38q26-10 44-4zM48 34Q76 10 96 38q-26-10-48-4zM48 34Q40 4 14 8q24 6 34 26zM48 34Q58 2 86 10 60 14 48 34z"/></g><g fill="#a3401c"><ellipse cx="38" cy="50" rx="6" ry="9"/><ellipse cx="60" cy="50" rx="6" ry="9"/><ellipse cx="49" cy="57" rx="6" ry="9"/></g>',
+lamp:'<path d="M50 2v12" stroke="#2b1055" stroke-width="5"/><path d="M34 26q16-24 32 0z" fill="#e0263c"/><path d="M26 28h48l6 40-12 14H32L20 68z" fill="#ff2e88"/><path d="M38 36h24l4 28-7 10H41l-7-10z" fill="#fff27a"/><path d="M36 84h28l-5 12H41z" fill="#e0263c"/>',
+mat:'<path d="M20 6h60v88H20z" fill="#1687f5"/><path d="M28 14h44v72H28z" fill="#ffd60a"/><path d="M34 80V44q2-16 16-24 14 8 16 24v36z" fill="#e0263c"/><path d="M50 32v16" stroke="#ffd60a" stroke-width="3"/><circle cx="50" cy="54" r="7" fill="#ffd60a"/>',
+beads:'<path d="M50 10a30 32 0 1 0 .1 0M50 74v18" fill="none" stroke="#7a2ff2" stroke-width="3"/><g fill="#7a2ff2"><circle cx="50" cy="10" r="7"/><circle cx="68" cy="16" r="7"/><circle cx="79" cy="32" r="7"/><circle cx="79" cy="51" r="7"/><circle cx="68" cy="67" r="7"/><circle cx="32" cy="16" r="7"/><circle cx="21" cy="32" r="7"/><circle cx="21" cy="51" r="7"/><circle cx="32" cy="67" r="7"/></g><circle cx="50" cy="74" r="9" fill="#ff2e88"/><path d="M42 90h16l-3 9H45z" fill="#ff2e88"/>',
+coin:'<ellipse cx="50" cy="74" rx="36" ry="17" fill="#d98a00"/><ellipse cx="50" cy="66" rx="36" ry="17" fill="#ffd60a"/><ellipse cx="50" cy="52" rx="36" ry="17" fill="#d98a00"/><ellipse cx="50" cy="44" rx="36" ry="17" fill="#ffd60a"/><path d="M50 53c-18-10-14-22-5-21 3 0 5 3 5 4 0-1 2-4 5-4 9-1 13 11-5 21z" fill="#e0263c"/>',
+};
+
+// ---- What the games teach
+const WUDU=[
+ ['Say Bismillah','بسم اللہ پڑھیں','قل: بسم الله','mouth'],['Wash hands','ہاتھ دھوئیں','اغسل يديك','hands'],['Rinse mouth','کلی کریں','تمضمض','mouth'],
+ ['Rinse nose','ناک میں پانی ڈالیں','استنشق','nose'],['Wash face','چہرہ دھوئیں','اغسل وجهك','face'],['Wash arms to the elbows','کہنیوں تک بازو دھوئیں','اغسل ذراعيك إلى المرفقين','arms'],
+ ['Wipe head','سر کا مسح کریں','امسح رأسك','head'],['Wipe ears','کانوں کا مسح کریں','امسح أذنيك','ears'],['Wash feet to the ankles','ٹخنوں تک پاؤں دھوئیں','اغسل قدميك إلى الكعبين','feet']];
+const SPOT={mouth:[[100,96]],nose:[[100,82]],face:[[100,76]],hands:[[40,196],[160,196]],arms:[[50,166],[150,166]],head:[[100,34]],ears:[[55,78],[145,78]],feet:[[80,284],[120,284]]};
+// Letter, its English name, its Arabic name (also shown in Urdu), and a look-alike or sound-alike group.
+const ABC=[['ا','Alif','ألف'],['ب','Baa','باء'],['ت','Taa','تاء','t'],['ث','Thaa','ثاء','s'],['ج','Jeem','جيم'],['ح','Haa (from the throat)','حاء','h'],['خ','Khaa','خاء'],['د','Daal','دال','d'],['ذ','Dhaal','ذال','z'],['ر','Raa','راء'],['ز','Zaay','زاي','z'],['س','Seen','سين','s'],['ش','Sheen','شين'],['ص','Saad','صاد','s'],['ض','Daad','ضاد','d'],['ط','Taa (heavy)','طاء','t'],['ظ','Zaa (heavy)','ظاء','z'],['ع','Ayn','عين'],['غ','Ghayn','غين'],['ف','Faa','فاء'],['ق','Qaaf','قاف','k'],['ك','Kaaf','كاف','k'],['ل','Laam','لام'],['م','Meem','ميم'],['ن','Noon','نون'],['ه','Haa (light)','هاء','h'],['و','Waaw','واو'],['ي','Yaa','ياء']];
+const EASY='ابتجدرسفلمنو';
+const GOOD=[['👋','Say salaam','سلام کرنا','إلقاء السلام'],['🧸','Share toys','کھلونے بانٹنا','مشاركة الألعاب'],['🧹','Help at home','گھر میں مدد','المساعدة في البيت'],['🪴','Water plants','پودوں کو پانی','سقي النبات'],['🐈','Feed a cat','بلی کو کھلانا','إطعام قطة'],['💬','Tell the truth','سچ بولنا','قول الصدق'],['🚮','Pick up litter','کچرا اٹھانا','رفع القمامة'],['🪙','Give sadaqah','صدقہ دینا','إعطاء الصدقة'],['💐','Visit the sick','بیمار کی عیادت','زيارة المريض'],['😊','Smile','مسکرانا','الابتسام'],['🤲','Say thank you','شکریہ کہنا','قول شكراً'],['👵','Help Grandma','دادی کی مدد','مساعدة الجدة']];
+const UNKIND=[['😡','Shouting','چیخنا','الصراخ'],['👊','Hitting','مارنا','الضرب'],['🤥','Lying','جھوٹ بولنا','الكذب'],['😝','Teasing','مذاق اڑانا','السخرية'],['🚰','Wasting water','پانی ضائع کرنا','إهدار الماء'],['🗑️','Wasting food','کھانا ضائع کرنا','إهدار الطعام'],['🙈','Ignoring Mum','امی کی بات نہ سننا','تجاهل أمي']];
+const MEMO=[['moon','Moon','چاند','قمر'],['mosque','Mosque','مسجد','مسجد'],['lamp','Lantern','لالٹین','فانوس'],['mat','Prayer mat','جائے نماز','سجادة'],['dates','Date palm','کھجور','نخلة'],['beads','Tasbih','تسبیح','مسبحة'],['coin','Sadaqah','صدقہ','صدقة'],['star','Star','ستارہ','نجمة']];
+const GAMES={
+ wudu:{name:['Wudu Splash','وضو سپلیش','رذاذ الوضوء'],c:'#ff8a00',bg:['#00b8b0','#13c9c0']},
+ letters:{name:['Letter Pop','حروف کے غبارے','بالونات الحروف'],c:'#7a2ff2',bg:['#27a9f7','#46bbff']},
+ deeds:{name:['Good Deed Catch','نیکیاں پکڑو','اجمع الحسنات'],c:'#e0263c',bg:['#ff9d1c','#ffb03d']},
+ memory:{name:['Moon Memory','چاند کی یادداشت','ذاكرة القمر'],c:'#1687f5',bg:['#f23c93','#ff56a6']},
+ surah:{name:['Surah Steps','سورت کی سیڑھی','درجات السورة'],c:'#1687f5',bg:['#1b8ff5','#27c06a']},
+ quiz:{name:['Quiz Castle','سوالوں کا قلعہ','قلعة الأسئلة'],c:'#ff2e88',bg:['#ff8a1c','#ffc21a']},
+ shop:{name:['Sadaqah Shop','صدقہ دکان','متجر الصدقة'],c:'#00958f',bg:['#ff4f9d','#ff9a3c']},
+ sky:{name:['Prayer Sky','نمازوں کا آسمان','سماء الصلوات'],c:'#7a2ff2',bg:['#6a48f0','#35a5ff']},
+ sleep:{name:['Sleepy House','نیند گھر','بيت النوم'],c:'#4a2fd0',bg:['#1a1060','#1a1060']},
+ dua:{name:['Night Duas','رات کی دعائیں','أذكار الليل'],c:'#1a9e43',bg:['#1a1060','#1a1060']},
+};
+const KEYS=Object.keys(GAMES), NIGHT=['sleep','dua'];
+
+const esc=(x)=>String(x).replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`);
+// ---- Children
+const FACES=[['star','#7a2ff2'],['moon','#1687f5'],['lamp','#ffd60a'],['mosque','#ff8ac2'],['dates','#ffb03d'],['coin','#1a9e43']];
+const isGirl=()=>kid?.who==='girl';
+const heroes=(now)=>`<div class="heroes" role="group" aria-label="${t('which')}">${['boy','girl'].map((x)=>`<button type="button" data-who="${x}" aria-pressed="${x===now}"><i style="--p:url(${pic(x==='girl'?'girl':'kid')})"></i>${t(x)}</button>`).join('')}</div>`;
+const setWho=(k,x)=>{k.who=x;store.set('kids',kids);good()};
+/** Asked once for a child whose profile was made before there was a choice. */
+function pickWho(){const p=page(`<h2>${t('which')}</h2>${face(kid)}<p style="font-weight:800;font-size:22px"><bdi>${esc(kid.name)}</bdi></p>${heroes()}`);p.onclick=(e)=>{const b=e.target.closest('[data-who]');if(b){setWho(kid,b.dataset.who);town()}}}
+const face=(k)=>{const f=FACES[k?.pic]??FACES[0];return `<span class="face" style="--c:${f[1]}"><svg viewBox="0 0 100 100" aria-hidden="true">${PIC[f[0]]}</svg></span>`};
+const bars=(list,now)=>{const top=Math.max(1,...list);return `<div class="bars" aria-hidden="true">${list.map((n,i)=>`<i class="${now&&i===list.length-1?'now':''}" style="--h:${Math.round(n/top*76)}%">${n}</i>`).join('')}</div>`};
+const page=(html)=>{run++;game=null;quiet();$('town').hidden=$('play').hidden=true;const p=$('who');p.hidden=false;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';p.innerHTML=html;scrollTo(0,0);return p};
+function who(){
+  if(!kids.length)return addKid();
+  const p=page(`<h2>${t('who')}</h2><div class="kids">${kids.map((k,i)=>`<div class="kidc${k===kid?' on':''}"><button data-k="${i}">${face(k)}<bdi>${esc(k.name)}</bdi></button><button class="soft" data-h="${i}" aria-label="${t('scores')}: ${esc(k.name)}">${t('scores')}</button></div>`).join('')}<div class="kidc"><button data-add><span class="face" style="--c:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68M16 50h68" stroke="#1a9e43" stroke-width="15" stroke-linecap="round"/></svg></span>${t('newKid')}</button></div></div>`);
+  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town()}};
+}
+function addKid(){
+  let face_=kids.length%FACES.length, hero='';
+  const p=page(`<h2>${t('kidName')}</h2><form class="panel"><input type="text" id="kn" maxlength="20" dir="auto" autocomplete="off" aria-label="${t('kidName')}"><p style="margin-top:14px;font-weight:700">${t('which')}</p>${heroes('')}<p style="font-weight:700">${t('pickPic')}</p><div class="picks">${FACES.map((f,i)=>`<button type="button" data-p="${i}" aria-label="${t('pickPic')} ${i+1}">${face({pic:i})}</button>`).join('')}</div><button class="big">${t('go')}</button>${kids.length?`<div class="row"><button type="button" class="soft" data-back>${t('backTo')}</button></div>`:''}</form>`);
+  const mark=()=>p.querySelectorAll('[data-p]').forEach((b)=>b.setAttribute('aria-pressed',+b.dataset.p===face_));mark();
+  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)who();else if(b.dataset.p){face_=+b.dataset.p;mark();tone(500+face_*60)}else if(b.dataset.who){hero=b.dataset.who;p.querySelectorAll('[data-who]').forEach((x)=>x.setAttribute('aria-pressed',x===b));tone(620)}};
+  p.querySelector('form').onsubmit=(e)=>{
+    e.preventDefault();const name=$('kn').value.trim();if(!name){shake($('kn'));$('kn').focus();return}if(!hero){shake(p.querySelector('.heroes'));p.querySelector('.heroes').scrollIntoView({block:'center'});return}
+    const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town();
+  };
+}
+function scoresOf(k){
+  const lv=mine.get('level',0,k)?1:0, st=mine.get('stars',{},k), lit=SETS[lv].filter((g)=>st[g+lv]).length+!!st.sleep0+!!st.dua0, rows=GAME_KEYS.flatMap((g)=>[0,1].map((l)=>({g,l,log:mine.get('log-'+g+l,[],k)}))).filter((x)=>x.log.length);
+  const p=page(`<h2><bdi>${esc(k.name)}</bdi></h2>${face(k)}<p style="font-weight:800;font-size:20px">${t('lit',lit)}</p>${heroes(k.who)}${rows.length?`<div class="hist">${rows.map((x)=>`<section style="--c:${GAMES[x.g].c}"><h3>${w(GAMES[x.g].name)} <span dir="ltr">(${x.l?'7–10':'4–6'})</span></h3>${bars(x.log.slice(-5).map((y)=>+y.s||0))}<p>${t('best')}: <b>${Math.max(...x.log.map((y)=>+y.s||0),+mine.get(bestKey(x.g,x.l),0,k)||0)}</b></p></section>`).join('')}</div>`:`<p style="font-weight:700">${t('noScores')}</p>`}<button class="big" data-back>${t('backTo')}</button><button class="kid-del" data-del>${t('delKid')}</button>`);
+  p.onclick=(e)=>{
+    const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)return who();if(b.dataset.who){setWho(k,b.dataset.who);return scoresOf(k)}
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}
+    mine.wipe(k);kids=kids.filter((x)=>x!==k);store.set('kids',kids);if(kid===k){kid=kids[0]??null;store.set('kid',kid?.id??'');loadKid()}who();
+  };
+}
+const bestKey=(g,l)=>g==='deeds'?'best'+l:`${g}-best${l}`;
+
+const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${x}</a>`;
+const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Piper “Fasih”, MIT. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
+// ---- Day and night
+/** Rough places for common time zones, so sunset is close to the real one without asking for a location. */
+const PLACES={'Australia/Sydney':[-34,151],'Australia/Brisbane':[-27.5,153],'Australia/Melbourne':[-38,145],'Australia/Perth':[-32,116],'Australia/Adelaide':[-35,139],'Australia/Hobart':[-43,147],'Australia/Darwin':[-12,131],'Pacific/Auckland':[-37,175],'Asia/Karachi':[28,69],'Asia/Kolkata':[23,79],'Asia/Calcutta':[23,79],'Asia/Dhaka':[24,90],'Asia/Kabul':[34,69],'Asia/Dubai':[25,55],'Asia/Riyadh':[24,44],'Asia/Qatar':[25,51],'Asia/Kuwait':[29,48],'Asia/Istanbul':[41,29],'Europe/Istanbul':[41,29],'Africa/Cairo':[30,31],'Asia/Kuala_Lumpur':[3,102],'Asia/Singapore':[1,104],'Asia/Jakarta':[-6,107],'Europe/London':[52,0],'Europe/Paris':[49,2],'Europe/Berlin':[52,13],'America/New_York':[41,-74],'America/Toronto':[44,-79],'America/Chicago':[42,-88],'America/Los_Angeles':[34,-118]};
+let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+const HERE=PLACES[zone]??[25,-new Date().getTimezoneOffset()/4], SOUTH=HERE[0]<-5;
+/** Height of the sun above the horizon, in degrees. */
+const sunHeight=(d=new Date())=>{
+  const R=Math.PI/180, n=d/864e5-10957.5, g=(357.528+.9856003*n)*R, l=(280.46+.9856474*n+1.915*Math.sin(g)+.02*Math.sin(2*g))*R, e=23.439*R;
+  const dec=Math.asin(Math.sin(e)*Math.sin(l)), ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)), h=(280.46061837+360.98564736629*n+HERE[1])*R-ra;
+  return Math.asin(Math.sin(HERE[0]*R)*Math.sin(dec)+Math.cos(HERE[0]*R)*Math.cos(dec)*Math.cos(h))/R;
+};
+/** 0 is a new moon and 0.5 a full moon. */
+const moonAge=(d=new Date())=>(((d/864e5-10962.76)/29.530588853)%1+1)%1;
+let dark=sunHeight()<-1.5, was=dark, peek=null;
+document.documentElement.classList.toggle('dark',dark);
+function sunset(){
+  const real=sunHeight()<-1.5;if(real!==was){was=real;peek=null}
+  const next=peek??real;if(next===dark)return;dark=next;
+  document.documentElement.classList.toggle('dark',dark);
+  document.querySelectorAll('.house').forEach((b)=>{b.querySelector('img').src=pic((dark?'n-':'h-')+b.dataset.g)});
+  dayNightButton();rouse();
+}
+function dayNightButton(){
+  $('dayNight').setAttribute('aria-label',t(dark?'toDay':'toNight'));
+  $('dayNight').innerHTML=dark?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ff9a00"/><path d="M12 1.5v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="#ff9a00" stroke-width="2.400" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11z" fill="#3b2aa8"/></svg>';
+}
+setInterval(sunset,3e4);addEventListener('visibilitychange',()=>{if(!document.hidden){sunset();rouse()}});
+
+/** The moon is a real lunar map lit from tonight's true direction, so the crescent grows and shrinks through the Islamic month. */
+{const im=new Image();im.onload=()=>{
+  const c=$('moon').querySelector('canvas'), x=c.getContext('2d',{willReadFrequently:true}), n=300, age=Math.min(.965,Math.max(.035,moonAge())), a=age*2*Math.PI, sx=Math.sin(a), sz=-Math.cos(a);
+  x.drawImage(im,0,0,n,n);let p;try{p=x.getImageData(0,0,n,n)}catch{return}const q=p.data;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,v=(j+.5)/n*2-1,k=(j*n+i)*4,z=Math.sqrt(Math.max(0,1-u*u-v*v));let l=Math.min(1,Math.max(0,(u*sx+z*sz+.03)/.3));l=l*l*(3-2*l);const f=.07+.98*l;q[k]*=f;q[k+1]*=f;q[k+2]=q[k+2]*f+10*(1-l)}
+  x.putImageData(p,0,0);if(SOUTH)c.style.transform='rotate(180deg)';
+  $('moon').style.setProperty('--full',(.3+.7*(1-Math.cos(a))/2).toFixed(2));
+};im.src=pic('fullmoon')}
+
+/** Stars that twinkle, and now and then a shooting star. It rests whenever the sky can't be seen. */
+const TINT=['#ffffff','#ffffff','#dbe6ff','#bcd0ff','#fff0d2','#ffdcb0'];
+const FIELD=Array.from({length:230},()=>{const m=Math.random()**5;return {x:Math.random(),y:Math.random(),r:.55+m*1.5,b:.45+m*.55,s:.6+Math.random()*2.6,p:Math.random()*7,c:TINT[Math.floor(Math.random()*6)],big:m>.45}});
+const STILL=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let beat=0,last=0,streak=null,nextStreak=0;
+const hang=(where)=>{if($('heaven').parentNode!==where){where.prepend($('heaven'));last=0}rouse()};
+const skyOn=()=>!document.hidden&&(!$('town').hidden&&dark||!$('play').hidden&&$('play').classList.contains('night'));
+function rouse(){if(!beat&&skyOn())beat=requestAnimationFrame(shine)}
+function shine(now){
+  beat=0;if(!skyOn())return;if(!STILL)beat=requestAnimationFrame(shine);if(now-last<32)return;last=now;
+  const c=$('twinkle'), W=c.clientWidth, H=Math.min(c.clientHeight,innerHeight*1.2), d=Math.min(2,devicePixelRatio||1);if(!W||!H)return;
+  const w=Math.round(W*d), h=Math.round(H*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.height=H+'px'}
+  const x=c.getContext('2d'), T=now/1000, low=$('town').hidden?H*.72:Math.min(H,parseFloat($('town').style.getPropertyValue('--gy'))+30||300);
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
+  for(const s of FIELD){
+    const X=s.x*W, Y=s.y*low, tw=STILL?1:.62+.26*Math.sin(T*s.s+s.p)+.12*Math.sin(T*s.s*2.7+s.p*3);
+    x.globalAlpha=Math.max(0,s.b*tw*(1-(s.y**4)*.8));x.fillStyle=s.c;x.beginPath();x.arc(X,Y,s.r,0,7);x.fill();
+    if(s.big){const R=s.r*(5+3*tw),g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,s.c+'88');g.addColorStop(1,s.c+'00');x.fillStyle=g;x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.fillRect(X-R,Y-.35,R*2,.7);x.fillRect(X-.35,Y-R,.7,R*2)}
+  }
+  if(!nextStreak)nextStreak=T+3;
+  if(T>nextStreak){const left=Math.random()<.5;streak={x:W*(left?.1+.3*Math.random():.6+.3*Math.random()),y:low*(.05+.35*Math.random()),vx:(left?1:-1)*(380+260*Math.random()),vy:120+120*Math.random(),t:T};nextStreak=T+6+Math.random()*9}
+  if(streak){const q=(T-streak.t)/.95;if(q>1)streak=null;else{
+    const X=streak.x+streak.vx*q*.95,Y=streak.y+streak.vy*q*.95,l=Math.min(1,q*4)*.24,A=X-streak.vx*l,B=Y-streak.vy*l,g=x.createLinearGradient(X,Y,A,B);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.25,'#cfe0ffaa');g.addColorStop(1,'#9fc0ff00');x.globalAlpha=Math.sin(Math.PI*Math.min(1,q*1.02))**.6;x.strokeStyle=g;x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(X,Y);x.lineTo(A,B);x.stroke();
+  }}
+  x.globalAlpha=1;
+}
+$('flies').innerHTML=Array.from({length:24},()=>{const f=(a,b)=>(a+Math.random()*(b-a)).toFixed(1);return `<i style="left:${f(2,94)}%;top:${f(4,92)}%;scale:${f(.5,1.1)};--x:${f(-70,70)}px;--y:${f(25,80)}px;--t:${f(9,18)}s;--b:${f(3,7)}s;--d:-${f(0,12)}s"></i>`}).join('');
+
+// ---- Town
+/** On phones the grass begins behind the waving child's knees, and on wide screens behind the houses. */
+const place=()=>{
+  const f=$('street').firstChild, H=$('town').offsetHeight;if(!f||!H)return;const h=$('hero');
+  const y=innerWidth>940?f.offsetTop+$('street').offsetTop+f.offsetHeight*.3:(h.offsetTop+h.parentNode.offsetTop+h.offsetHeight*.5-H*.095)/.905;
+  $('town').style.setProperty('--gy',Math.max(120,Math.round(y))+'px');
+};
+addEventListener('resize',place);$('street').addEventListener('load',place,true);document.fonts?.ready.then(place);addEventListener('load',place);
+function town(){
+  game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  if(kid&&!kid.who)return pickWho();
+  $('p3').innerHTML=CREDITS;$('hero').style.setProperty('--p',`url(${pic(isGirl()?'wave-girl':'wave-boy')})`);
+  delete $('reset').dataset.sure;$('who').hidden=true;$('me').innerHTML=`${face(kid)}<bdi>${esc(kid?.name??'')}</bdi>`;$('me').setAttribute('aria-label',`${kid?.name??''}. ${t('who')}`);
+  for(const k of ['name','hello','by','pt','p1','p2','reset'])$(k).textContent=t(k);
+  for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.v===lang);
+  for(const b of $('levels').children)b.setAttribute('aria-pressed',+b.dataset.v===level);
+  $('mute').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));
+  $('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="#2b1055"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="${sound?'M16 8q3 4 0 8M19 5q5 7 0 14':'M16 9l6 6M22 9l-6 6'}" fill="none" stroke="#2b1055" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  const here=[...SETS[level],...NIGHT], won=(k)=>!!stars[k+(NIGHT.includes(k)?0:level)], lit=here.map(won);
+  $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
+  $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
+  $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${pic((dark?'n-':'h-')+k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
+  dayNightButton();scrollTo(0,0);loadClips('ar');if(lang==='ur')loadClips('ur');
+}
+$('langs').onclick=(e)=>{const v=e.target.dataset.v;if(v){lang=v;mine.set('lang',v);store.set('lang',v);town()}};
+$('levels').onclick=(e)=>{const v=e.target.dataset.v;if(v){level=+v;mine.set('level',level);tone(500+level*200);town()}};
+$('mute').onclick=()=>{sound=!sound;store.set('sound',sound);town();good()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}mine.wipe();mine.set('lang',lang);mine.set('level',level);stars={};town()};
+$('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();open(b.dataset.g)}};
+$('dayNight').onclick=()=>{peek=!dark;tone(dark?700:420,0,.3,'sine');sunset();};
+$('home').onclick=$('back').onclick=town;$('me').onclick=who;addEventListener('pagehide',()=>{quiet();hush()});
+$('more').onclick=()=>open(game);
+$('again').onclick=()=>speak();
+
+// ---- Shared by all games
+let speak=()=>{}, askTimer;
+const progress=(n)=>{$('prog').style.width=n*100+'%'};
+/** Shows the question and reads it aloud. "letter" is an Arabic letter shown large, "arabic" is its spoken name. */
+function ask(text,{letter='',arabic=''}={}){
+  clearTimeout(askTimer);$('ask').textContent=text;
+  if(letter){const b=document.createElement('b');b.textContent=letter;b.lang='ar';$('ask').append(b)}
+  speak=()=>arabic?say(arabic,'ar'):say(text);speak();
+}
+const hint=(text,then)=>{bad();const again=speak;$('ask').textContent=text;say(text);clearTimeout(askTimer);const r=run;askTimer=setTimeout(()=>r===run&&then(again),1700)};
+const shake=(el)=>{el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong')};
+function open(k){
+  game=k;run++;quiet();document.querySelectorAll('.bit').forEach((b)=>b.remove());const g=GAMES[k];$('play').classList.toggle('night',NIGHT.includes(k));hang($(NIGHT.includes(k)?'play':'heavens'));light();$('town').hidden=true;$('play').hidden=false;$('win').hidden=true;
+  $('play').style.setProperty('--bg1',g.bg[0]);$('play').style.setProperty('--bg2',g.bg[1]);
+  $('gname').textContent=w(g.name);$('home').setAttribute('aria-label',t('home'));$('again').setAttribute('aria-label',t('hear'));
+  $('stage').className=level?'hard':'easy';$('stage').onclick=null;$('stage').innerHTML='';$('board').innerHTML='';document.querySelectorAll('.round-up,.pts').forEach((b)=>b.remove());progress(0);scrollTo(0,0);
+  const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
+  if(!(sv?.round>0))return play(r);
+  $('stage').innerHTML=`<div class="panel"><p style="font-size:22px;font-weight:800">${t('round')} ${+sv.round+1} · ${t('score')}: ${+sv.score||0}</p><div class="row"><button class="big" id="cont">${t('cont')}</button><button class="soft" id="anew">${t('restart')}</button></div></div>`;ask(t('saved'));
+  $('cont').onclick=()=>r===run&&play(r,sv);$('anew').onclick=()=>{if(r!==run)return;mine.set('save-'+k+level,null);play(r)};
+}
+function finish(extra='',more=''){
+  const r=run;setTimeout(()=>{
+    if(r!==run)return;
+    stars[game+level]=1;mine.set('stars',stars);
+    $('wl').innerHTML=lantern(true,GAMES[game].c);$('wt').textContent=t('win');$('wp').textContent=t('won');$('wp').insertAdjacentHTML('beforeend',extra);$('wx').innerHTML=more;$('win').firstElementChild.classList.toggle('sc',!!more);$('more').textContent=t('more');$('back').textContent=t('home');
+    $('win').hidden=false;$('more').focus();[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
+    say(T.win[lang==='ur'?1:2],lang==='ur'?'ur':'ar');confetti();
+  },700);
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<70;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}%;background:${PAINT[i%7]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*.9}s;border-radius:${i%3?3:9}px`;$('play').append(b);setTimeout(()=>b.remove(),4000)}
+}
+
+// ---- Rounds and points, the same in all four day games. Nobody loses.
+// Right first time is 10 points, or 20 from the third in a row. Every wrong choice ends the streak and costs 5 points, but never below zero.
+// "sv" is a saved game, and "keep" gives what else the game needs to carry on from the start of a round.
+function scoring(r,rounds,sv,keep){
+  const key=bestKey(game,level), id=game+level, best=+mine.get(key,0)||0, old=mine.get('log-'+id,[]), log=Array.isArray(old)?old:[], last=log.length?+log.at(-1).s||0:null;
+  let score=+sv?.score||0,row=0,round=+sv?.round||0;
+  $('board').innerHTML=`<span>${t('round')} <b id="dr" dir="ltr"></b></span><span>${t('score')} <b id="ds"></b></span>${last===null?'':`<span>${t('last')} <b>${last}</b></span>`}<span>${t('best')} <b>${best}</b></span>`;
+  const draw=()=>{$('dr').textContent=`${round+1}/${rounds}`;$('ds').textContent=score};draw();
+  const flash=(el,text)=>{const b=el.getBoundingClientRect(),p=document.createElement('div');p.className='pts';p.dir='auto';p.textContent=text;$('play').append(p);p.style.left=`${Math.max(6,Math.min(b.left+b.width/2-p.offsetWidth/2,innerWidth-p.offsetWidth-6))}px`;p.style.top=`${Math.max(60,b.top)}px`;p.animate([{transform:'none',opacity:1},{transform:'translateY(-60px)',opacity:0}],{duration:1000,easing:'ease-out'});setTimeout(()=>p.remove(),950)};
+  return {
+    good(el){row++;const n=row>=3?20:10;score+=n;draw();flash(el,`\u200e+${n}\u200e${row>=3?' '+t('streak',row):''}`)},
+    miss(el){row=0;if(score){score=Math.max(0,score-5);draw();flash(el,'\u200e−5')}},
+    reset(){row=0},
+    /** Shows the round's number, then starts it. */
+    start(n,then){
+      round=n;draw();mine.set('save-'+id,n?{round:n,score,...keep()}:null);const b=document.createElement('div');b.className='round-up';b.dir='auto';b.textContent=`${t('round')} ${n+1}`;$('play').append(b);
+      if(n)[523,659,784].forEach((f,i)=>tone(f,i*.1,.18));
+      setTimeout(()=>{b.remove();if(r===run)then()},1300);
+    },
+    /** Three stars for "high" or better, two for "mid" or better. Everyone who finishes gets one. */
+    end(share,high=.85,mid=.5){
+      const isBest=score>best;if(isBest)mine.set(key,score);mine.set('save-'+id,null);log.push({s:score,d:Date.now()});mine.set('log-'+id,log.slice(-20));const lit=share>=high?3:share>=mid?2:1;
+      const cmp=last===null?'':score>last?t('up',score-last):score===last?t('same'):t('down',last);
+      finish(`<br><span>${t('score')}: ${score}${isBest?` · ${t('newBest')}`:` · ${t('best')}: ${best}`}</span>`,`<svg class="stars" viewBox="0 0 300 100" aria-hidden="true">${[0,1,2].map((i)=>`<g transform="translate(${i*100})" opacity="${i<lit?1:.18}">${PIC.star}</g>`).join('')}</svg>${cmp?`<p class="cmp">${cmp}</p>${bars(log.slice(-5).map((x)=>+x.s||0),true)}`:''}`);
+    },
+  };
+}
+
+// ---- 1. Wudu Splash
+const KID=()=>`<svg class="kid" viewBox="0 0 200 310" aria-hidden="true"><image href="${pic(isGirl()?'girl':'kid')}" width="200" height="310"/><g id="drops"></g></svg>`;
+function splash(where){
+  tone(900,0,.12,'sine',300);tone(700,.1,.14,'sine',250);
+  $('drops').innerHTML=SPOT[where].map(([x,y])=>`<g><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fff" stroke-width="4"/>${[0,60,120,180,240,300].map((a)=>`<path transform="translate(${x} ${y}) rotate(${a}) translate(0 -29)" d="M0-9q8 10 0 14-8-4 0-14z" fill="#4fd0ff" stroke="#fff" stroke-width="2"/>`).join('')}</g>`).join('');
+  $('drops').animate([{opacity:0},{opacity:1},{opacity:1},{opacity:0}],{duration:1500,fill:'forwards'});
+}
+function wudu(r,sv){
+  // Each round is the whole wudu in order, with more cards to choose from.
+  const SHOWN=level?[3,5,9]:[2,3], sc=scoring(r,SHOWN.length,sv,()=>({clean})), all=SHOWN.length*9;
+  $('stage').innerHTML=`<div class="wudu">${KID()}<div class="cards"></div></div>`;
+  const box=$('stage').querySelector('.cards');let round=+sv?.round||0,at=0,clean=+sv?.clean||0,first=true,busy=true;progress(round*9/all);
+  const card=(i)=>`<button class="card" data-i="${i}" style="--c:${PAINT[i%7]}">${WUDU[i][L()]}</button>`;
+  const question=()=>ask(t(at?'next':'first'));
+  const deal=()=>{
+    const later=WUDU.map((_,i)=>i).slice(at+1);
+    if(SHOWN[round]<9)box.innerHTML=shuffle([at,...shuffle(later).slice(0,SHOWN[round]-1)]).map(card).join('');
+    else if(!at)box.innerHTML=shuffle(WUDU.map((_,i)=>i)).map(card).join('');
+    first=true;busy=false;question();
+  };
+  const begin=()=>{at=0;box.innerHTML='';sc.start(round,deal)};
+  box.onclick=(e)=>{
+    const b=e.target.closest('.card');if(!b||busy||r!==run)return;
+    if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),question)}
+    busy=true;if(first){clean++;sc.good(b)}splash(WUDU[at][3]);say(WUDU[at][L()]);clearTimeout(askTimer);$('ask').textContent=WUDU[at][L()];
+    at++;progress((round*9+at)/all);if(SHOWN[round]===9)b.remove();else box.innerHTML='';
+    askTimer=setTimeout(()=>{
+      if(r!==run)return;if(at<9)return deal();
+      if(++round<SHOWN.length)begin();else sc.end(clean/all);
+    },level?900:1300);
+  };
+  begin();
+}
+
+// ---- 2. Letter Pop
+const balloon=(c)=>`<img src="${pic('bal'+hue(c))}" alt="">`;
+function letters(r,sv){
+  const BALLOONS=level?[4,5,6]:[2,3,4], EACH=6, sc=scoring(r,3,sv,()=>({clean})), pool=level?ABC:ABC.filter((l)=>EASY.includes(l[0]));
+  const nm=(l)=>lang==='en'?l[1]:l[2];let round=+sv?.round||0,at=0,clean=+sv?.clean||0,turns=[];progress(round/3);
+  const turn=()=>{
+    const me=turns[at], others=shuffle(pool.filter((l)=>l!==me&&!(l[3]&&l[3]===me[3]))).slice(0,BALLOONS[round]-1);
+    $('stage').innerHTML=`<div class="sky2">${shuffle([me,...others]).map((l,i)=>`<button class="bal" data-l="${l[0]}" lang="ar" aria-label="${l[0]}">${balloon(PAINT[(i*2+at)%7])}<span>${l[0]}</span></button>`).join('')}</div>`;
+    const q=()=>ask(`${t('pop')}: ${nm(me)}`,{letter:level?'':me[0],arabic:me[2]});q();
+    let done=false,first=true;
+    $('stage').firstChild.onclick=(e)=>{
+      const b=e.target.closest('.bal');if(!b||done||r!==run)return;
+      if(b.dataset.l!==me[0]){shake(b);setTimeout(()=>b.classList.remove('wrong'),400);sc.miss(b);first=false;return hint(t('try',nm(ABC.find((l)=>l[0]===b.dataset.l))),q)}
+      done=true;if(first){clean++;sc.good(b)}b.classList.add('go');popS();setTimeout(good,90);clearTimeout(askTimer);at++;progress((round*EACH+at)/(EACH*3));
+      setTimeout(()=>{if(r!==run)return;if(at<EACH)turn();else if(++round<3)begin();else sc.end(clean/(EACH*3))},650);
+    };
+  };
+  const begin=()=>{at=0;turns=shuffle(pool.filter((l)=>!turns.includes(l))).slice(0,EACH);$('stage').innerHTML='';sc.start(round,turn)};
+  begin();
+}
+
+// ---- 3. Good Deed Catch: three rounds, each a little faster. Nobody loses: missed deeds just don't score.
+function deeds(r,sv){
+  const ROUNDS=3, GOODS=level?10:6, BADS=level?[5,6,7]:[2,3,3], SPEED=level?[.19,.23,.27]:[.125,.145,.165], GAP=level?[1,.85,.72]:[1.7,1.5,1.3];
+  const total=GOODS*ROUNDS+BADS.reduce((a,b)=>a+b), sc=scoring(r,ROUNDS,sv,()=>({caught,past}));
+  let round=+sv?.round||0,caught=+sv?.caught||0,past=+sv?.past||0,queue=[],wait=1,last=0,lane=-1,rest=true,over=false,goods=[],bads=[];
+  $('stage').innerHTML='<div class="field"></div>';
+  progress(past/total);const field=$('stage').firstChild, live=new Set(), q=()=>ask(t('catch'));
+  const take=(isGood)=>{if(isGood){if(!goods.length)goods=shuffle(GOOD);return goods.pop()}if(!bads.length)bads=shuffle(UNKIND);return bads.pop()};
+  const begin=()=>{
+    queue=shuffle([...Array(GOODS).fill(true),...Array(BADS[round]).fill(false)]);rest=true;sc.reset();q();
+    sc.start(round,()=>{rest=false;wait=0});
+  };
+  const gone=(it)=>{it.b.remove();live.delete(it);progress(++past/total)};
+  const add=()=>{
+    const isGood=queue.pop(), d=take(isGood), W=field.clientWidth, b=document.createElement('button');
+    b.className='deed';b.style.setProperty('--img',`url(${pic('bub'+Math.floor(Math.random()*7))})`);b.innerHTML=`<span dir="auto"><i aria-hidden="true">${d[0]}</i>${d[L()+1]}</span>`;field.append(b);
+    const lanes=Math.max(2,Math.floor(W/170));let n;do n=Math.floor(Math.random()*lanes);while(n===lane);lane=n;
+    const it={b,isGood,y:-.3,x:(n+.5)*W/lanes-b.offsetWidth/2,s:Math.random()*6};live.add(it);
+    b.onpointerdown=b.onclick=()=>{
+      if(it.hit||over||r!==run)return;
+      if(!isGood){
+        if(it.no)return;it.no=true;sc.miss(b);
+        shake(b.firstChild);return hint(t('oops'),q);
+      }
+      it.hit=true;caught++;sc.good(b);b.classList.add('go');good();say(d[L()+1]);
+      setTimeout(()=>r===run&&gone(it),350);
+    };
+  };
+  const tick=(now)=>{
+    if(r!==run||over)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(!rest&&queue.length&&(wait-=dt)<0){add();wait=GAP[round]}
+    const H=field.clientHeight;
+    for(const it of live){
+      if(!it.hit)it.y+=dt*SPEED[round];it.b.style.transform=`translate(${it.x+Math.sin(it.y*9+it.s)*8}px,${it.y*H}px)`;
+      if(it.y>1.05&&!it.hit){if(it.isGood)sc.reset();gone(it)}
+    }
+    if(!rest&&!queue.length&&!live.size){if(++round===ROUNDS){over=true;return sc.end(caught/(GOODS*ROUNDS))}begin()}
+    requestAnimationFrame(tick);
+  };
+  begin();requestAnimationFrame(tick);
+}
+
+// ---- 4. Moon Memory: easy matches two pictures, hard matches a picture with its word.
+function memory(r,sv){
+  const PAIRS=level?[4,6,8]:[2,3,4], COLS={4:2,6:3,8:4,12:3,16:4}, total=PAIRS.reduce((a,b)=>a+b), sc=scoring(r,3,sv,()=>({found,tries}));
+  const back=`<svg class="back" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l14 20 24-10-4 26 14 12-14 12 4 26-24-10-14 20-14-20-24 10 4-26L2 50l14-12-4-26 24 10z" fill="#ffd60a"/><circle cx="50" cy="50" r="20" fill="#ff2e88"/></svg>`;
+  let round=+sv?.round||0,found=+sv?.found||0,tries=+sv?.tries||0;progress(found/total);
+  const board=()=>{
+    const set=shuffle(MEMO).slice(0,PAIRS[round]), deck=shuffle(set.flatMap((m)=>[{m},{m,word:!!level}])), n=deck.length;let up=[],here=0,busy=false;const known=new Set();
+    $('stage').innerHTML=`<div class="memo m${n}" style="--n:${COLS[n]};--w:${n===4?'340px':n===12?'min(430px,54vh)':'560px'}">${deck.map((_,i)=>`<button class="tile" data-i="${i}" style="--c:${PAINT[i%7]};background:${PAINT[(i*3+4)%7]}" aria-label="${t('card')} ${i+1}">${back}</button>`).join('')}</div>`;
+    const tiles=[...$('stage').querySelectorAll('.tile')], paint=tiles.map((b)=>b.style.background);
+    const face=(i,open)=>{const b=tiles[i],{m,word}=deck[i],nm=m[L()+1];b.classList.toggle('up',open);b.style.background=open?'':paint[i];b.innerHTML=open?(word?nm:`<svg viewBox="0 0 100 100" aria-hidden="true">${PIC[m[0]]}</svg>`):back;b.setAttribute('aria-label',open?nm:`${t('card')} ${i+1}`)};
+    ask(t('pairs'));
+    $('stage').firstChild.onclick=(e)=>{
+      const b=e.target.closest('.tile');if(!b||busy||r!==run)return;const i=+b.dataset.i;if(up.includes(i)||b.classList.contains('done'))return;
+      face(i,true);tone(440+up.length*160);up.push(i);const m=deck[i].m;$('ask').textContent=m[L()+1];say(m[L()+1]);
+      if(up.length<2)return;
+      const [a,c]=up;up=[];tries++;
+      if(deck[a].m===deck[c].m){
+        known.add(a).add(c);
+        for(const j of [a,c])tiles[j].classList.add('done');sc.good(b);here++;found++;progress(found/total);setTimeout(good,150);
+        if(here===set.length)setTimeout(()=>{if(r!==run)return;if(++round<3)begin();else sc.end(found/tries,.55,.38)},1000);
+        return;
+      }
+      // Turning over new cards is how the game works. It's a mistake only when a matching card had already been seen.
+      const pair=(j)=>deck.findIndex((d,k)=>k!==j&&d.m===deck[j].m);
+      if(known.has(pair(a))||known.has(c))sc.miss(b);else sc.reset();known.add(a).add(c);busy=true;setTimeout(()=>{if(r!==run)return;face(a,false);face(c,false);busy=false},level?1000:1400);
+    };
+  };
+  const begin=()=>{$('stage').innerHTML='';sc.start(round,board)};
+  begin();
+}
+
+// ---- 5. Surah Steps: put the ayahs of a short surah in order. No machine voice reads them.
+const SURAHS=[
+ {"no":103,"name":["Al-Asr","سورۃ العصر","العصر"],"round":1,"lines":["وَٱلۡعَصۡرِ","إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ"]},
+ {"no":108,"name":["Al-Kawthar","سورۃ الکوثر","الكوثر"],"round":1,"lines":["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ"]},
+ {"no":110,"name":["An-Nasr","سورۃ النصر","النصر"],"round":1,"lines":["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجًا","فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا"]},
+ {"no":112,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"round":1,"lines":["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]},
+ {"no":105,"name":["Al-Fil","سورۃ الفیل","الفيل"],"round":2,"lines":["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٍ","وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","تَرۡمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ","فَجَعَلَهُمۡ كَعَصۡفٍ مَّأۡكُولِۭ"]},
+ {"no":106,"name":["Quraysh","سورۃ قریش","قريش"],"round":2,"lines":["لِإِيلَٰفِ قُرَيۡشٍ","إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنۡ خَوۡفِۭ"]},
+ {"no":111,"name":["Al-Masad","سورۃ المسد","المسد"],"round":2,"lines":["تَبَّتۡ يَدَآ أَبِي لَهَبٍ وَتَبَّ","مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","سَيَصۡلَىٰ نَارًا ذَاتَ لَهَبٍ","وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","فِي جِيدِهَا حَبۡلٌ مِّن مَّسَدِۭ"]},
+ {"no":113,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"round":2,"lines":["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
+ {"no":114,"name":["An-Nas","سورۃ الناس","الناس"],"round":3,"lines":["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]},
+ {"no":1,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"round":3,"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]}
+];
+const seen={};
+/** Picks something that hasn't come up recently in this visit. */
+const fresh=(key,list)=>{const s=seen[key]??=[];let left=list.filter((x)=>!s.includes(x));if(!left.length){s.length=0;left=list}const x=shuffle(left)[0];s.push(x);return x};
+function surah(r,sv){
+  const sc=scoring(r,3,sv,()=>({clean,all}));let round=+sv?.round||0,clean=+sv?.clean||0,all=+sv?.all||0;progress(round/3);
+  $('stage').innerHTML='<div class="steps"><div class="page" lang="ar" dir="rtl"></div><div class="cards"></div></div>';
+  const page=$('stage').querySelector('.page'), box=$('stage').querySelector('.cards');
+  const recite=(no,i)=>{hush();if(!sound)return;player??=new Audio();player.src=`audio/${String(no).padStart(3,'0')}${String(i).padStart(3,'0')}.mp3`;player.play().catch(()=>{})};
+  const begin=()=>{page.textContent='';box.innerHTML='';sc.start(round,turn)};
+  const turn=()=>{
+    const u=fresh('surah'+round,SURAHS.filter((x)=>x.round===round+1)), n=u.lines.length;let at=0,first=true,busy=false;
+    const q=()=>ask(t(at?'nextAyah':'firstAyah'));q();$('ask').textContent=`${w(u.name)}: ${t('firstAyah')}`;
+    box.innerHTML=shuffle(u.lines.map((_,i)=>i)).map((i)=>`<button class="card" data-i="${i}" lang="ar" dir="rtl" style="--c:${PAINT[i%7]}">${u.lines[i]}</button>`).join('');
+    box.onclick=(e)=>{
+      const b=e.target.closest('.card');if(!b||busy||r!==run)return;
+      if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
+      if(first){clean++;sc.good(b)}all++;first=true;good();b.remove();page.textContent=[page.textContent,u.lines[at]].filter(Boolean).join(' ۝ ');recite(u.no,at+1);at++;progress((round+at/n)/3);
+      if(at<n){$('ask').textContent=t('nextAyah');speak=q;return}
+      busy=true;let went=false;const on=()=>{if(went||r!==run)return;went=true;if(player)player.onended=null;if(++round<3)begin();else sc.end(clean/all)};
+      if(sound&&player){player.onended=()=>setTimeout(on,500);setTimeout(on,16000)}else setTimeout(on,1900);
+    };
+  };
+  begin();
+}
+
+/** Questions with answers to choose from. "make" returns {text, spoken, top, right, options}. */
+function choose4(r,sv,rounds,each,make){
+  const sc=scoring(r,rounds,sv,()=>({clean}));let round=+sv?.round||0,at=0,clean=+sv?.clean||0;progress(round/rounds);
+  const begin=()=>{at=0;$('stage').innerHTML='';sc.start(round,turn)};
+  const turn=()=>{
+    const m=make(round,at), opts=m.keep?m.options:shuffle(m.options);let first=true,done=false;
+    $('stage').innerHTML=`<div class="ask4${m.num?' num':''}">${m.top??''}<div class="cards">${opts.map((o,i)=>`<button class="card" data-o="${i}" dir="auto" style="--c:${PAINT[(i*2+at)%7]}">${o}</button>`).join('')}</div></div>`;
+    const q=()=>ask(m.text);q();
+    $('stage').querySelector('.cards').onclick=(e)=>{
+      const b=e.target.closest('.card');if(!b||done||r!==run)return;
+      if(opts[+b.dataset.o]!==m.right){shake(b);sc.miss(b);first=false;return hint(t('tryAgain'),q)}
+      done=true;b.classList.add('yes');good();say(m.right);clearTimeout(askTimer);if(first){clean++;sc.good(b)}at++;progress((round*each+at)/(rounds*each));
+      setTimeout(()=>{if(r!==run)return;if(at<each)turn();else if(++round<rounds)begin();else sc.end(clean/(rounds*each))},1300);
+    };
+  };
+  begin();
+}
+
+// ---- 6. Quiz Castle: the right answer is always written first here, and shuffled on screen.
+const QUIZ=[
+ [["How many times a day do Muslims pray?","5","3","7"],["مسلمان دن میں کتنی بار نماز پڑھتے ہیں؟","5","3","7"],["كم مرة يصلي المسلمون في اليوم؟","5","3","7"]],
+ [["In which month do we fast?","Ramadan","Shawwal","Rajab"],["ہم کس مہینے میں روزے رکھتے ہیں؟","رمضان","شوال","رجب"],["في أي شهر نصوم؟","رمضان","شوال","رجب"]],
+ [["What do we face when we pray?","The Kaaba","The moon","The sun"],["ہم نماز میں کس طرف رخ کرتے ہیں؟","کعبہ","چاند","سورج"],["إلى أين نتجه في الصلاة؟","الكعبة","القمر","الشمس"]],
+ [["How many pillars of Islam are there?","5","4","8"],["اسلام کے کتنے ارکان ہیں؟","5","4","8"],["كم عدد أركان الإسلام؟","5","4","8"]],
+ [["Which surah comes first in the Quran?","Al-Fatiha","Al-Baqarah","An-Nas"],["قرآن کی پہلی سورت کون سی ہے؟","الفاتحہ","البقرہ","الناس"],["ما أول سورة في القرآن؟","الفاتحة","البقرة","الناس"]],
+ [["Which surah comes last in the Quran?","An-Nas","Al-Falaq","Al-Ikhlas"],["قرآن کی آخری سورت کون سی ہے؟","الناس","الفلق","الاخلاص"],["ما آخر سورة في القرآن؟","الناس","الفلق","الإخلاص"]],
+ [["How many surahs are in the Quran?","114","100","60"],["قرآن میں کتنی سورتیں ہیں؟","114","100","60"],["كم سورة في القرآن؟","114","100","60"]],
+ [["How many juz are in the Quran?","30","20","40"],["قرآن میں کتنے پارے ہیں؟","30","20","40"],["كم جزءاً في القرآن؟","30","20","40"]],
+ [["Which prophet built the Ark?","Nuh (AS)","Musa (AS)","Yusuf (AS)"],["کس نبی نے کشتی بنائی؟","نوح علیہ السلام","موسیٰ علیہ السلام","یوسف علیہ السلام"],["أي نبي صنع السفينة؟","نوح عليه السلام","موسى عليه السلام","يوسف عليه السلام"]],
+ [["Which prophet was swallowed by a big fish?","Yunus (AS)","Ibrahim (AS)","Isa (AS)"],["کس نبی کو بڑی مچھلی نے نگل لیا تھا؟","یونس علیہ السلام","ابراہیم علیہ السلام","عیسیٰ علیہ السلام"],["أي نبي ابتلعه الحوت؟","يونس عليه السلام","إبراهيم عليه السلام","عيسى عليه السلام"]],
+ [["Whose brothers left him in a well?","Yusuf (AS)","Nuh (AS)","Musa (AS)"],["کس نبی کو بھائیوں نے کنویں میں ڈالا؟","یوسف علیہ السلام","نوح علیہ السلام","موسیٰ علیہ السلام"],["أي نبي ألقاه إخوته في البئر؟","يوسف عليه السلام","نوح عليه السلام","موسى عليه السلام"]],
+ [["In which city was Prophet Muhammad ﷺ born?","Makkah","Madinah","Jerusalem"],["نبی کریم ﷺ کس شہر میں پیدا ہوئے؟","مکہ","مدینہ","یروشلم"],["في أي مدينة وُلد النبي ﷺ؟","مكة","المدينة","القدس"]],
+ [["Where did Prophet Muhammad ﷺ go in the Hijrah?","Madinah","Makkah","Taif"],["نبی کریم ﷺ نے ہجرت کہاں کی؟","مدینہ","مکہ","طائف"],["إلى أين هاجر النبي ﷺ؟","المدينة","مكة","الطائف"]],
+ [["Which angel brought the revelation?","Jibreel (AS)","Mikail (AS)","Israfil (AS)"],["وحی کون سا فرشتہ لاتا تھا؟","جبرائیل علیہ السلام","میکائیل علیہ السلام","اسرافیل علیہ السلام"],["أي ملك نزل بالوحي؟","جبريل عليه السلام","ميكائيل عليه السلام","إسرافيل عليه السلام"]],
+ [["What do we say before eating?","Bismillah","Alhamdulillah","Assalamu alaikum"],["کھانے سے پہلے کیا کہتے ہیں؟","بسم اللہ","الحمد للہ","السلام علیکم"],["ماذا نقول قبل الأكل؟","بسم الله","الحمد لله","السلام عليكم"]],
+ [["What do we say after eating?","Alhamdulillah","Bismillah","Assalamu alaikum"],["کھانے کے بعد کیا کہتے ہیں؟","الحمد للہ","بسم اللہ","السلام علیکم"],["ماذا نقول بعد الأكل؟","الحمد لله","بسم الله","السلام عليكم"]],
+ [["Someone says “Assalamu alaikum”. What do you say?","Wa alaikum assalam","Bismillah","Allahu Akbar"],["کوئی ”السلام علیکم“ کہے تو آپ کیا کہیں گے؟","وعلیکم السلام","بسم اللہ","اللہ اکبر"],["إذا قال أحد «السلام عليكم» فماذا تقول؟","وعليكم السلام","بسم الله","الله أكبر"]],
+ [["Which pillar is giving to people in need?","Zakat","Hajj","Fasting"],["ضرورت مندوں کو دینا کون سا رکن ہے؟","زکوٰۃ","حج","روزہ"],["أي ركن هو إعطاء المحتاجين؟","الزكاة","الحج","الصوم"]],
+ [["Which pillar is the journey to Makkah?","Hajj","Zakat","Prayer"],["مکہ کا سفر کون سا رکن ہے؟","حج","زکوٰۃ","نماز"],["أي ركن هو السفر إلى مكة؟","الحج","الزكاة","الصلاة"]],
+ [["In which language was the Quran revealed?","Arabic","Urdu","English"],["قرآن کس زبان میں نازل ہوا؟","عربی","اردو","انگریزی"],["بأي لغة نزل القرآن؟","العربية","الأردية","الإنجليزية"]],
+ [["Which Eid comes right after Ramadan?","Eid al-Fitr","Eid al-Adha","Friday"],["رمضان کے فوراً بعد کون سی عید آتی ہے؟","عید الفطر","عید الاضحیٰ","جمعہ"],["أي عيد يأتي بعد رمضان مباشرة؟","عيد الفطر","عيد الأضحى","الجمعة"]],
+ [["On which day is the special midday prayer at the mosque?","Friday","Sunday","Tuesday"],["مسجد میں خاص نماز کس دن ہوتی ہے؟","جمعہ","اتوار","منگل"],["في أي يوم صلاة الظهر الخاصة في المسجد؟","الجمعة","الأحد","الثلاثاء"]],
+ [["What is the meal before a fast called?","Suhoor (Sehri)","Iftar","Walima"],["روزے سے پہلے کے کھانے کو کیا کہتے ہیں؟","سحری","افطار","ولیمہ"],["ماذا تسمى وجبة ما قبل الصيام؟","السحور","الإفطار","الوليمة"]],
+ [["What do we call the meal that ends a fast?","Iftar","Suhoor (Sehri)","Walima"],["روزہ کس کھانے سے کھولتے ہیں؟","افطار","سحری","ولیمہ"],["ماذا تسمى الوجبة التي تنهي الصيام؟","الإفطار","السحور","الوليمة"]],
+ [["What do we do to get clean before prayer?","Wudu","Hajj","Adhan"],["نماز سے پہلے پاک ہونے کے لیے کیا کرتے ہیں؟","وضو","حج","اذان"],["ماذا نفعل لنتطهر قبل الصلاة؟","الوضوء","الحج","الأذان"]],
+ [["What is the call to prayer?","Adhan","Dua","Zakat"],["نماز کے بلاوے کو کیا کہتے ہیں؟","اذان","دعا","زکوٰۃ"],["ماذا يسمى النداء للصلاة؟","الأذان","الدعاء","الزكاة"]],
+ [["What is the name of the special water in Makkah?","Zamzam","The Nile","Rain"],["مکہ کے خاص پانی کا نام کیا ہے؟","زمزم","نیل","بارش"],["ما اسم الماء المبارك في مكة؟","زمزم","النيل","المطر"]],
+ [["Which is the first month of the Islamic year?","Muharram","Ramadan","Rajab"],["اسلامی سال کا پہلا مہینہ کون سا ہے؟","محرم","رمضان","رجب"],["ما أول شهر في السنة الهجرية؟","محرم","رمضان","رجب"]],
+ [["Which surah is the longest?","Al-Baqarah","Al-Kawthar","Al-Ikhlas"],["سب سے لمبی سورت کون سی ہے؟","البقرہ","الکوثر","الاخلاص"],["ما أطول سورة في القرآن؟","البقرة","الكوثر","الإخلاص"]],
+ [["What does “Alhamdulillah” mean?","All praise is for Allah","Allah is the greatest","Peace be upon you"],["”الحمد للہ“ کا کیا مطلب ہے؟","سب تعریف اللہ کے لیے ہے","اللہ سب سے بڑا ہے","تم پر سلامتی ہو"],["أي عبارة نقولها لنشكر الله؟","الحمد لله","السلام عليكم","بسم الله"]]
+];
+const quiz=(r,sv)=>choose4(r,sv,3,5,()=>{const [text,...options]=fresh('quiz',QUIZ)[L()];return {text,options,right:options[0]}});
+
+// ---- 7. Sadaqah Shop: what is left after shopping, then sharing fairly.
+const shop=(r,sv)=>choose4(r,sv,3,5,(round)=>{
+  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), wares=shuffle(['🍎','🥖','🍌','🥛','🧃','🍇','📒','⚽','🧦','🎈']);let right,top,text;
+  if(round<2){
+    const one=round?rnd(6,18):rnd(2,9), two=round?rnd(5,14):0;right=round?rnd(3,19):rnd(1,9);const have=one+two+right;
+    top=`<div class="sum">${t('have')} <big>🪙 $${have}</big><big>${wares[0]} $${one}${two?` &nbsp; ${wares[1]} $${two}`:''}</big></div>`;text=t('left');
+  }else{
+    const k=rnd(2,9);right=rnd(2,9);top=`<div class="sum">${t('dates','{n}').replace('{n}',`<bdi>${k*right}</bdi>`).replace('{k}',`<bdi>${k}</bdi>`)}<big>🌴 ${k*right} ÷ ${k}</big></div>`;text=t('each');
+  }
+  const o=new Set([right]);while(o.size<4){const x=right+rnd(-4,5);if(x>0)o.add(x)}
+  return {num:true,text,top,options:[...o],right};
+});
+
+// ---- 8. Prayer Sky: the five prayers in order, their times of day, and their fard rakats.
+const PRAYERS=[
+ {name:['Fajr','فجر','الفجر'],when:['Before sunrise','سورج نکلنے سے پہلے','قبل شروق الشمس'],rakat:2,v:'--a:#2b2f78;--b:#ff9d6e;--x:14%;--y:58%;--d:#ffcf8a;--g:#ff9d6e;--l:.5'},
+ {name:['Dhuhr','ظہر','الظهر'],when:['Just after midday','دوپہر کے فوراً بعد','بعد منتصف النهار'],rakat:4,v:'--a:#1f8ff0;--b:#bfe8ff;--x:54%;--y:16%;--d:#fff6c9;--g:#ffe98a;--l:1.05'},
+ {name:['Asr','عصر','العصر'],when:['Late afternoon','سہ پہر','بعد الظهر المتأخر'],rakat:4,v:'--a:#4aa3ee;--b:#ffe6ad;--x:77%;--y:30%;--d:#ffe27a;--g:#ffcf5a;--l:.92'},
+ {name:['Maghrib','مغرب','المغرب'],when:['Just after sunset','سورج ڈوبنے کے فوراً بعد','بعد غروب الشمس'],rakat:3,v:'--a:#5a3a9c;--b:#ff7a3c;--x:87%;--y:57%;--d:#ff8a3c;--g:#ff5a3c;--l:.55'},
+ {name:['Isha','عشاء','العشاء'],when:['At night','رات کو','في الليل'],rakat:4,v:'--a:#070a35;--b:#24246e;--x:68%;--y:20%;--d:#f4f1dc;--g:#cfd6ff66;--l:.24;--s:.7'}];
+const view=(p)=>`<div class="view" style="${p.v}" aria-hidden="true">${p===PRAYERS[4]?[[12,14],[28,30],[42,12],[86,34],[53,28],[20,40],[93,12]].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join(''):''}<i></i></div>`;
+let skyOrder=[];
+const sky=(r,sv)=>choose4(r,sv,3,5,(round,at)=>{
+  if(!at)skyOrder=round?shuffle(PRAYERS):PRAYERS;const p=skyOrder[at];
+  if(round===0)return {text:t(at?'nextPrayer':'firstPrayer'),top:view(at?PRAYERS[at-1]:PRAYERS[4]),options:[p,...shuffle(PRAYERS.filter((x)=>x!==p)).slice(0,2)].map((x)=>w(x.name)),right:w(p.name)};
+  if(round===1)return {text:t('whichPrayer'),top:view(p)+`<div class="sum" style="padding:6px 22px">${w(p.when)}</div>`,options:PRAYERS.map((x)=>w(x.name)),right:w(p.name),keep:true};
+  return {num:true,text:t('rakats'),top:view(p)+`<div class="sum" style="padding:6px 22px">${w(p.name)}</div>`,options:[2,3,4],right:p.rakat,keep:true};
+});
+
+// ---- 9. Sleepy House
+// Family songs are only names here. The words and tunes belong to their writers, so the family records its own singing.
+const SONGS=[['s1','Attray Battray','اٹرے بٹرے'],['s2','Surayya ki Guriya','ثریا کی گڑیا'],['s3','Naani Teri Morni','نانی تیری مورنی'],['s4','Lakri ki Kathi','لکڑی کی کاٹھی'],['s5','Aa Gaya Halway Wala','آ گیا حلوے والا']];
+// Written for Noor Nagar. "Twinkle, Twinkle" is by Jane Taylor, 1806.
+const RHYMES=[
+ {name:['Noor Nagar is asleep','نور نگر میں رات ہوئی','نامت نور نگر'],lines:[['The lanterns glow in Noor Nagar,','The moon has come to see','Which sleepy child is tucked up warm,','As cosy as can be.'],['نور نگر میں رات ہوئی','چاند سے میٹھی بات ہوئی','لالٹینیں مدھم مدھم','سو جاؤ اب، رات ہوئی'],['نامت بيوت نور نگر','والبدر في الأفق ظهر','فوانيسنا خافتة','نم يا صغيري يا قمر']]},
+ {name:['The sleepy little kite','ننھی پتنگ','الطائرة الورقية النعسانة'],lines:[['All day the little kite flew high','With clouds for company.','Now she has tucked her ribbon in','And yawns as soft as me.'],['دن بھر اڑتی رہی پتنگ','اجلے بادل اس کے سنگ','رات ہوئی تو گھر کو لوٹی','اوڑھ کے کمبل رنگ برنگ'],['طارت طائرة الورق','فوق الغيوم والأفق','عادت إلى البيت مساءً','نامت بهدوء بلا قلق']]},
+ {name:['Goodnight, everyone','سب سو گئے','نام الجميع'],lines:[['The cat’s asleep, the birds asleep,','The flowers close up tight,','And those who love you are close by','To whisper you goodnight.'],['بلی سوئی، چڑیا سوئی','باغ میں ہر اک کلی بھی سوئی','پیار کرنے والے پاس ہیں تیرے','آنکھ تری بھی اب تو سوئی'],['نامت القطة والعصفور','ونامت في البستان الزهور','ومن يحبك قريب منك','يهمس: نوماً في سرور']]},
+ {name:['Twinkle, Twinkle, Little Star','Twinkle, Twinkle, Little Star','Twinkle, Twinkle, Little Star'],en:true,lines:Array(3).fill(['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.'])}];
+const DUA='بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'; // Sahih al-Bukhari 6324
+const ICON={play:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><path d="M16 12l15 9-15 9z" fill="#4a2fd0"/></svg>',mic:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><rect x="16" y="8" width="10" height="17" rx="5" fill="#ff2e4d"/><path d="M12 20q0 9 9 9t9-9M21 29v5" stroke="#2b1055" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',plus:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><path d="M21 11v20M11 21h20" stroke="#1a9e43" stroke-width="5" stroke-linecap="round"/></svg>'};
+
+// Recordings live in this browser only.
+let dbp;const tapes=new Map();
+const db=()=>dbp??=new Promise((ok,no)=>{const q=indexedDB.open('noor-voices',1);q.onupgradeneeded=()=>q.result.createObjectStore('songs');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const tx=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const x=d.transaction('songs',mode),q=fn(x.objectStore('songs'));x.oncomplete=()=>ok(q.result);x.onerror=x.onabort=()=>no(x.error)})};
+async function loadTapes(){try{const keys=await tx('readonly',(o)=>o.getAllKeys()),all=await tx('readonly',(o)=>o.getAll());keys.forEach((k,i)=>tapes.has(k)||tapes.set(k,URL.createObjectURL(new Blob([all[i].data],{type:all[i].type}))))}catch{}}
+async function saveTape(id,blob){const data=await blob.arrayBuffer();await tx('readwrite',(o)=>o.put({data,type:blob.type},id));tapes.set(id,URL.createObjectURL(blob))}
+async function dropTape(id){tapes.delete(id);try{await tx('readwrite',(o)=>o.delete(id))}catch{}}
+
+let player=null,recorder=null,wake=null;
+/** Brightens at once. Dimming stays slow. */
+function light(){const d=$('dim');d.style.transition='none';d.style.opacity=0;void d.offsetWidth;d.style.transition=''}
+function quiet(){
+  if(player){player.onended=player.ontimeupdate=player.onerror=null;player.pause();player=null}
+  if(recorder){const x=recorder;recorder=null;x.onstop=null;try{x.stop()}catch{}x.stream.getTracks().forEach((k)=>k.stop())}
+  try{wake?.release()}catch{}wake=null;
+}
+const STARS=[[70,70],[200,38],[400,44],[530,84]];
+const scene=(sleeping)=>`<svg viewBox="0 0 600 346" aria-hidden="true">
+<g fill="#fff"><circle cx="30" cy="150" r="2.500"/><circle cx="130" cy="122" r="2"/><circle cx="255" cy="130" r="2.500"/><circle cx="350" cy="140" r="2"/><circle cx="470" cy="150" r="2.500"/><circle cx="575" cy="170" r="2"/><circle cx="140" cy="20" r="2"/><circle cx="480" cy="22" r="2.500"/></g>
+<image href="${pic('moon')}" x="243" y="14" width="114" height="114"/>
+${STARS.map(([x,y],i)=>`<g class="st" data-s="${i}"><circle cx="${x}" cy="${y}" r="42" fill="#fff" opacity="0"/><image href="${pic('star'+i)}" x="${x-37}" y="${y-37}" width="74" height="74"/></g>`).join('')}
+<image href="${pic((isGirl()?'g':'')+(sleeping?'bed1':'bed0'))}" x="20" y="116" width="560" height="230"/>
+${sleeping?'<g class="zz" fill="#fff" font-weight="800" font-family="inherit"><text x="212" y="170" font-size="30">z</text><text x="238" y="146" font-size="22">z</text></g>':''}</svg>`;
+
+/** Records, keeps and plays one family recording. Used for songs and for duas. */
+function deck(r,{title,show,list,end,help,all,own=()=>false,removed=()=>{},text}){
+  const st=$('stage');
+  const play=(s)=>{
+    show(`${text?text(s):`<div class="scene">${scene(false)}</div>`}<div class="row"><button class="soft" data-loop aria-pressed="false">${t('again2')}</button><button class="soft" data-list>${t('stop')}</button><button class="soft" data-edit>${t('change')}</button></div>`);
+    ask(title(s));hush();
+    const a=player=new Audio(tapes.get(s[0]));let loop=false;
+    a.ontimeupdate=()=>{const f=isFinite(a.duration)?a.currentTime/a.duration:Math.min(.9,a.currentTime/60);st.querySelectorAll('.st').forEach((x,i)=>x.classList.toggle('off',f>(i+1)/4.300));if(!text)$('dim').style.opacity=f*.45};
+    a.onended=()=>{if(loop){a.currentTime=0;a.play()}else end(s)};
+    const fail=(e)=>{if(e?.name!=='AbortError'&&player===a)$('ask').textContent=t('noPlay')};a.onerror=fail;a.play().catch(fail);
+    navigator.wakeLock?.request('screen').then((k)=>player===a?wake=k:k.release()).catch(()=>{});
+    st.querySelector('[data-loop]').onclick=(e)=>{loop=!loop;e.target.setAttribute('aria-pressed',loop)};
+    st.querySelector('[data-edit]').onclick=()=>edit(s);
+  };
+  const edit=(s)=>{
+    const has=tapes.has(s[0]);
+    show(`<div class="panel"><p>${t(help)}</p><div class="row"><button class="soft rec" id="rec">${t('rec')}</button><label class="soft" style="display:grid;place-items:center;cursor:pointer" for="file">${t('pick')}</label><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.webm,.aac"></div><div class="row">${has||own(s)?`<button class="soft" id="del">${t('del')}</button>`:''}<button class="soft" data-list>${t(all)}</button></div></div>`);
+    ask(title(s));
+    const keep=async(blob)=>{try{await saveTape(s[0],blob);if(r===run)play(s)}catch{if(r===run)$('ask').textContent=t('noSave')}};
+    $('file').onchange=(e)=>{const f=e.target.files[0];if(f)keep(f)};
+    if($('del'))$('del').onclick=async()=>{await dropTape(s[0]);removed(s);list()};
+    $('rec').onclick=async()=>{
+      if(recorder){recorder.stop();return}
+      try{
+        hush();
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if(r!==run||!$('rec')){stream.getTracks().forEach((k)=>k.stop());return}
+        const m=recorder=new MediaRecorder(stream), bits=[];
+        m.ondataavailable=(e)=>e.data.size&&bits.push(e.data);
+        m.onstop=()=>{recorder=null;stream.getTracks().forEach((k)=>k.stop());keep(new Blob(bits,{type:m.mimeType}))};
+        m.start();$('rec').textContent=t('stop');$('ask').textContent=t('recNow');
+      }catch{if(r===run&&$('rec')){$('ask').textContent=t('noMic');$('rec').hidden=true}}
+    };
+  };
+  return {play,edit};
+}
+
+function sleep(r){
+  let extra=store.get('songs',[]);if(!Array.isArray(extra))extra=[];
+  const st=$('stage'), title=(s)=>s.length===2?s[1]:s[lang==='en'?1:2];
+  const all=()=>[...SONGS,...extra];
+  const show=(html)=>{quiet();light();st.innerHTML=html;scrollTo(0,0)};
+  const list=()=>{
+    if(r!==run)return;
+    show(`<h3>${t('family')}</h3><div class="songs">${all().map((s,i)=>`<button class="song" data-f="${esc(s[0])}" style="--c:${PAINT[i%7]}">${tapes.has(s[0])?ICON.play:ICON.mic}<span><bdi>${esc(title(s))}</bdi><small>${t(tapes.has(s[0])?'tapPlay':'tapRec')}</small></span></button>`).join('')}<button class="song" data-new style="--c:#1a9e43">${ICON.plus}<span>${t('addSong')}</span></button></div>
+    <h3>${t('ours')}</h3><div class="songs">${RHYMES.map((x,i)=>`<button class="song" data-r="${i}" style="--c:${PAINT[(i+3)%7]}">${ICON.play}<span><bdi>${w(x.name)}</bdi></span></button>`).join('')}</div>`);
+    ask(t('bed'));
+  };
+  const goodnight=()=>{
+    if(r!==run)return;quiet();stars.sleep0=1;mine.set('stars',stars);
+    show(`<div class="scene">${scene(true)}<div class="dua"><b lang="ar" dir="rtl">${DUA}</b><p>${lang==='ar'?'':t('duaMean')}</p></div><div class="row"><button class="soft" data-list>${t('list')}</button></div></div>`);
+    st.querySelectorAll('.st').forEach((x)=>x.classList.add('off'));
+    ask(t('night'));$('dim').style.opacity=.45;
+  };
+  const rhyme=(x)=>{
+    show(`<div class="scene">${scene(false)}<div class="verse" ${x.en?'dir="ltr" lang="en"':''}></div><div class="row"><button class="soft" data-next>${t('star')}</button><button class="soft" data-list>${t('list')}</button></div></div>`);
+    let at=0;const lines=w(x.lines), v=st.querySelector('.verse');ask(w(x.name));
+    const step=(el)=>{
+      if(at>=4)return;(el??st.querySelector('.st:not(.off)')).classList.add('off');tone(660-at*80,0,.6,'sine');
+      const p=document.createElement('p');p.textContent=lines[at];v.append(p);say(lines[at],x.en?'en':lang);at++;$('dim').style.opacity=at*.07;
+      if(at===4)setTimeout(()=>r===run&&v.isConnected&&goodnight(),5200);
+    };
+    st.querySelector('.scene').onclick=(e)=>{const s=e.target.closest('.st');if(s&&!s.classList.contains('off'))step(s);else if(e.target.closest('[data-next]')&&at<4)step()};
+  };
+  const {play,edit}=deck(r,{title,show,list,end:goodnight,help:'recHelp',all:'list',own:(s)=>s.length===2,removed:(s)=>{extra=extra.filter((x)=>x[0]!==s[0]);store.set('songs',extra)}});
+  const fresh=()=>{
+    show(`<form class="panel"><label for="song">${t('songName')}</label><input type="text" id="song" maxlength="40" dir="auto" autocomplete="off"><div class="row"><button class="soft">${t('add')}</button><button class="soft" type="button" data-list>${t('list')}</button></div></form>`);
+    ask(t('addSong'));$('song').focus();
+    st.firstChild.onsubmit=(e)=>{e.preventDefault();const n=$('song').value.trim();if(!n)return;const s=['x'+Date.now(),n];extra.push(s);store.set('songs',extra);edit(s)};
+  };
+  st.onclick=(e)=>{
+    if(r!==run)return;const b=e.target.closest('button');if(!b)return;
+    if('list' in b.dataset)list();else if('new' in b.dataset)fresh();
+    else if(b.dataset.r)rhyme(RHYMES[+b.dataset.r]);
+    else if(b.dataset.f){const s=all().find((x)=>x[0]===b.dataset.f);tapes.has(s[0])?play(s):edit(s)}
+  };
+  list();loadTapes().then(()=>r===run&&st.querySelector('[data-f]')&&tapes.size&&list());
+}
+
+// ---- 10. Night Duas
+// Quran: Uthmani text from the Noble Quran Encyclopedia (via quran-json 3.1.2), compared with two other published copies.
+// Long ayahs are split only at their own pause marks. A machine voice never reads these: children hear a Qari or their family.
+const DUAS=[
+ {"id":"fatiha","g":0,"name":["Al-Fatiha","سورۃ الفاتحہ","الفاتحة"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","مَٰلِكِ يَوۡمِ ٱلدِّينِ","إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ"]},
+ {"id":"kursi","g":0,"name":["Ayatul Kursi","آیت الکرسی","آية الكرسي"],"lines":["ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ","لَا تَأۡخُذُهُۥ سِنَةٌ وَلَا نَوۡمٌۚ","لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ","مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ","يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ","وَلَا يُحِيطُونَ بِشَيۡءٍ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ","وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ","وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ","وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ"]},
+ {"id":"baqara","g":0,"name":["Last two ayahs of Al-Baqarah","سورۃ البقرہ کی آخری دو آیات","آخر آيتين من البقرة"],"lines":["ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ","كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٍ مِّن رُّسُلِهِۦۚ","وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ","غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ","لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ","لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ","رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ","رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرًا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ","رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ","وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ","أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ"]},
+ {"id":"kafirun","g":0,"name":["Al-Kafirun","سورۃ الکافرون","الكافرون"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","وَلَآ أَنَا۠ عَابِدٌ مَّا عَبَدتُّمۡ","وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ"]},
+ {"id":"ikhlas","g":0,"name":["Al-Ikhlas","سورۃ الاخلاص","الإخلاص"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ هُوَ ٱللَّهُ أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ"]},
+ {"id":"falaq","g":0,"name":["Al-Falaq","سورۃ الفلق","الفلق"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
+ {"id":"nas","g":0,"name":["An-Nas","سورۃ الناس","الناس"],"lines":["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","مَلِكِ ٱلنَّاسِ","إِلَٰهِ ٱلنَّاسِ","مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ"]},
+ {"id":"k1","g":1,"name":["First Kalma: Tayyab","پہلا کلمہ: طیب","الكلمة الأولى: الطيبة"],"lines":["لَا إِلَٰهَ إِلَّا اللَّهُ","مُحَمَّدٌ رَسُولُ اللَّهِ"]},
+ {"id":"k2","g":1,"name":["Second Kalma: Shahadat","دوسرا کلمہ: شہادت","الكلمة الثانية: الشهادة"],"lines":["أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ","وَحْدَهُ لَا شَرِيكَ لَهُ","وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ"]},
+ {"id":"k3","g":1,"name":["Third Kalma: Tamjeed","تیسرا کلمہ: تمجید","الكلمة الثالثة: التمجيد"],"lines":["سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ","وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ","وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","الْعَلِيِّ الْعَظِيمِ"]},
+ {"id":"k4","g":1,"name":["Fourth Kalma: Tauheed","چوتھا کلمہ: توحید","الكلمة الرابعة: التوحيد"],"lines":["لَا إِلَٰهَ إِلَّا اللَّهُ","وَحْدَهُ لَا شَرِيكَ لَهُ","لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ","يُحْيِي وَيُمِيتُ","وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا","ذُو الْجَلَالِ وَالْإِكْرَامِ","بِيَدِهِ الْخَيْرُ","وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"]},
+ {"id":"k5","g":1,"name":["Fifth Kalma: Astaghfar","پانچواں کلمہ: استغفار","الكلمة الخامسة: الاستغفار"],"lines":["أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ","أَذْنَبْتُهُ عَمْدًا أَوْ خَطَأً","سِرًّا أَوْ عَلَانِيَةً","وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ","وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ","إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ","وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ","وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","الْعَلِيِّ الْعَظِيمِ"]},
+ {"id":"k6","g":1,"name":["Sixth Kalma: Radd-e-Kufr","چھٹا کلمہ: ردِ کفر","الكلمة السادسة: رد الكفر"],"lines":["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ","مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ","وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ","تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ","وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ","وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ","وَالْمَعَاصِي كُلِّهَا","وَأَسْلَمْتُ وَأَقُولُ","لَا إِلَٰهَ إِلَّا اللَّهُ","مُحَمَّدٌ رَسُولُ اللَّهِ"]},
+ {"id":"tasbih","g":2,"name":["Tasbih: 33, 33, 34","تسبیح: 33، 33، 34","التسبيح: 33، 33، 34"],"count":[["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["اللَّهُ أَكْبَرُ",34]]},
+ {"id":"sleep","g":2,"name":["Dua before sleeping","سونے کی دعا","دعاء النوم"],"lines":["بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"]}
+];
+// Recitation by Mishary Alafasy, from EveryAyah.com. Its use is allowed for personal and educational purposes, so the game must stay free.
+// Each entry is an audio file and how many lines of the text above it covers.
+const RECITED={"fatiha":[["001001",1],["001002",1],["001003",1],["001004",1],["001005",1],["001006",1],["001007",1]],"kursi":[["002255",9]],"baqara":[["002285",4],["002286",7]],"kafirun":[["001001",1],["109001",1],["109002",1],["109003",1],["109004",1],["109005",1],["109006",1]],"ikhlas":[["001001",1],["112001",1],["112002",1],["112003",1],["112004",1]],"falaq":[["001001",1],["113001",1],["113002",1],["113003",1],["113004",1],["113005",1]],"nas":[["001001",1],["114001",1],["114002",1],["114003",1],["114004",1],["114005",1],["114006",1]]};
+// These wait for a recording from the family.
+const TAPED=DUAS.filter((d)=>!RECITED[d.id]);
+const HINTS=[['k1',/tay|tai|طیب|طيب/],['k2',/shah|شہاد|شهاد/],['k3',/tamj|تمجید|تمجيد/],['k4',/tawh|tauh|توحید|توحيد/],['k5',/isti|asta|استغفار/],['k6',/radd|kufr|کفر|كفر/],['tasbih',/tasb|تسبی|تسبي/],['sleep',/sleep|sone|سونے|نوم/],['k1',/first|1st|pehla/],['k2',/second|2nd|doosra|dusra/],['k3',/third|3rd|teesra|tisra/],['k4',/fourth|4th|chau|cho/],['k5',/fifth|5th|panch/],['k6',/sixth|6th|chha/]];
+const guessDua=(name)=>{const n=name.toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/\(\d+\)$/,'');return HINTS.find((h)=>h[1].test(n))?.[0]??(/(?:^|\D)0?([1-6])(?:\D|$)/.exec(n)?.[1]?.replace(/^/,'k')??'')};
+const BOOK='<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M4 12q24-12 46 6 22-18 46-6v56q-24-10-46 8-22-18-46-8z" fill="#fff"/><path d="M50 18v58M16 28q14-4 24 5M16 42q14-4 24 5M84 28q-14-4-24 5M84 42q-14-4-24 5" stroke="#1687f5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>', EAR='<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 52V44a36 34 0 0 1 72 0v8" stroke="#fff" stroke-width="9" fill="none"/><rect x="6" y="44" width="22" height="32" rx="10" fill="#ffd60a"/><rect x="72" y="44" width="22" height="32" rx="10" fill="#ffd60a"/></svg>', TICK='<svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ffd60a"/><path d="M8 15l5 6 9-11" stroke="#2b1055" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/** A night runs from noon to noon, so reciting just after midnight still counts. */
+const nightOf=()=>{const d=new Date(Date.now()-432e5);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+function dua(r){
+  const st=$('stage'), key=(d)=>'d-'+d.id, saved=mine.get('tonight',{}), done=new Set(saved.n===nightOf()?saved.done:[]);
+  const show=(html)=>{quiet();light();st.innerHTML=html;scrollTo(0,0)};
+  const list=()=>{
+    if(r!==run)return;
+    show(['quran','kalmas','before'].map((h,g)=>`<h3>${t(h)}</h3><div class="songs">${DUAS.map((d,i)=>d.g!==g?'':`<button class="song${done.has(d.id)?' ok':''}" data-d="${i}" style="--c:${PAINT[i%7]}"><span>${w(d.name)}</span>${done.has(d.id)?TICK:''}</button>`).join('')}${g===1&&TAPED.some((d)=>!tapes.has(key(d)))?`<button class="song" data-setup style="--c:#4a2fd0">${ICON.plus}<span>${t('setup')}<small>${t('setupFor')}</small></span></button>`:''}</div>`).join(''));
+    ask(t('duaAsk'));if(done.size)$('ask').textContent=`${t('duaAsk')} ${t('tonight',done.size)}`;
+  };
+  const finished=(d)=>{
+    if(r!==run)return;done.add(d.id);mine.set('tonight',{n:nightOf(),done:[...done]});stars.dua0=1;mine.set('stars',stars);
+    [523,659,784].forEach((f,i)=>tone(f,i*.16,.4,'sine'));list();ask(t('win'));$('ask').textContent=`${t('win')} ${t('tonight',done.size)}`;
+  };
+  const text=({d})=>`<div class="page all" lang="ar" dir="rtl" tabindex="0">${(d.lines??d.count.map((c)=>c[0])).map((x)=>`<span>${x}</span>`).join('')}</div>`;
+  const wrap=(d)=>Object.assign([key(d)],{d});
+  const {play,edit}=deck(r,{title:(s)=>w(s.d.name),show,list,end:(s)=>finished(s.d),help:'duaHelp',all:'allDuas',text});
+  const family=(d)=>tapes.has(key(d))?play(wrap(d)):edit(wrap(d));
+  const listen=(d)=>RECITED[d.id]?qari(d,RECITED[d.id]):family(d);
+  /** One audio element for the whole recitation, because phones let only that one keep playing by itself. */
+  const qari=(d,parts)=>{
+    show(`${text({d})}<div class="row" style="width:100%"><button class="big" data-pause>${t('pause')}</button><button class="soft" data-loop aria-pressed="false">${t('again2')}</button><button class="soft" data-fam>${t('famVoice')}</button><button class="soft" data-list>${t('allDuas')}</button></div>`);
+    ask(w(d.name));hush();$('ask').textContent=`${w(d.name)} · ${t('qari')}`;speak=()=>{};
+    const a=player=new Audio(), lines=[...st.querySelectorAll('.page span')], btn=st.querySelector('[data-pause]');let at=0,loop=false;
+    const go=()=>{
+      const from=parts.slice(0,at).reduce((n,p)=>n+p[1],0);lines.forEach((x,i)=>x.classList.toggle('now',i>=from&&i<from+parts[at][1]));
+      const x=lines[from], box=x.parentNode;box.scrollTo({top:x.offsetTop-box.offsetTop-20,behavior:'smooth'});
+      a.src=`audio/${parts[at][0]}.mp3`;a.play().catch(stuck);new Audio().src=`audio/${parts[(at+1)%parts.length][0]}.mp3`;
+    };
+    const stuck=(e)=>{if(player!==a||e?.name==='AbortError')return;btn.textContent=t('goOn');if(e?.name!=='NotAllowedError')$('ask').textContent=t('noPlay')};
+    a.onerror=()=>stuck({});a.onended=()=>{if(++at<parts.length)return go();at=0;if(loop)go();else finished(d)};
+    btn.onclick=()=>{if(a.paused){a.play().catch(stuck);btn.textContent=t('pause')}else{a.pause();btn.textContent=t('goOn')}};
+    st.querySelector('[data-loop]').onclick=(e)=>{loop=!loop;e.target.setAttribute('aria-pressed',loop)};
+    st.querySelector('[data-fam]').onclick=()=>family(d);
+    navigator.wakeLock?.request('screen').then((k)=>player===a?wake=k:k.release()).catch(()=>{});go();
+  };
+  /** A grown-up adds several recordings in one go. File names decide the first guess, and every guess can be changed. */
+  const setup=()=>{
+    show(`<div class="panel"><p>${t('setupHow')}</p><div class="row"><label class="big" style="cursor:pointer" for="files">${t('pickAll')}</label><input type="file" id="files" multiple accept="audio/*,.m4a,.mp3,.wav,.webm,.aac,.ogg,.opus"><button class="soft" data-list>${t('allDuas')}</button></div></div>`);
+    ask(t('setup'));
+    $('files').onchange=(e)=>{
+      const files=[...e.target.files].slice(0,12);if(!files.length||r!==run)return;const used=new Set();
+      const first=files.map((f)=>{const g=guessDua(f.name);if(!g||used.has(g))return '';used.add(g);return g});
+      show(`<div class="panel">${files.map((f,i)=>`<div class="vf"><button data-hear="${i}" aria-label="${t('listen')}: ${esc(f.name)}">${ICON.play}</button><bdi>${esc(f.name)}</bdi><select data-for="${i}" aria-label="${esc(f.name)}"><option value="">${t('skip')}</option>${TAPED.map((d)=>`<option value="${d.id}"${d.id===first[i]?' selected':''}>${w(d.name)}</option>`).join('')}</select></div>`).join('')}<div class="row"><button class="big" data-save>${t('saveAll')}</button><button class="soft" data-list>${t('allDuas')}</button></div></div>`);
+      ask(t('match'));
+      st.querySelectorAll('[data-hear]').forEach((b)=>b.onclick=()=>{hush();const same=player?.dataset.i===b.dataset.hear&&!player.paused;quiet();if(same)return;const a=player=new Audio(URL.createObjectURL(files[+b.dataset.hear]));a.dataset.i=b.dataset.hear;a.play().catch(()=>{if(player===a)$('ask').textContent=t('noPlay')})});
+      st.querySelector('[data-save]').onclick=async()=>{
+        const jobs=[...st.querySelectorAll('[data-for]')].map((x)=>[x.value,files[+x.dataset.for]]).filter((x)=>x[0]);
+        if(!jobs.length||new Set(jobs.map((x)=>x[0])).size<jobs.length){bad();$('ask').textContent=t(jobs.length?'twice':'match');scrollTo(0,0);return}
+        show(`<div class="panel"><p id="sv" role="status"></p><div class="fill"><i></i></div></div>`);ask('');$('ask').textContent=t('setup');
+        try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
+        try{
+          for(let i=0;i<jobs.length;i++){
+            $('sv').textContent=t('saving',`${i+1} / ${jobs.length}`);await saveTape('d-'+jobs[i][0],jobs[i][1]);if(r!==run)return;
+            st.querySelector('.fill i').style.width=(i+1)/jobs.length*100+'%';await new Promise((ok)=>setTimeout(ok,350));if(r!==run)return;
+          }
+        }catch{if(r===run){list();$('ask').textContent=t('noSave')}return}
+        good();list();ask(t('ready'));
+      };
+    };
+  };
+  const choose=(d)=>{
+    show(`<div class="two"><button data-read style="--c:#ff2e88">${BOOK}${t('read')}</button><button data-listen style="--c:#1687f5">${EAR}${t('listen')}</button></div><div class="row" style="width:100%"><button class="soft" data-list>${t('allDuas')}</button></div>`);
+    ask(w(d.name));st.querySelector('[data-read]').onclick=()=>d.count?tasbih(d):read(d);st.querySelector('[data-listen]').onclick=()=>listen(d);
+  };
+  const read=(d)=>{
+    let at=0,test=false,peek=false;const n=d.lines.length;
+    show(`<div class="lamps" aria-hidden="true"></div><div class="page" lang="ar" dir="rtl"></div><div class="row" style="width:100%"><button class="big" data-ok>${t('recited')}</button><button class="soft" data-peek>${t('showMe')}</button><button class="soft" data-test aria-pressed="false">${t('test')}</button><button class="soft" data-list>${t('allDuas')}</button></div>`);
+    const q=(x)=>st.querySelector(x);
+    const draw=()=>{
+      const [first,...rest]=d.lines[at].split(' '), covered=test&&!peek&&rest.length>0;
+      q('.lamps').innerHTML=d.lines.map((_,i)=>lantern(i<at,PAINT[i%7])).join('');
+      q('.page').innerHTML=covered?`${first} <span class="hide" aria-hidden="true">${rest.join(' ')}</span>`:d.lines[at];
+      q('[data-peek]').hidden=!covered;q('[data-test]').setAttribute('aria-pressed',test);
+    };
+    draw();ask(w(d.name));
+    q('[data-ok]').onclick=()=>{at++;peek=false;if(at===n)return finished(d);tone(520+at*30,0,.25,'sine');draw()};
+    q('[data-peek]').onclick=()=>{peek=true;draw()};q('[data-test]').onclick=()=>{test=!test;peek=false;draw()};
+  };
+  const tasbih=(d)=>{
+    let part=0,n=0;
+    show(`<div class="page"><span lang="ar" dir="rtl" id="tw"></span><span class="count" id="tn" dir="ltr"></span></div><button class="tap">${t('tap')}</button><div class="row" style="width:100%"><button class="soft" data-list>${t('allDuas')}</button></div>`);
+    const draw=()=>{$('tw').textContent=d.count[part][0];$('tn').textContent=`${n} / ${d.count[part][1]}`};draw();ask(w(d.name));
+    st.querySelector('.tap').onclick=()=>{n++;tone(440+part*110,0,.08,'sine');draw();if(n===d.count[part][1]){n=0;if(++part===3)return finished(d);good();draw()}};
+  };
+  st.onclick=(e)=>{if(r!==run)return;const b=e.target.closest('button');if(!b)return;if('list' in b.dataset)list();else if('setup' in b.dataset)setup();else if(b.dataset.d)choose(DUAS[+b.dataset.d])};
+  list();loadTapes().then(()=>{if(TAPED.every((d)=>tapes.has(key(d))))st.querySelector('[data-setup]')?.remove()});
+}
+kids.length===1?town():who();
+}
+</script>
+</body>
+</html>
