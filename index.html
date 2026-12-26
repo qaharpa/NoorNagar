@@ -28,6 +28,21 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-
 @keyframes pop{40%{transform:scale(1.35)}to{transform:scale(0);opacity:0}}@keyframes in{from{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(900deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Walking to a house */
+#town.trek{overflow:hidden;will-change:transform;transform-origin:0 0;pointer-events:none}
+.trek header,.trek .lanterns,.trek .hello,.trek .ground,.trek .sign,.trek .won{opacity:0!important;transition:opacity .45s}
+.trek #hero,.trek .house.sel>img{visibility:hidden}.trek .house{transition:none;transform:none!important}
+#trip{position:absolute;inset:0;z-index:6;pointer-events:none}
+#trip>*,#trip .in>*{position:absolute;background-repeat:no-repeat}
+#trip .pic,#trip .leaf{background-size:100% 100%}#trip .leaf{background-size:400% 100%}
+#trip .me{background-size:500% 400%;transform-origin:50% 96%;will-change:transform}
+#trip .sh{filter:brightness(0) blur(1.2px);opacity:.30;transform-origin:50% 95%}.dark #trip .sh{opacity:.20}
+#trip .spot{border-radius:50%;background:radial-gradient(closest-side,#0a2a0a80,#0a2a0a00)}
+.dark #trip .me:not(.sh){filter:brightness(var(--lit,.62)) saturate(.88)}
+#trip .in{overflow:hidden;border-radius:48% 48% 0 0/34% 34% 0 0}
+#veil{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 55%,#fffbe9,#ffe2a0);opacity:0;pointer-events:none;transition:opacity .28s}
+#skip{position:fixed;inset:0;z-index:59;background:none}
 </style>
 </head>
 <body>
@@ -610,7 +625,7 @@ function town(speakUp=true){
   $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
   $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
   $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${pic((dark?'n-':'h-')+k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
-  dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');
+  dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');warm();
   const full=lit.every(Boolean);$('lanterns').classList.toggle('full',full);
   if(full&&!mine.get('party'+level,0)){const r=run;setTimeout(()=>{if(r===run&&!$('town').hidden)party()},speakUp===false?5200:900)}
   else if(speakUp!==false)say(t('hello'));
@@ -620,7 +635,109 @@ $('levels').onclick=(e)=>{const v=e.target.dataset.v;if(v){level=+v;mine.set('le
 $('mute').onclick=()=>{sound=!sound;store.set('sound',sound);town();good()};
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}mine.wipe();mine.set('lang',lang);mine.set('level',level);stars={};town()};
 $('lanterns').onclick=()=>{if($('lanterns').classList.contains('full'))party()};
-$('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();open(b.dataset.g)}};
+$('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();visit(b)}};
+
+// ---- Walking to a house
+// Places are measured on the house picture, which is 520 by 600: the door's left, right, top and foot, the size of one step of the
+// model, the part of the picture that changes as the door swings, a spot inside, and the ground in front.
+const DOOR={"letters":{"l":225,"r":295,"t":396,"b":508,"u":112,"q":[131.875,381.875,356.875,598.125],"i":[260,483],"f":555},"wudu":{"l":215,"r":305,"t":362,"b":508,"u":112,"q":[95.0,348.125,385.0,598.125],"i":[260,483],"f":555},"deeds":{"l":228,"r":292,"t":398,"b":508,"u":112,"q":[140.0,383.75,351.25,598.125],"i":[260,483],"f":555},"memory":{"l":227,"r":293,"t":391,"b":506,"u":111,"q":[136.25,376.875,353.75,598.125],"i":[260,481],"f":553},"surah":{"l":227,"r":293,"t":421,"b":507,"u":112,"q":[136.25,406.875,353.75,598.125],"i":[260,481],"f":554},"quiz":{"l":220,"r":300,"t":401,"b":498,"u":109,"q":[111.25,386.875,373.125,598.125],"i":[260,473],"f":543},"shop":{"l":230,"r":312,"t":308,"b":507,"u":112,"q":[118.75,293.75,386.875,598.125],"i":[271,481],"f":554},"sky":{"l":228,"r":292,"t":417,"b":512,"u":113,"q":[143.125,403.125,348.125,598.125],"i":[260,486],"f":560},"sleep":{"l":225,"r":295,"t":422,"b":508,"u":112,"q":[131.875,408.125,356.875,598.125],"i":[260,483],"f":555},"dua":{"l":223,"r":297,"t":387,"b":508,"u":112,"q":[123.125,373.125,363.125,598.125],"i":[260,483],"f":555}};
+const ready={};
+const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=()=>{delete ready[n];no()};i.src=pic(n)});
+const noises={};
+const noise=(n)=>noises[n]??=fetch(`audio/${n}.mp3`).then((x)=>x.ok?x.arrayBuffer():Promise.reject()).then((b)=>new Promise((ok,no)=>audio().decodeAudioData(b,ok,no))).catch(()=>{delete noises[n]});
+async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;o.connect(g).connect(x.destination);o.start()}catch{}}
+const tripPics=(k)=>{const h=dark?'n-':'h-';return [isGirl()?'walk-girl':'walk-boy','r-'+h+k,'o-'+h+k,...(k==='shop'?['f-'+h+k,isGirl()?'girl':'kid']:[])]};
+/** Fetches the walking pictures quietly, once the town has settled. */
+function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of ['step0','step1','step2','step3','door-open','door-close'])ac&&noise(n)},1200)}
+const been={};
+async function visit(b){
+  const k=b.dataset.g, D=DOOR[k], town_=$('town');
+  if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return open(k);
+  const r=++run;say('');quiet();
+  const got=await Promise.race([Promise.all(tripPics(k).map(fetchPic)).then(()=>1,()=>0),nap(900).then(()=>0)]);
+  if(r!==run)return;if(!got)return open(k);
+  for(const n of ['step0','step1','step2','step3','door-open','door-close'])noise(n);
+  // Everything is measured in the town's own pixels, before the camera moves.
+  const T=town_.getBoundingClientRect(), at=(el)=>{const q=el.getBoundingClientRect();return {x:q.left-T.left,y:q.top-T.top,w:q.width,h:q.height}};
+  const hb=at(b.querySelector('img')), w_=Math.min(hb.w,hb.h*520/600), p=w_/520, X=hb.x+(hb.w-w_)/2, Y=hb.y+hb.h-600*p, he=at($('hero'));
+  const vw=innerWidth, vh=innerHeight, top=-T.top, left=-T.left, W=T.width, H=T.height;
+  const px=(x)=>X+x*p, py=(y)=>Y+y*p, dx=(D.l+D.r)/2, tall=Math.min(1.02*D.u,(D.b-D.t)*.95)*p*465/440, wide=D.r-D.l;
+  const zs=Math.max(1,Math.min(vw*.96/w_,vh*.66/(600*p))), zd=Math.min(zs*1.5,zs*1.05*vh*.42/(tall*zs)), side=(he.x+he.w/2)>px(dx)?1:-1;
+  const box=document.createElement('div');box.id='trip';box.innerHTML='<i class="pic a"></i><i class="leaf"></i><i class="spot"></i><i class="me sh"></i><i class="me one"></i><div class="in"><i class="me two"></i></div><i class="pic f"></i>';
+  const E=(q)=>box.querySelector(q), h=dark?'n-':'h-', put=(el,x,y,w,hh)=>Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px'});
+  const base=E('.a'),leaf=E('.leaf'),one=E('.one'),two=E('.two'),sh=E('.sh'),spot=E('.spot'),inn=E('.in'),front=E('.f');
+  const pin=(el,x,y,w,hh)=>{put(el,0,0,w,hh);el.style.transformOrigin='0 0';el.style.transform=`translate(${x}px,${y}px) scale(${p/1.6})`};   // whole pixels, then placed exactly, so nothing shifts when the camera is close
+  pin(base,X,Y,832,960);base.style.backgroundImage=`url(${pic('r-'+h+k)})`;
+  const [qa,qb,qc,qd]=D.q;pin(leaf,px(qa),py(qb),Math.round((qc-qa)*1.6),Math.round((qd-qb)*1.6));leaf.style.backgroundImage=`url(${pic('o-'+h+k)})`;leaf.style.visibility='hidden';
+  // While the door moves, its picture replaces that part of the house, so soft shadows are never drawn twice.
+  const hole=(()=>{const l=Math.round(qa*1.6)+.5,t=Math.round(qb*1.6)+.5,r=l+Math.round((qc-qa)*1.6)-1,b=t+Math.round((qd-qb)*1.6)-1;return `polygon(evenodd,0 0,832px 0,832px 960px,0 960px,0 0,${l}px ${t}px,${l}px ${b}px,${r}px ${b}px,${r}px ${t}px,${l}px ${t}px)`})();
+  put(inn,px(D.l),py(D.t),wide*p,(D.b-D.t)*p);if(k==='shop')inn.style.borderRadius='0';inn.style.visibility='hidden';
+  const over=k==='shop';pin(front,X,Y,832,960);front.style.visibility='hidden';if(over)front.style.backgroundImage=`url(${pic('f-'+h+k)})`;
+  for(const el of [one,two,sh])el.style.backgroundImage=`url(${pic(isGirl()?'walk-girl':'walk-boy')})`;
+  const cw=tall*300/465;for(const el of [one,sh])put(el,-cw/2,-tall*.96,cw,tall);put(two,-cw/2,-tall*.96,cw,tall);put(spot,-tall*.24,-tall*.055,tall*.48,tall*.11);
+  town_.append(box);town_.classList.add('trek');b.classList.add('sel');document.documentElement.style.overflow='hidden';
+  const veil=document.createElement('div');veil.id='veil';const skip=document.createElement('button');skip.id='skip';skip.setAttribute('aria-label',t('more'));document.body.append(veil,skip);
+  let over_=false;const done=()=>{if(over_)return;over_=true;cancelAnimationFrame(raf);box.remove();skip.remove();town_.classList.remove('trek');b.classList.remove('sel');town_.style.transform='';document.documentElement.style.overflow='';veil.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.style.opacity=0;setTimeout(()=>veil.remove(),320)}))};
+  skip.onclick=()=>{if(r!==run)return done();done();open(k)};
+  // The way there: out of the greeting, down the gap beside the houses, round to the front, then up to the door.
+  const S0=he.h*465/440, start={x:he.x+he.w/2,y:he.y+he.h*.96}, gap=Math.max(cw*zs*.0+8,Math.min(W-8,X+w_/2+side*w_*.56));
+  const stand={x:px(dx)+.30*D.u*p,y:py(D.f)};
+  const P=[start,{x:start.x+(gap-start.x)*.62,y:start.y+(py(120)-start.y)*.55},{x:gap,y:py(330)},{x:px(dx)+side*w_*.34,y:py(585)},{x:stand.x+side*w_*.03,y:Math.max(py(612),stand.y+6*p)}];
+  const goal=P[P.length-1], below=start.y>py(604);
+  if(below)P.splice(1,3,{x:start.x+(goal.x-start.x)*.45,y:start.y+(goal.y-start.y)*.30},{x:start.x+(goal.x-start.x)*.86,y:start.y+(goal.y-start.y)*.74});   // wide screens: he starts in front of the houses
+  else if(P[1].y<start.y+4)P[1].y=start.y+4;
+  const cat=(a,b_,c,d,u)=>.5*(2*b_+(c-a)*u+(2*a-5*b_+4*c-d)*u*u+(3*b_-a-3*c+d)*u*u*u), curve=[];
+  for(let i=0;i<P.length-1;i++)for(let j=0;j<24;j++){const g=(n)=>P[Math.max(0,Math.min(P.length-1,n))],u=j/24;curve.push({x:cat(g(i-1).x,g(i).x,g(i+1).x,g(i+2).x,u),y:cat(g(i-1).y,g(i).y,g(i+1).y,g(i+2).y,u)})}curve.push(P[P.length-1]);
+  const len=[0];for(let i=1;i<curve.length;i++)len.push(len[i-1]+Math.hypot(curve[i].x-curve[i-1].x,curve[i].y-curve[i-1].y));
+  const along=(u)=>{const d=u*len[len.length-1];let i=1;while(i<len.length-1&&len[i]<d)i++;const v=(d-len[i-1])/((len[i]-len[i-1])||1);return {x:curve[i-1].x+(curve[i].x-curve[i-1].x)*v,y:curve[i-1].y+(curve[i].y-curve[i-1].y)*v}};
+  const ease=(u)=>u*u*(3-2*u), lin=(a,b_,u)=>a+(b_-a)*u, part=(t_,a,b_)=>Math.max(0,Math.min(1,(t_-a)/(b_-a)));
+  // When each thing happens, in milliseconds.
+  const t1=2150,t2=t1+230,t3=t2+430,t4=t3+330,t5=t4+560,t6=t5+760,t7=t6+430,t8=t7+(k==='shop'?620:230), speed=been[k]?1.5:1;been[k]=1;
+  let t0=performance.now(),raf=0,phase=0,away=false,last=null,foot=-1,face=-side,opened=false,shut=false,settled=false;
+  const c0={x:left+vw/2,y:top+vh/2}, c1={x:X+w_/2,y:py(355)}, c2={x:lin(px(dx),X+w_/2,.2),y:py(D.b)-tall*.42};
+  const pose=(el,n,flip)=>{el.style.backgroundPosition=`${(n%5)*25}% ${Math.floor(n/5)*100/3}%`};
+  function show(el,x,y,size,n,flip,extra=''){pose(el,n);el.style.transform=`translate(${x}px,${y}px) scale(${size/tall*(flip?-1:1)},${size/tall})${extra}`}
+  function frame(now){
+    if(r!==run)return done();
+    const t_=(now-t0)*speed;
+    // camera
+    const a=ease(part(t_,150,t1+200)),b2=ease(part(t_,t1,t4)), z=Math.exp(lin(lin(0,Math.log(zs),a),Math.log(zd),b2)), fx=lin(lin(c0.x,c1.x,a),c2.x,b2), fy=lin(lin(c0.y,c1.y,a),c2.y,b2);
+    const tx=Math.min(-left,Math.max(vw-left-W*z,vw/2-left-fx*z+left*0)), sx=Math.min(0,Math.max(vw-W*z,vw/2-fx*z)), sy=Math.min(0,Math.max(vh-H*z,vh/2-fy*z));
+    town_.style.transform=`translate(${sx+left*(1-0)}px,${sy+top}px) scale(${z})`;
+    // child
+    let pos,n,flip=face>0,size=lin(S0,tall*zs*1.06,ease(part(t_,0,t1)))/Math.exp(Math.log(zs)*a);
+    if(t_<t1){pos=along(ease(part(t_,0,t1))*.5+part(t_,0,t1)*.5)}
+    else if(t_<t2){pos=P[P.length-1]}
+    else if(t_<t5){const u=ease(part(t_,t2,t3));pos={x:lin(P[P.length-1].x,stand.x,u),y:lin(P[P.length-1].y,stand.y,u)}}
+    else{const u=part(t_,t5,t6);pos={x:lin(stand.x,px(k==='shop'?D.i[0]:dx),Math.min(1,u*1.5)),y:lin(stand.y,py(D.b+(D.i[1]-D.b)*(k==='shop'?.35:.5)),u)}}
+    if(t_>=t1){const g=(pos.y-py(D.b))/((stand.y-py(D.b))||1);size=tall*(1+.075*Math.max(-1.2,Math.min(1.4,g)))}
+    if(last){const d=Math.hypot(pos.x-last.x,pos.y-last.y);if(t_<t1&&Math.abs(pos.x-last.x)>.02*z&&Math.abs(pos.x-last.x)>Math.abs(pos.y-last.y)*.12)face=pos.x>last.x?1:-1;if(t_<t1&&d>.05/z)away=pos.y-last.y<-.30*Math.abs(pos.x-last.x);phase+=Math.min(d/(size*.62),(now-last.now)*speed/560)}
+    last={...pos,now};
+    const walking=t_<t1||(t_>=t2&&t_<t3)||(t_>=t5&&t_<t6), st=Math.floor(phase*8)%8;
+    if(walking){const q=Math.floor(phase*2);if(q!==foot){foot=q;sfx('step'+(q%4),(t_>=t5?.5:.62),.94+Math.random()*.12)}}
+    n=t_<t1?(away?8+st:st):away&&t_<t2?15:t_<t1+115?16:t_<t2?17:t_<t3?8+st:t_<t5?18:8+st;flip=t_<t2&&!away?face>0:false;
+    if(t_>=t1&&t_<t2&&!away)flip=side<0;
+    const inside=t_>=t5&&pos.y<=py(D.b)+1, gone=part(t_,t6-230,t6);
+    one.style.visibility=inside?'hidden':'visible';inn.style.visibility=inside&&(gone<1)?'visible':'hidden';
+    const lit=dark?lin(.62,.98,part(t_,t4+120,t5)):1;box.style.setProperty('--lit',lit);
+    if(!inside)show(one,pos.x,pos.y,size,n,flip);
+    else{show(two,pos.x-px(D.l),pos.y-py(D.t),size,n,flip);two.style.opacity=k==='shop'?1:1-gone}
+    const out=inside?0:1;show(sh,pos.x,pos.y,size,n,flip);sh.style.transform=`translate(${pos.x}px,${pos.y}px) skewX(-57deg) scale(${size/tall*(flip?-1:1)},${size/tall*.40})`;sh.style.visibility=out?'visible':'hidden';spot.style.transform=`translate(${pos.x}px,${pos.y}px) scale(${size/tall})`;spot.style.visibility=out||k==='shop'&&t_<t6+240?'visible':'hidden';
+    if(over)front.style.visibility=t_>=t7?'visible':'hidden';
+    // door
+    const swing=t_<t4?0:t_<t5?ease(part(t_,t4,t5)):t_<t6?1:1-ease(part(t_,t6,t7)), f=Math.round(swing*4);
+    leaf.style.visibility=f?'visible':'hidden';base.style.clipPath=f?hole:'';if(f)leaf.style.backgroundPosition=`${(f-1)*100/3}% 0`;
+    if(settled){inn.style.visibility='hidden';one.style.visibility='visible';one.style.backgroundPosition='0 0';one.style.transform=`translate(${px(D.i[0])}px,${lin(py(D.b+(D.i[1]-D.b)*.35),py(D.i[1])-tall*.27,ease(part(t_,t6+240,t7+130)))}px) scale(${size/tall})`;front.style.visibility='visible';if(swing>.45){front.style.clipPath=`polygon(0 0,100% 0,100% 100%,${D.r/5.2}% 100%,${D.r/5.2}% 60%,${D.l/5.2}% 60%,${D.l/5.2}% 100%,0 100%)`}else front.style.clipPath=''}
+    if(!opened&&t_>=t4-90){opened=true;sfx('door-open',.85,1*Math.min(1.25,speed))}
+    if(!shut&&t_>=t6){shut=true;sfx('door-close',.95,Math.min(1.25,speed))}
+    if(k==='shop'&&t_>=t6&&!settled){settled=true;inn.style.visibility='hidden';one.style.backgroundImage=`url(${pic(isGirl()?'girl':'kid')})`;one.style.backgroundSize='100% 100%'}
+    if(t_>=t8-260)veil.style.opacity=1;
+    if(t_>=t8){done();return open(k)}
+    raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+}
+
 $('dayNight').onclick=()=>{peek=!dark;tone(dark?700:420,0,.3,'sine');sunset();};
 $('home').onclick=$('back').onclick=()=>town();$('hero').onclick=$('hello').onclick=()=>say(t('hello'));$('me').onclick=who;addEventListener('pagehide',()=>{quiet();hush()});
 $('more').onclick=()=>open(game);
