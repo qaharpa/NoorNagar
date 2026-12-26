@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noor Nagar</title>
+<link rel="canonical" href="https://qaharpa.github.io/NoorNagar/"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Noor Nagar", "alternateName": ["نور نگر"], "url": "https://qaharpa.github.io/NoorNagar/", "description": "Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts.", "inLanguage": ["en", "ur", "ar"], "genre": "Educational", "isAccessibleForFree": true, "gamePlatform": "Web browser", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 10}, "image": "https://qaharpa.github.io/NoorNagar/img/preview.jpg"}</script>
 <meta name="description" content="Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts.">
 <meta name="theme-color" content="#1f8ff0">
 <meta property="og:title" content="Noor Nagar"><meta property="og:description" content="Free Islamic mini games for children aged 4 to 10, in English, Urdu and Arabic. No ads and no accounts."><meta property="og:type" content="website"><meta property="og:url" content="https://qaharpa.github.io/NoorNagar/"><meta property="og:image" content="https://qaharpa.github.io/NoorNagar/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -30,19 +31,18 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---- Walking to a house */
-#town.trek{overflow:hidden;will-change:transform;transform-origin:0 0;pointer-events:none}
-.trek header,.trek .lanterns,.trek .hello,.trek .ground,.trek .sign,.trek .won{opacity:0!important;transition:opacity .45s}
-.trek #hero,.trek .house.sel>img{visibility:hidden}.trek .house{transition:none;transform:none!important}
-#trip{position:absolute;inset:0;z-index:6;pointer-events:none}
-#trip>*,#trip .in>*{position:absolute;background-repeat:no-repeat}
-#trip .pic,#trip .leaf{background-size:100% 100%}#trip .leaf{background-size:400% 100%}
-#trip .me{background-size:500% 400%;transform-origin:50% 96%;will-change:transform}
-#trip .sh{filter:brightness(0) blur(1.2px);opacity:.30;transform-origin:50% 95%}.dark #trip .sh{opacity:.20}
-#trip .spot{border-radius:50%;background:radial-gradient(closest-side,#0a2a0a80,#0a2a0a00)}
-.dark #trip .me:not(.sh){filter:brightness(var(--lit,.62)) saturate(.88)}
-#trip .in{overflow:hidden;border-radius:48% 48% 0 0/34% 34% 0 0}
-#veil{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 55%,#fffbe9,#ffe2a0);opacity:0;pointer-events:none;transition:opacity .28s}
+#town.trek{will-change:transform;transform-origin:0 0;pointer-events:none}
+.trek header,.trek .lanterns,.trek .hello,.trek .ground,.trek .sign,.trek .won{opacity:0!important;transition:opacity .3s}
+.trek #hero{opacity:0;transition:opacity .12s}
+.trek .house{transition:none;transform:none!important}
+#trip{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;opacity:0}
+#veil{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 55%,#fffbe9,#ffe2a0);opacity:0;pointer-events:none;transition:opacity .35s}
 #skip{position:fixed;inset:0;z-index:59;background:none}
+.intro{display:grid;place-content:center;justify-items:center;gap:10px;height:100%;min-height:260px;animation:introin .5s ease-out}
+.intro img{width:min(300px,62vw);max-height:46vh;object-fit:contain}
+.intro b{font-size:clamp(26px,7vw,40px);line-height:1.5;font-weight:800;color:var(--ink);background:#ffffffe8;border-radius:22px;padding:4px 26px;text-align:center}
+@keyframes introin{from{opacity:0;transform:scale(.94)}}
+#ask:empty{visibility:hidden}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
   <div class="greet"><i id="hero" aria-hidden="true"></i><p class="hello" id="hello"></p></div>
   <div class="street" id="street"></div>
   <div class="ground">
-    <details><summary id="pt"></summary><p id="p1"></p><p id="p2"></p><p id="p3" lang="en" dir="ltr"></p><button class="link" id="reset"></button></details>
+    <details><summary id="pt"></summary><p id="p1"></p><p id="p2"></p><p id="pv" hidden></p><p id="pc" hidden></p><p id="p3" lang="en" dir="ltr"></p><button class="link" id="reset"></button></details>
     <p class="by" id="by"></p>
   </div>
 </main>
@@ -334,6 +334,8 @@ const T={
   by:['Developed by Muhammad Qasim','تیار کردہ: محمد قاسم','تطوير: محمد قاسم'],
   pt:['For parents','والدین کے لیے','للوالدين'],
   p1:['This is a first version. An Islamic teacher hasn’t checked it yet, so please go through it with your child. The wudu order is the one commonly taught in Sunni schools.','یہ پہلا ورژن ہے۔ ابھی کسی دینی استاد نے اس کا جائزہ نہیں لیا، اس لیے بچے کے ساتھ مل کر کھیلیں۔ وضو کی ترتیب وہ ہے جو عام طور پر اہلِ سنت کے مدارس میں سکھائی جاتی ہے۔','هذه نسخة أولى لم يراجعها معلّم شرعي بعد، فنرجو أن تتابعها مع طفلك. ترتيب الوضوء هو الشائع تعليمه في مدارس أهل السنة.'],
+  people:['People who have visited Noor Nagar','نور نگر آنے والے افراد','عدد زوّار نور نگر'],
+  counting:['Visits are counted by a service called GoatCounter, without cookies. It isn’t told your child’s name, scores or recordings.','وزٹس کی گنتی GoatCounter نامی سروس کوکیز کے بغیر کرتی ہے۔ اسے بچے کا نام، اسکور یا ریکارڈنگ نہیں بتائی جاتی۔','تُحسب الزيارات عبر خدمة GoatCounter دون ملفات تعريف الارتباط، ولا يُرسل إليها اسم طفلك ولا نتائجه ولا تسجيلاته.'],
   p2:['There are no ads or accounts. Names, lanterns and scores are saved only on this device. The speaking voices are computer voices, which can sometimes say a word slightly wrong. They never read the Quran or duas. The Quran is recited by Mishary Alafasy, from EveryAyah.com, for personal and educational use.','اس میں نہ اشتہار ہیں نہ اکاؤنٹ۔ نام، لالٹینیں اور اسکور صرف اسی ڈیوائس پر محفوظ رہتے ہیں۔ بولنے والی آوازیں کمپیوٹر کی ہیں، اس لیے کبھی کوئی لفظ تھوڑا غلط ہو سکتا ہے۔ یہ قرآن یا دعائیں کبھی نہیں پڑھتیں۔ قرآن کی تلاوت مشاری العفاسی کی ہے (EveryAyah.com)، ذاتی اور تعلیمی استعمال کے لیے۔','لا إعلانات ولا حسابات. تُحفظ الأسماء والفوانيس والنتائج على هذا الجهاز فقط. الأصوات المتحدثة حاسوبية وقد تخطئ أحياناً في نطق كلمة، وهي لا تقرأ القرآن أو الأذكار أبداً. التلاوة بصوت مشاري العفاسي من EveryAyah.com للاستخدام الشخصي والتعليمي.'],
   reset:['Clear this child’s lanterns and scores','اس بچے کی لالٹینیں اور اسکور صاف کریں','امسح فوانيس هذا الطفل ونتائجه'],
   home:['Back to town','واپس نگر','العودة إلى المدينة'],hear:['Hear it again','دوبارہ سنیں','اسمع مرة أخرى'],
@@ -535,7 +537,20 @@ function scoresOf(k){
 const bestKey=(g,l)=>g==='deeds'?'best'+l:`${g}-best${l}`;
 
 const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${x}</a>`;
-const CREDITS=`Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Word timings: ${link('https://github.com/cpfair/quran-align','quran-align')} by Collin Fair, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
+// ---- How many people have visited. The same counter as Halal Hai?, under its own name. Only on the live site, and nothing about the child is sent.
+const COUNTER='https://halalhai.goatcounter.com', LIVE=location.hostname==='qaharpa.github.io'&&!navigator.webdriver;
+const record=(q)=>fetch(`${COUNTER}/count?${new URLSearchParams({...q,rnd:Math.random().toString(36).slice(2)})}`,{credentials:'omit',cache:'no-store',keepalive:true}).then((x)=>x.ok,()=>false);
+let peopleNow=null;
+function showPeople(){$('pv').hidden=!LIVE;$('pc').hidden=!(LIVE&&peopleNow);if(peopleNow)$('pc').innerHTML=`${t('people')}: <b>${peopleNow.toLocaleString('en')}</b>`}
+(async()=>{
+  if(!LIVE)return;
+  record({p:'/noor-nagar',t:'Noor Nagar'});
+  try{   // a browser that can't remember isn't counted, or every visit would look like a new person
+    if(!localStorage.getItem('noor.counted')){localStorage.setItem('noor.counted','pending');if(await record({p:'noor-nagar-person',t:'Noor Nagar: new person',e:'true'}))localStorage.setItem('noor.counted','yes');else localStorage.removeItem('noor.counted')}
+  }catch{}
+  try{const x=await fetch(`${COUNTER}/counter/noor-nagar-person.json?start=2026-12-01`,{credentials:'omit',cache:'no-store'});if(x.ok){peopleNow=Number(String((await x.json()).count).replace(/\D/g,''))||null;showPeople()}}catch{}
+})();
+const CREDITS=`Also free, from the same family: ${link('https://qaharpa.github.io/HalalHai/','Halal Hai?')}, which helps you check food labels.<br>Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Word timings: ${link('https://github.com/cpfair/quran-align','quran-align')} by Collin Fair, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS.`;
 // ---- Day and night
 /** Rough places for common time zones, so sunset is close to the real one without asking for a location. */
 const PLACES={'Australia/Sydney':[-34,151],'Australia/Brisbane':[-27.5,153],'Australia/Melbourne':[-38,145],'Australia/Perth':[-32,116],'Australia/Adelaide':[-35,139],'Australia/Hobart':[-43,147],'Australia/Darwin':[-12,131],'Pacific/Auckland':[-37,175],'Asia/Karachi':[28,69],'Asia/Kolkata':[23,79],'Asia/Calcutta':[23,79],'Asia/Dhaka':[24,90],'Asia/Kabul':[34,69],'Asia/Dubai':[25,55],'Asia/Riyadh':[24,44],'Asia/Qatar':[25,51],'Asia/Kuwait':[29,48],'Asia/Istanbul':[41,29],'Europe/Istanbul':[41,29],'Africa/Cairo':[30,31],'Asia/Kuala_Lumpur':[3,102],'Asia/Singapore':[1,104],'Asia/Jakarta':[-6,107],'Europe/London':[52,0],'Europe/Paris':[49,2],'Europe/Berlin':[52,13],'America/New_York':[41,-74],'America/Toronto':[44,-79],'America/Chicago':[42,-88],'America/Los_Angeles':[34,-118]};
@@ -614,7 +629,7 @@ function town(speakUp=true){
   game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
   if(kid&&!kid.who)return pickWho();
-  $('p3').innerHTML=CREDITS;$('hero').style.setProperty('--p',`url(${pic(isGirl()?'wave-girl':'wave-boy')})`);
+  $('p3').innerHTML=CREDITS;$('pv').textContent=t('counting');showPeople();$('hero').style.setProperty('--p',`url(${pic(isGirl()?'wave-girl':'wave-boy')})`);
   delete $('reset').dataset.sure;$('who').hidden=true;$('me').innerHTML=`${face(kid)}<bdi>${esc(kid?.name??'')}</bdi>`;$('me').setAttribute('aria-label',`${kid?.name??''}. ${t('who')}`);
   for(const k of ['name','hello','by','pt','p1','p2','reset'])$(k).textContent=t(k);
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.v===lang);
@@ -638,101 +653,113 @@ $('lanterns').onclick=()=>{if($('lanterns').classList.contains('full'))party()};
 $('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();visit(b)}};
 
 // ---- Walking to a house
-// Places are measured on the house picture, which is 520 by 600: the door's left, right, top and foot, the size of one step of the
-// model, the part of the picture that changes as the door swings, a spot inside, and the ground in front.
-const DOOR={"letters":{"l":225,"r":295,"t":396,"b":508,"u":112,"q":[131.875,381.875,356.875,598.125],"i":[260,483],"f":555},"wudu":{"l":215,"r":305,"t":362,"b":508,"u":112,"q":[95.0,348.125,385.0,598.125],"i":[260,483],"f":555},"deeds":{"l":228,"r":292,"t":398,"b":508,"u":112,"q":[140.0,383.75,351.25,598.125],"i":[260,483],"f":555},"memory":{"l":227,"r":293,"t":391,"b":506,"u":111,"q":[136.25,376.875,353.75,598.125],"i":[260,481],"f":553},"surah":{"l":227,"r":293,"t":421,"b":507,"u":112,"q":[136.25,406.875,353.75,598.125],"i":[260,481],"f":554},"quiz":{"l":220,"r":300,"t":401,"b":498,"u":109,"q":[111.25,386.875,373.125,598.125],"i":[260,473],"f":543},"shop":{"l":230,"r":312,"t":308,"b":507,"u":112,"q":[118.75,293.75,386.875,598.125],"i":[271,481],"f":554},"sky":{"l":228,"r":292,"t":417,"b":512,"u":113,"q":[143.125,403.125,348.125,598.125],"i":[260,486],"f":560},"sleep":{"l":225,"r":295,"t":422,"b":508,"u":112,"q":[131.875,408.125,356.875,598.125],"i":[260,483],"f":555},"dua":{"l":223,"r":297,"t":387,"b":508,"u":112,"q":[123.125,373.125,363.125,598.125],"i":[260,483],"f":555}};
+// The lawn, the path, the houses and the child were all made with one 3D camera, so a place on the lawn can be worked out exactly.
+// x is across, y is away from us and z is up. DOOR holds each door: its picture edges on the 520 by 600 house picture, then where it stands.
+const DOOR={"letters":{"l":225.3,"r":294.7,"t":395.6,"b":507.9,"q":[211,611,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.005},"wudu":{"l":215.3,"r":304.7,"t":362.4,"b":507.9,"q":[152,557,616,957],"x":0.0,"y":-0.869,"w":0.8,"h":1.302},"deeds":{"l":227.6,"r":292.4,"t":397.9,"b":507.9,"q":[224,614,562,957],"x":0.0,"y":-0.869,"w":0.58,"h":0.984},"memory":{"l":226.6,"r":293.4,"t":391.0,"b":506.2,"q":[218,603,566,957],"x":0.0,"y":-0.819,"w":0.6,"h":1.034},"surah":{"l":226.6,"r":293.4,"t":421.0,"b":506.6,"q":[218,651,566,957],"x":0.0,"y":-0.831,"w":0.599,"h":0.768},"quiz":{"l":219.6,"r":300.4,"t":400.7,"b":497.6,"q":[178,619,597,957],"x":0.0,"y":-0.56,"w":0.74,"h":0.887},"shop":{"l":229.9,"r":312.4,"t":307.8,"b":506.6,"q":[190,470,619,957],"x":0.1,"y":-0.831,"w":0.74,"h":1.784},"sky":{"l":228.4,"r":291.6,"t":417.4,"b":511.7,"q":[229,645,557,957],"x":0.0,"y":-0.979,"w":0.561,"h":0.837},"sleep":{"l":225.3,"r":294.7,"t":422.1,"b":507.9,"q":[211,653,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":0.768},"dua":{"l":223.1,"r":296.9,"t":386.8,"b":507.9,"q":[197,597,581,957],"x":0.0,"y":-0.869,"w":0.66,"h":1.083}}, ADV=[0.0,0.0281,0.0557,0.0824,0.1021,0.1178,0.1402,0.1608,0.1796,0.1965,0.2116,0.2268,0.2426,0.2558,0.2693,0.2847,0.3021,0.3216,0.3429,0.366,0.3907,0.4168,0.4439,0.4718,0.5,0.5281,0.5557,0.5824,0.6021,0.6178,0.6402,0.6608,0.6796,0.6965,0.7116,0.7268,0.7426,0.7558,0.7693,0.7847,0.8021,0.8216,0.8429,0.866,0.8907,0.9168,0.9439,0.9718,1.0], STRIDE=0.4074;
+const spotOn=(x,y,z=0)=>{const a=y+13.5,b=z-4.1,d=a*0.986156-b*0.165820;return {x:260+1466.667*x/d,y:300-1466.667*(a*0.165820+b*0.986156)/d,u:1466.667/d}};
 const ready={};
 const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=()=>{delete ready[n];no()};i.src=pic(n)});
-const noises={};
+const noises={}, NOISES=['step0','step1','step2','step3','door-open','door-close'];
 const noise=(n)=>noises[n]??=fetch(`audio/${n}.mp3`).then((x)=>x.ok?x.arrayBuffer():Promise.reject()).then((b)=>new Promise((ok,no)=>audio().decodeAudioData(b,ok,no))).catch(()=>{delete noises[n]});
 async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;o.connect(g).connect(x.destination);o.start()}catch{}}
-const tripPics=(k)=>{const h=dark?'n-':'h-';return [isGirl()?'walk-girl':'walk-boy','r-'+h+k,'o-'+h+k,...(k==='shop'?['f-'+h+k,isGirl()?'girl':'kid']:[])]};
+const tripPics=(k)=>{const h=dark?'n':'h';return [isGirl()?'go-girl':'go-boy','go-shade','lawn-'+h,'path-'+h,`r-${h}-${k}`,`o-${h}-${k}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
 /** Fetches the walking pictures quietly, once the town has settled. */
-function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of ['step0','step1','step2','step3','door-open','door-close'])ac&&noise(n)},1200)}
+function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
 const been={};
 async function visit(b){
   const k=b.dataset.g, D=DOOR[k], town_=$('town');
-  if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return open(k);
+  if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return open(k,true);
   const r=++run;say('');quiet();
-  const got=await Promise.race([Promise.all(tripPics(k).map(fetchPic)).then(()=>1,()=>0),nap(900).then(()=>0)]);
-  if(r!==run)return;if(!got)return open(k);
-  for(const n of ['step0','step1','step2','step3','door-open','door-close'])noise(n);
-  // Everything is measured in the town's own pixels, before the camera moves.
-  const T=town_.getBoundingClientRect(), at=(el)=>{const q=el.getBoundingClientRect();return {x:q.left-T.left,y:q.top-T.top,w:q.width,h:q.height}};
-  const hb=at(b.querySelector('img')), w_=Math.min(hb.w,hb.h*520/600), p=w_/520, X=hb.x+(hb.w-w_)/2, Y=hb.y+hb.h-600*p, he=at($('hero'));
-  const vw=innerWidth, vh=innerHeight, top=-T.top, left=-T.left, W=T.width, H=T.height;
-  const px=(x)=>X+x*p, py=(y)=>Y+y*p, dx=(D.l+D.r)/2, tall=Math.min(1.02*D.u,(D.b-D.t)*.95)*p*465/440, wide=D.r-D.l;
-  const zs=Math.max(1,Math.min(vw*.96/w_,vh*.66/(600*p))), zd=Math.min(zs*1.5,zs*1.05*vh*.42/(tall*zs)), side=(he.x+he.w/2)>px(dx)?1:-1;
-  const box=document.createElement('div');box.id='trip';box.innerHTML='<i class="pic a"></i><i class="leaf"></i><i class="spot"></i><i class="me sh"></i><i class="me one"></i><div class="in"><i class="me two"></i></div><i class="pic f"></i>';
-  const E=(q)=>box.querySelector(q), h=dark?'n-':'h-', put=(el,x,y,w,hh)=>Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px'});
-  const base=E('.a'),leaf=E('.leaf'),one=E('.one'),two=E('.two'),sh=E('.sh'),spot=E('.spot'),inn=E('.in'),front=E('.f');
-  const pin=(el,x,y,w,hh)=>{put(el,0,0,w,hh);el.style.transformOrigin='0 0';el.style.transform=`translate(${x}px,${y}px) scale(${p/1.6})`};   // whole pixels, then placed exactly, so nothing shifts when the camera is close
-  pin(base,X,Y,832,960);base.style.backgroundImage=`url(${pic('r-'+h+k)})`;
-  const [qa,qb,qc,qd]=D.q;pin(leaf,px(qa),py(qb),Math.round((qc-qa)*1.6),Math.round((qd-qb)*1.6));leaf.style.backgroundImage=`url(${pic('o-'+h+k)})`;leaf.style.visibility='hidden';
-  // While the door moves, its picture replaces that part of the house, so soft shadows are never drawn twice.
-  const hole=(()=>{const l=Math.round(qa*1.6)+.5,t=Math.round(qb*1.6)+.5,r=l+Math.round((qc-qa)*1.6)-1,b=t+Math.round((qd-qb)*1.6)-1;return `polygon(evenodd,0 0,832px 0,832px 960px,0 960px,0 0,${l}px ${t}px,${l}px ${b}px,${r}px ${b}px,${r}px ${t}px,${l}px ${t}px)`})();
-  put(inn,px(D.l),py(D.t),wide*p,(D.b-D.t)*p);if(k==='shop')inn.style.borderRadius='0';inn.style.visibility='hidden';
-  const over=k==='shop';pin(front,X,Y,832,960);front.style.visibility='hidden';if(over)front.style.backgroundImage=`url(${pic('f-'+h+k)})`;
-  for(const el of [one,two,sh])el.style.backgroundImage=`url(${pic(isGirl()?'walk-girl':'walk-boy')})`;
-  const cw=tall*300/465;for(const el of [one,sh])put(el,-cw/2,-tall*.96,cw,tall);put(two,-cw/2,-tall*.96,cw,tall);put(spot,-tall*.24,-tall*.055,tall*.48,tall*.11);
-  town_.append(box);town_.classList.add('trek');b.classList.add('sel');document.documentElement.style.overflow='hidden';
-  const veil=document.createElement('div');veil.id='veil';const skip=document.createElement('button');skip.id='skip';skip.setAttribute('aria-label',t('more'));document.body.append(veil,skip);
-  let over_=false;const done=()=>{if(over_)return;over_=true;cancelAnimationFrame(raf);box.remove();skip.remove();town_.classList.remove('trek');b.classList.remove('sel');town_.style.transform='';document.documentElement.style.overflow='';veil.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.style.opacity=0;setTimeout(()=>veil.remove(),320)}))};
-  skip.onclick=()=>{if(r!==run)return done();done();open(k)};
-  // The way there: out of the greeting, down the gap beside the houses, round to the front, then up to the door.
-  const S0=he.h*465/440, start={x:he.x+he.w/2,y:he.y+he.h*.96}, gap=Math.max(cw*zs*.0+8,Math.min(W-8,X+w_/2+side*w_*.56));
-  const stand={x:px(dx)+.30*D.u*p,y:py(D.f)};
-  const P=[start,{x:start.x+(gap-start.x)*.62,y:start.y+(py(120)-start.y)*.55},{x:gap,y:py(330)},{x:px(dx)+side*w_*.34,y:py(585)},{x:stand.x+side*w_*.03,y:Math.max(py(612),stand.y+6*p)}];
-  const goal=P[P.length-1], below=start.y>py(604);
-  if(below)P.splice(1,3,{x:start.x+(goal.x-start.x)*.45,y:start.y+(goal.y-start.y)*.30},{x:start.x+(goal.x-start.x)*.86,y:start.y+(goal.y-start.y)*.74});   // wide screens: he starts in front of the houses
-  else if(P[1].y<start.y+4)P[1].y=start.y+4;
-  const cat=(a,b_,c,d,u)=>.5*(2*b_+(c-a)*u+(2*a-5*b_+4*c-d)*u*u+(3*b_-a-3*c+d)*u*u*u), curve=[];
-  for(let i=0;i<P.length-1;i++)for(let j=0;j<24;j++){const g=(n)=>P[Math.max(0,Math.min(P.length-1,n))],u=j/24;curve.push({x:cat(g(i-1).x,g(i).x,g(i+1).x,g(i+2).x,u),y:cat(g(i-1).y,g(i).y,g(i+1).y,g(i+2).y,u)})}curve.push(P[P.length-1]);
-  const len=[0];for(let i=1;i<curve.length;i++)len.push(len[i-1]+Math.hypot(curve[i].x-curve[i-1].x,curve[i].y-curve[i-1].y));
-  const along=(u)=>{const d=u*len[len.length-1];let i=1;while(i<len.length-1&&len[i]<d)i++;const v=(d-len[i-1])/((len[i]-len[i-1])||1);return {x:curve[i-1].x+(curve[i].x-curve[i-1].x)*v,y:curve[i-1].y+(curve[i].y-curve[i-1].y)*v}};
+  const got=await Promise.race([Promise.all(tripPics(k).map(fetchPic)).catch(()=>null),nap(2500).then(()=>null)]);
+  if(r!==run)return;if(!got)return open(k,true);
+  for(const n of NOISES)noise(n);
+  const [walker,shade,lawn,path,house,doors,above,counter]=got, night=dark, shop=k==='shop';
   const ease=(u)=>u*u*(3-2*u), lin=(a,b_,u)=>a+(b_-a)*u, part=(t_,a,b_)=>Math.max(0,Math.min(1,(t_-a)/(b_-a)));
+  // The camera: first exactly over the house in the town, then in front of the lawn, then a little nearer the door.
+  const T=town_.getBoundingClientRect(), q=b.querySelector('img').getBoundingClientRect(), vw=innerWidth, vh=innerHeight;
+  const w_=Math.min(q.width,q.height*520/600), p=w_/520, A={s:p,x:q.left+(q.width-w_)/2,y:q.bottom-600*p};
+  const S=Math.min(vw/490,vh/760), low=745+.15*(vh/S-760), B={s:S,x:vw/2-260*S,y:vh-low*S}, Z=1.26, E={s:S*Z,x:vw/2-(260+(D.l+D.r-520)*.25)*S*Z,y:vh*.60-(D.b-20)*S*Z};
+  const cv=document.createElement('canvas');cv.id='trip';const dpr=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);const c=cv.getContext('2d');
+  const veil=document.createElement('div');veil.id='veil';const skip=document.createElement('button');skip.id='skip';skip.setAttribute('aria-label',t('more'));
+  document.body.append(cv,veil,skip);town_.classList.add('trek');document.documentElement.style.overflow='hidden';
+  let raf=0,over=false;
+  const done=()=>{if(over)return;over=true;cancelAnimationFrame(raf);cv.remove();skip.remove();town_.classList.remove('trek');town_.style.transform='';document.documentElement.style.overflow='';veil.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.style.opacity=0;setTimeout(()=>veil.remove(),400)}))};
+  skip.onclick=()=>{if(r!==run)return done();done();open(k,true)};
+  // The child: tall enough for the door, and walking up the middle of the path to the side where the handle is.
+  const tall=Math.min(.98,D.h*.93), stride=STRIDE*tall, bend=(y)=>.30*Math.sin((y+1)*.95)*ease(Math.max(0,Math.min(1,(-1.2-y)/2)));
+  const stand={x:D.x+D.w*.36+.05,y:D.y-.46}, from=Math.max(-4.1,stand.y-stride*(been[k]?3.5:6));been[k]=1;
+  const way=[];for(let i=0;i<=80;i++){const y=lin(from,stand.y,i/80);way.push({x:lin(bend(y),stand.x,ease(part(y,stand.y-1.1,stand.y))),y,z:0})}
+  const inside=[];for(let i=0;i<=40;i++){const u=i/40,y=lin(stand.y,D.y+(shop?.36:.60),u);inside.push({x:shop?lin(stand.x,D.x,ease(Math.min(1,u*1.8))):lin(lin(stand.x,D.x+.02,ease(Math.min(1,u*2.2))),D.x+D.w*.62,ease(part(u,.55,1))),y,z:shop?0:.09*ease(part(y,D.y-.36,D.y-.12))})}
+  const route=(P)=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y));const all=L[L.length-1], turns=Math.max(.5,Math.round(all/stride*2)/2);
+    return {turns,at:(u)=>{const d=Math.max(0,Math.min(1,u))*all;let i=1;while(i<L.length-1&&L[i]<d)i++;const v=(d-L[i-1])/((L[i]-L[i-1])||1),a=P[i-1],e=P[i];return {x:lin(a.x,e.x,v),y:lin(a.y,e.y,v),z:lin(a.z,e.z,v)}}}};
+  const R1=route(way), R2=route(inside), PACE=570;
+  /** Turns of the walk made after some time: a soft start and a soft stop. */
+  const gait=(ms,turns)=>{const len=turns*PACE+260, a=260, x=Math.max(0,Math.min(len,ms));const v=x<a?x*x/(2*a):x>len-a?(len-a)-(len-x)*(len-x)/(2*a):x-a/2;return v/(len-a)*turns};
+  const ground_=(ph)=>{const n=Math.floor(ph),f=(ph-n)*48,i=Math.floor(f);return n+lin(ADV[i],ADV[Math.min(48,i+1)],f-i)};
   // When each thing happens, in milliseconds.
-  const t1=2150,t2=t1+230,t3=t2+430,t4=t3+330,t5=t4+560,t6=t5+760,t7=t6+430,t8=t7+(k==='shop'?620:230), speed=been[k]?1.5:1;been[k]=1;
-  let t0=performance.now(),raf=0,phase=0,away=false,last=null,foot=-1,face=-side,opened=false,shut=false,settled=false;
-  const c0={x:left+vw/2,y:top+vh/2}, c1={x:X+w_/2,y:py(355)}, c2={x:lin(px(dx),X+w_/2,.2),y:py(D.b)-tall*.42};
-  const pose=(el,n,flip)=>{el.style.backgroundPosition=`${(n%5)*25}% ${Math.floor(n/5)*100/3}%`};
-  function show(el,x,y,size,n,flip,extra=''){pose(el,n);el.style.transform=`translate(${x}px,${y}px) scale(${size/tall*(flip?-1:1)},${size/tall})${extra}`}
-  function frame(now){
+  const t1=950,tp=750,tq=tp+850,tr=1300,t2=tr+560,t3=t2+R1.turns*PACE+260,t4=t3+400,t5=t4+720,t6=t5+R2.turns*PACE+260,t7=t6+(shop?120:0),t8=t7+560,t9=t8+(shop?1100:650);
+  const cell=document.createElement('canvas');cell.width=400;cell.height=560;const cc=cell.getContext('2d',{willReadFrequently:false});
+  const trail=document.createElement('canvas');trail.width=path.width;trail.height=path.height;const tc=trail.getContext('2d');
+  const PX=-10,PY=470,PW=540,PH=480;                     // where the path picture lies
+  const rnd=(i)=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+  const arch=()=>{const w=D.r-D.l;c.beginPath();if(shop)c.rect(D.l,D.t,w,D.b-D.t);else{c.moveTo(D.l,D.b+1);c.lineTo(D.l,D.t+w*.62);c.bezierCurveTo(D.l,D.t+w*.22,D.l+w*.22,D.t+w*.03,D.l+w/2,D.t);c.bezierCurveTo(D.r-w*.22,D.t+w*.03,D.r,D.t+w*.22,D.r,D.t+w*.62);c.lineTo(D.r,D.b+1);c.closePath()}};
+  let t0=performance.now(),foot=-1,opened=false,shut=false;
+  function child(pos,n,lit,lift=0,soft=1){
+    const g=spotOn(pos.x,pos.y,pos.z), m=g.u*tall/6.45;                 // how large one unit of the child is here
+    cc.globalCompositeOperation='source-over';cc.clearRect(0,0,400,560);cc.drawImage(walker,n%6*400,Math.floor(n/6)*560,400,560,0,0,400,560);
+    if(lit<1){cc.globalCompositeOperation='source-atop';cc.fillStyle=`rgba(12,22,66,${(1-lit).toFixed(3)})`;cc.fillRect(0,0,400,560)}
+    const z=m*5.2/400;c.globalAlpha=soft;c.drawImage(cell,g.x-200*z,g.y-514.6*z-lift,400*z,560*z);c.globalAlpha=1;
+  }
+  function shadow(pos,n,a){
+    const g=spotOn(pos.x,pos.y,pos.z), z=g.u*tall/6.45*10/300, o=g.u*tall*.17;
+    c.save();c.translate(g.x,g.y-o*.06);c.scale(1,.36);const f=c.createRadialGradient(0,0,0,0,0,o);f.addColorStop(0,`rgba(8,26,8,${.50*a})`);f.addColorStop(1,'rgba(8,26,8,0)');c.fillStyle=f;c.fillRect(-o,-o,2*o,2*o);c.restore();
+    c.globalAlpha=a*(night?.45:1);c.drawImage(shade,n%6*300,Math.floor(n/6)*150,300,150,g.x-72*z,g.y-115.5*z,300*z,150*z);c.globalAlpha=1;
+  }
+  function frame(){
     if(r!==run)return done();
-    const t_=(now-t0)*speed;
+    const t_=performance.now()-t0;
     // camera
-    const a=ease(part(t_,150,t1+200)),b2=ease(part(t_,t1,t4)), z=Math.exp(lin(lin(0,Math.log(zs),a),Math.log(zd),b2)), fx=lin(lin(c0.x,c1.x,a),c2.x,b2), fy=lin(lin(c0.y,c1.y,a),c2.y,b2);
-    const tx=Math.min(-left,Math.max(vw-left-W*z,vw/2-left-fx*z+left*0)), sx=Math.min(0,Math.max(vw-W*z,vw/2-fx*z)), sy=Math.min(0,Math.max(vh-H*z,vh/2-fy*z));
-    town_.style.transform=`translate(${sx+left*(1-0)}px,${sy+top}px) scale(${z})`;
-    // child
-    let pos,n,flip=face>0,size=lin(S0,tall*zs*1.06,ease(part(t_,0,t1)))/Math.exp(Math.log(zs)*a);
-    if(t_<t1){pos=along(ease(part(t_,0,t1))*.5+part(t_,0,t1)*.5)}
-    else if(t_<t2){pos=P[P.length-1]}
-    else if(t_<t5){const u=ease(part(t_,t2,t3));pos={x:lin(P[P.length-1].x,stand.x,u),y:lin(P[P.length-1].y,stand.y,u)}}
-    else{const u=part(t_,t5,t6);pos={x:lin(stand.x,px(k==='shop'?D.i[0]:dx),Math.min(1,u*1.5)),y:lin(stand.y,py(D.b+(D.i[1]-D.b)*(k==='shop'?.35:.5)),u)}}
-    if(t_>=t1){const g=(pos.y-py(D.b))/((stand.y-py(D.b))||1);size=tall*(1+.075*Math.max(-1.2,Math.min(1.4,g)))}
-    if(last){const d=Math.hypot(pos.x-last.x,pos.y-last.y);if(t_<t1&&Math.abs(pos.x-last.x)>.02*z&&Math.abs(pos.x-last.x)>Math.abs(pos.y-last.y)*.12)face=pos.x>last.x?1:-1;if(t_<t1&&d>.05/z)away=pos.y-last.y<-.30*Math.abs(pos.x-last.x);phase+=Math.min(d/(size*.62),(now-last.now)*speed/560)}
-    last={...pos,now};
-    const walking=t_<t1||(t_>=t2&&t_<t3)||(t_>=t5&&t_<t6), st=Math.floor(phase*8)%8;
-    if(walking){const q=Math.floor(phase*2);if(q!==foot){foot=q;sfx('step'+(q%4),(t_>=t5?.5:.62),.94+Math.random()*.12)}}
-    n=t_<t1?(away?8+st:st):away&&t_<t2?15:t_<t1+115?16:t_<t2?17:t_<t3?8+st:t_<t5?18:8+st;flip=t_<t2&&!away?face>0:false;
-    if(t_>=t1&&t_<t2&&!away)flip=side<0;
-    const inside=t_>=t5&&pos.y<=py(D.b)+1, gone=part(t_,t6-230,t6);
-    one.style.visibility=inside?'hidden':'visible';inn.style.visibility=inside&&(gone<1)?'visible':'hidden';
-    const lit=dark?lin(.62,.98,part(t_,t4+120,t5)):1;box.style.setProperty('--lit',lit);
-    if(!inside)show(one,pos.x,pos.y,size,n,flip);
-    else{show(two,pos.x-px(D.l),pos.y-py(D.t),size,n,flip);two.style.opacity=k==='shop'?1:1-gone}
-    const out=inside?0:1;show(sh,pos.x,pos.y,size,n,flip);sh.style.transform=`translate(${pos.x}px,${pos.y}px) skewX(-57deg) scale(${size/tall*(flip?-1:1)},${size/tall*.40})`;sh.style.visibility=out?'visible':'hidden';spot.style.transform=`translate(${pos.x}px,${pos.y}px) scale(${size/tall})`;spot.style.visibility=out||k==='shop'&&t_<t6+240?'visible':'hidden';
-    if(over)front.style.visibility=t_>=t7?'visible':'hidden';
-    // door
-    const swing=t_<t4?0:t_<t5?ease(part(t_,t4,t5)):t_<t6?1:1-ease(part(t_,t6,t7)), f=Math.round(swing*4);
-    leaf.style.visibility=f?'visible':'hidden';base.style.clipPath=f?hole:'';if(f)leaf.style.backgroundPosition=`${(f-1)*100/3}% 0`;
-    if(settled){inn.style.visibility='hidden';one.style.visibility='visible';one.style.backgroundPosition='0 0';one.style.transform=`translate(${px(D.i[0])}px,${lin(py(D.b+(D.i[1]-D.b)*.35),py(D.i[1])-tall*.27,ease(part(t_,t6+240,t7+130)))}px) scale(${size/tall})`;front.style.visibility='visible';if(swing>.45){front.style.clipPath=`polygon(0 0,100% 0,100% 100%,${D.r/5.2}% 100%,${D.r/5.2}% 60%,${D.l/5.2}% 60%,${D.l/5.2}% 100%,0 100%)`}else front.style.clipPath=''}
-    if(!opened&&t_>=t4-90){opened=true;sfx('door-open',.85,1*Math.min(1.25,speed))}
-    if(!shut&&t_>=t6){shut=true;sfx('door-close',.95,Math.min(1.25,speed))}
-    if(k==='shop'&&t_>=t6&&!settled){settled=true;inn.style.visibility='hidden';one.style.backgroundImage=`url(${pic(isGirl()?'girl':'kid')})`;one.style.backgroundSize='100% 100%'}
-    if(t_>=t8-260)veil.style.opacity=1;
-    if(t_>=t8){done();return open(k)}
+    const a=ease(part(t_,0,t1)), s1=A.s*Math.pow(B.s/A.s,a), m=B.s===A.s?a:(s1-A.s)/(B.s-A.s), n2=ease(part(t_,t2,t4+200));
+    const V={s:lin(s1,E.s,n2),x:lin(lin(A.x,B.x,m),E.x,n2),y:lin(lin(A.y,B.y,m),E.y,n2)};
+    if(t_<t1+60){const z=V.s/p;town_.style.transform=`translate(${V.x-(A.x-T.left)*z-T.left}px,${V.y-(A.y-T.top)*z-T.top}px) scale(${z})`;cv.style.opacity=ease(part(t_,t1*.12,t1*.62))}else cv.style.opacity=1;
+    c.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.x,dpr*V.y);
+    // sky
+    const top=-V.y/V.s-5, left=-V.x/V.s-5, wide=vw/V.s+10, high=vh/V.s+10, sky=c.createLinearGradient(0,Math.min(-60,60-high*.45),0,60);
+    if(night){sky.addColorStop(0,'#0b1238');sky.addColorStop(1,'#2c3c86')}else{sky.addColorStop(0,'#1f8ff0');sky.addColorStop(.6,'#6cc6fb');sky.addColorStop(1,'#d5f1ff')}
+    c.fillStyle=sky;c.fillRect(left,top,wide,high);c.fillStyle=night?'#14532d':'#38b52b';c.fillRect(left,230,wide,2000);
+    if(night){c.fillStyle='#fff';for(let i=0;i<90;i++){c.globalAlpha=.5+.5*Math.abs(Math.sin(t_/900+i));const o=1.1+1.6*rnd(i+7);c.fillRect(-590+1700*rnd(i),40-560*rnd(i+50),o,o)}c.globalAlpha=1;c.drawImage(above,375,-120,92,92*above.height/above.width)}
+    else for(const [x,y,w] of [[330,-105,190],[-20,-165,150],[760,-120,210],[-420,-90,220]])c.drawImage(above,x+t_*.004,y,w,w*above.height/above.width);
+    c.drawImage(lawn,-590,-110,1700,1060);
+    // the path rolls out from his feet to the door
+    const u=part(t_,tp,tq);
+    if(u>=1)c.drawImage(path,PX,PY,PW,PH);
+    else if(u>0){const e=1-ease(u)*1.12, H=trail.height;tc.globalCompositeOperation='source-over';tc.clearRect(0,0,trail.width,H);tc.drawImage(path,0,0);tc.globalCompositeOperation='destination-in';const f=tc.createLinearGradient(0,(e-.02)*H,0,(e+.10)*H);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');tc.fillStyle=f;tc.fillRect(0,0,trail.width,H);c.drawImage(trail,PX,PY,PW,PH);
+      c.fillStyle='#fff6c0';for(let i=0;i<16;i++){const l=(t_/420+rnd(i))%1, y=PY+PH*(e+.05)-l*26, z=(1-l)*(2.2+2.4*rnd(i+3))*(.6+(y-480)/420);if(y>500){c.globalAlpha=1-l;c.beginPath();c.arc(260+(rnd(i+9)-.5)*150*(.6+(y-480)/300),y,Math.max(.3,z),0,7);c.fill()}}c.globalAlpha=1}
+    // the house and its door
+    const swing=t_<t4?0:t_<t5?ease(part(t_,t4,t5)):t_<t7?1:1-ease(part(t_,t7,t8)), f=Math.round(swing*8), [qa,qb,qc,qd]=D.q, qw=qc-qa, qh=qd-qb;
+    if(!f)c.drawImage(house,0,0,520,600);
+    else{c.save();c.beginPath();c.rect(-5,-5,530,610);c.rect(qa/1.6+.8,qb/1.6+.8,qw/1.6-1.6,qh/1.6-1.6);c.clip('evenodd');c.drawImage(house,0,0,520,600);c.restore();c.drawImage(doors,(f-1)%4*qw,f>4?qh:0,qw,qh,qa/1.6,qb/1.6,qw/1.6,qh/1.6)}
+    if(u>=1&&(k==='wudu'||k==='dua')){c.save();c.beginPath();c.moveTo(123.6,525.5);c.lineTo(138,557);c.quadraticCurveTo(139.5,570,130,580);c.lineTo(117,580);c.quadraticCurveTo(107.5,570,109,557);c.closePath();c.clip();c.drawImage(path,PX,PY,PW,PH);c.restore()}   // the near lamp stands in front of the fountain and the book
+    // the child
+    let pos,n,ph=0,lift=0,walking=false;
+    if(t_<t2){pos=R1.at(0);n=24+Math.round(ease(part(t_,tr,t2))*6)}
+    else if(t_<t3){ph=gait(t_-t2,R1.turns);pos=R1.at(ground_(ph)/R1.turns);walking=true}
+    else if(t_<t5){pos=R1.at(1);const e=t_<t4?part(t_,t3+60,t3+330):1-part(t_,t4+260,t5-120);n=e<.15?30:31+Math.min(2,Math.floor(e*2.99))}
+    else if(t_<t6){ph=gait(t_-t5,R2.turns);pos=R2.at(ground_(ph)/R2.turns);walking=true}
+    else{pos=R2.at(1);n=shop?24+Math.round((1-ease(part(t_,t6,t6+520)))*6):30}
+    if(walking){n=Math.floor((ph%1)*24)%24;const z=Math.floor(ph*2+.35);if(ph>.05&&z!==foot){foot=z;sfx('step'+(z%4),t_>=t5?.5:.62,.95+Math.random()*.1)}}
+    const within=pos.y>D.y-.03, lit=night?lin(.72,.96,within?1:part(t_,t4+150,t5)*.75):1;
+    if(!within){const e=part(pos.y,D.y-.55,D.y-.1);shadow(pos,n,1-e*.8);child(pos,n,lit)}
+    else if(shop){
+      if(t_>=t8-60)lift=spotOn(pos.x,pos.y).u*.62*ease(part(t_,t8-60,t8+460));
+      if(t_<t7+300)shadow(pos,n,.5);child(pos,n,lit,lift);
+      if(t_>=t6){c.save();if(swing>.45){c.beginPath();c.rect(-5,-5,530,610);c.rect(D.l,360,D.r-D.l,240);c.clip('evenodd')}c.drawImage(counter,0,0,520,600);c.restore()}
+    }
+    else if(t_<t6){c.save();arch();c.clip();shadow(pos,n,.45);child(pos,n,lit,0,1-part(t_,t6-200,t6));c.restore()}
+    if(!opened&&t_>=t4-60){opened=true;sfx('door-open',.85)}
+    if(!shut&&t_>=t7){shut=true;sfx('door-close',.95)}
+    if(t_>=t9-330)veil.style.opacity=1;
+    if(t_>=t9){done();return open(k,true)}
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
@@ -754,16 +781,24 @@ function ask(text,{letter='',arabic=''}={}){
 }
 const hint=(text,then)=>{bad();const again=speak;$('ask').textContent=text;say(text);const r=run;afterVoice(1300,()=>r===run&&then(again))};
 const shake=(el)=>{el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong')};
-function open(k){
+function open(k,calm=false){
   game=k;run++;quiet();document.querySelectorAll('.bit').forEach((b)=>b.remove());const g=GAMES[k];$('play').classList.toggle('night',NIGHT.includes(k));hang($(NIGHT.includes(k)?'play':'heavens'));light();$('town').hidden=true;$('play').hidden=false;$('win').hidden=true;
   $('play').style.setProperty('--bg1',g.bg[0]);$('play').style.setProperty('--bg2',g.bg[1]);
   $('gname').textContent=w(g.name);$('home').setAttribute('aria-label',t('home'));$('again').setAttribute('aria-label',t('hear'));
   $('stage').className=level?'hard':'easy';$('stage').onclick=null;$('stage').innerHTML='';$('board').innerHTML='';document.querySelectorAll('.round-up,.pts').forEach((b)=>b.remove());progress(0);scrollTo(0,0);
-  say(w(g.name),lang,true);
+  $('ask').textContent='';if(!calm)say(w(g.name),lang,true);
   const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
+  if(calm){
+    $('stage').innerHTML=`<div class="intro"><img src="${pic((dark?'n-':'h-')+k)}" alt=""><b>${w(g.name)}</b></div>`;let went=false;
+    const go=()=>{if(went||r!==run)return;went=true;$('stage').onclick=null;$('stage').innerHTML='';begin()};
+    (async()=>{await nap(1300);if(r!==run||went)return;await Promise.race([say(w(g.name)),nap(6000)]);await nap(900);go()})();return;
+  }
+  begin();
+  function begin(){
   if(!(sv?.round>0))return play(r);
   $('stage').innerHTML=`<div class="panel"><p style="font-size:22px;font-weight:800">${t('round')} ${+sv.round+1} · ${t('score')}: ${+sv.score||0}</p><div class="row"><button class="big" id="cont">${t('cont')}</button><button class="soft" id="anew">${t('restart')}</button></div></div>`;ask(t('saved'));
   $('cont').onclick=()=>r===run&&play(r,sv);$('anew').onclick=()=>{if(r!==run)return;mine.set('save-'+k+level,null);play(r)};
+  }
 }
 function finish(extra='',more=''){
   const r=run;setTimeout(()=>{
@@ -1096,13 +1131,17 @@ const sky=(r,sv)=>choose4(r,sv,3,5,(round,at)=>{
 
 // ---- 9. Sleepy House
 // Family songs are only names here. The words and tunes belong to their writers, so the family records its own singing.
-const SONGS=[['s1','Attray Battray','اٹرے بٹرے'],['s2','Surayya ki Guriya','ثریا کی گڑیا'],['s3','Naani Teri Morni','نانی تیری مورنی'],['s4','Lakri ki Kathi','لکڑی کی کاٹھی'],['s5','Aa Gaya Halway Wala','آ گیا حلوے والا']];
+// Each language has its own list, and every song keeps its own recording.
+const SONGS={en:[['e1','A Is for Allah'],['e2','I Look, I See'],['e3','Give Thanks to Allah'],['e4','Allah Made Everything'],['e5','My Mum Is Amazing']],
+ ar:[['a1','طلع البدر علينا'],['a2','رحمن يا رحمن'],['a3','يا طيبة'],['a4','حسبي ربي جل الله'],['a5','أسماء الله الحسنى']],
+ ur:[['s1','Attray Battray','اٹرے بٹرے'],['s2','Surayya ki Guriya','ثریا کی گڑیا'],['s3','Naani Teri Morni','نانی تیری مورنی'],['s4','Lakri ki Kathi','لکڑی کی کاٹھی'],['s5','Aa Gaya Halway Wala','آ گیا حلوے والا'],['s6','Yeh Baat Samajh Mein Aayi Nahin','یہ بات سمجھ میں آئی نہیں']]};
 // Written for Noor Nagar. "Twinkle, Twinkle" is by Jane Taylor, 1806.
 const RHYMES=[
  {name:['Noor Nagar is asleep','نور نگر میں رات ہوئی','نامت نور نگر'],lines:[['The lanterns glow in Noor Nagar,','The moon has come to see','Which sleepy child is tucked up warm,','As cosy as can be.'],['نور نگر میں رات ہوئی','چاند سے میٹھی بات ہوئی','لالٹینیں مدھم مدھم','سو جاؤ اب، رات ہوئی'],['نامت بيوت نور نگر','والبدر في الأفق ظهر','فوانيسنا خافتة','نم يا صغيري يا قمر']]},
  {name:['The sleepy little kite','ننھی پتنگ','الطائرة الورقية النعسانة'],lines:[['All day the little kite flew high','With clouds for company.','Now she has tucked her ribbon in','And yawns as soft as me.'],['دن بھر اڑتی رہی پتنگ','اجلے بادل اس کے سنگ','رات ہوئی تو گھر کو لوٹی','اوڑھ کے کمبل رنگ برنگ'],['طارت طائرة الورق','فوق الغيوم والأفق','عادت إلى البيت مساءً','نامت بهدوء بلا قلق']]},
  {name:['Goodnight, everyone','سب سو گئے','نام الجميع'],lines:[['The cat’s asleep, the birds asleep,','The flowers close up tight,','And those who love you are close by','To whisper you goodnight.'],['بلی سوئی، چڑیا سوئی','باغ میں ہر اک کلی بھی سوئی','پیار کرنے والے پاس ہیں تیرے','آنکھ تری بھی اب تو سوئی'],['نامت القطة والعصفور','ونامت في البستان الزهور','ومن يحبك قريب منك','يهمس: نوماً في سرور']]},
- {name:['Twinkle, Twinkle, Little Star','Twinkle, Twinkle, Little Star','Twinkle, Twinkle, Little Star'],en:true,lines:Array(3).fill(['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.'])}];
+ {name:['Twinkle, Twinkle, Little Star'],en:true,lines:[['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.']]},
+ {name:[,'ننھا جگنو'],lines:[,['ننھا جگنو اڑتا آیا','روشنی اپنے سنگ وہ لایا','چڑیا رستہ بھول گئی تھی','جگنو نے گھر تک پہنچایا']]}];
 const DUA='بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'; // Sahih al-Bukhari 6324
 const ICON={play:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><path d="M16 12l15 9-15 9z" fill="#4a2fd0"/></svg>',mic:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><rect x="16" y="8" width="10" height="17" rx="5" fill="#ff2e4d"/><path d="M12 20q0 9 9 9t9-9M21 29v5" stroke="#2b1055" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',plus:'<svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="21" fill="#fff"/><path d="M21 11v20M11 21h20" stroke="#1a9e43" stroke-width="5" stroke-linecap="round"/></svg>'};
 
@@ -1170,13 +1209,14 @@ function deck(r,{title,show,list,end,help,all,own=()=>false,removed=()=>{},text}
 
 function sleep(r){
   let extra=store.get('songs',[]);if(!Array.isArray(extra))extra=[];
-  const st=$('stage'), title=(s)=>s.length===2?s[1]:s[lang==='en'?1:2];
-  const all=()=>[...SONGS,...extra];
+  const st=$('stage'), title=(s)=>s[2]??s[1];
+  // A song the family added shows in the language it was added in. Older ones, from before this, show in every language.
+  const all=()=>[...SONGS[lang],...extra.filter((s)=>!/^x[a-z]/.test(s[0])||s[0].slice(1,3)===lang)];
   const show=(html)=>{quiet();light();st.innerHTML=html;scrollTo(0,0)};
   const list=()=>{
     if(r!==run)return;
     show(`<h3>${t('family')}</h3><div class="songs">${all().map((s,i)=>`<button class="song" data-f="${esc(s[0])}" style="--c:${PAINT[i%7]}">${tapes.has(s[0])?ICON.play:ICON.mic}<span><bdi>${esc(title(s))}</bdi><small>${t(tapes.has(s[0])?'tapPlay':'tapRec')}</small></span></button>`).join('')}<button class="song" data-new style="--c:#1a9e43">${ICON.plus}<span>${t('addSong')}</span></button></div>
-    <h3>${t('ours')}</h3><div class="songs">${RHYMES.map((x,i)=>`<button class="song" data-r="${i}" style="--c:${PAINT[(i+3)%7]}">${ICON.play}<span><bdi>${w(x.name)}</bdi></span></button>`).join('')}</div>`);
+    <h3>${t('ours')}</h3><div class="songs">${RHYMES.map((x,i)=>!w(x.name)?'':`<button class="song" data-r="${i}" style="--c:${PAINT[(i+3)%7]}">${ICON.play}<span><bdi>${w(x.name)}</bdi></span></button>`).join('')}</div>`);
     ask(t('bed'));
   };
   const goodnight=()=>{
@@ -1195,11 +1235,11 @@ function sleep(r){
     };
     st.querySelector('.scene').onclick=(e)=>{const s=e.target.closest('.st');if(s&&!s.classList.contains('off'))step(s);else if(e.target.closest('[data-next]')&&at<4)step()};
   };
-  const {play,edit}=deck(r,{title,show,list,end:goodnight,help:'recHelp',all:'list',own:(s)=>s.length===2,removed:(s)=>{extra=extra.filter((x)=>x[0]!==s[0]);store.set('songs',extra)}});
+  const {play,edit}=deck(r,{title,show,list,end:goodnight,help:'recHelp',all:'list',own:(s)=>s[0][0]==='x',removed:(s)=>{extra=extra.filter((x)=>x[0]!==s[0]);store.set('songs',extra)}});
   const fresh=()=>{
     show(`<form class="panel"><label for="song">${t('songName')}</label><input type="text" id="song" maxlength="40" dir="auto" autocomplete="off"><div class="row"><button class="soft">${t('add')}</button><button class="soft" type="button" data-list>${t('list')}</button></div></form>`);
     ask(t('addSong'));$('song').focus();
-    st.firstChild.onsubmit=(e)=>{e.preventDefault();const n=$('song').value.trim();if(!n)return;const s=['x'+Date.now(),n];extra.push(s);store.set('songs',extra);edit(s)};
+    st.firstChild.onsubmit=(e)=>{e.preventDefault();const n=$('song').value.trim();if(!n)return;const s=['x'+lang+Date.now(),n];extra.push(s);store.set('songs',extra);edit(s)};
   };
   st.onclick=(e)=>{
     if(r!==run)return;const b=e.target.closest('button');if(!b)return;
