@@ -972,7 +972,7 @@ const view=(p)=>`<div class="view" style="${p.v}" aria-hidden="true">${p===PRAYE
 let skyOrder=[];
 const sky=(r,sv)=>choose4(r,sv,3,5,(round,at)=>{
   if(!at)skyOrder=round?shuffle(PRAYERS):PRAYERS;const p=skyOrder[at];
-  if(round===0)return {text:t(at?'nextPrayer':'firstPrayer'),top:view(at?PRAYERS[at-1]:PRAYERS[4]),options:[p,...shuffle(PRAYERS.filter((x)=>x!==p)).slice(0,2)].map((x)=>w(x.name)),right:w(p.name)};
+  if(round===0)return {text:t(at?'nextPrayer':'firstPrayer'),top:view(p),options:[p,...shuffle(PRAYERS.filter((x)=>x!==p)).slice(0,2)].map((x)=>w(x.name)),right:w(p.name)};
   if(round===1)return {text:t('whichPrayer'),top:view(p)+`<div class="sum" style="padding:6px 22px">${w(p.when)}</div>`,options:PRAYERS.map((x)=>w(x.name)),right:w(p.name),keep:true};
   return {num:true,text:t('rakats'),top:view(p)+`<div class="sum" style="padding:6px 22px">${w(p.name)}</div>`,options:[2,3,4],right:p.rakat,keep:true};
 });
