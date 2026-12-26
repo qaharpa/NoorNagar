@@ -880,14 +880,14 @@ function surah(r,sv){
   const recite=(no,i)=>{hush();if(!sound)return;player??=new Audio();player.src=`audio/${String(no).padStart(3,'0')}${String(i).padStart(3,'0')}.mp3`;player.play().catch(()=>{})};
   const begin=()=>{page.textContent='';box.innerHTML='';sc.start(round,turn)};
   const turn=()=>{
-    const u=fresh('surah'+round,SURAHS.filter((x)=>x.round===round+1)), n=u.lines.length;let at=0,first=true,busy=false;
+    const u=fresh('surah'+round,SURAHS.filter((x)=>x.round===round+1)), n=u.lines.length;let at=0,first=true,busy=false,tap=0;
     const q=()=>ask(t(at?'nextAyah':'firstAyah'));q();$('ask').textContent=`${w(u.name)}: ${t('firstAyah')}`;
     box.innerHTML=shuffle(u.lines.map((_,i)=>i)).map((i)=>`<button class="card" data-i="${i}" lang="ar" dir="rtl" style="--c:${PAINT[i%7]}">${u.lines[i]}</button>`).join('');
     box.onclick=(e)=>{
-      const b=e.target.closest('.card');if(!b||busy||r!==run)return;
-      if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
+      const b=e.target.closest('.card');if(!b||busy||r!==run)return;const mine_=++tap;if(player)player.onended=null;
+      if(+b.dataset.i!==at){player?.pause();shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
       if(first){clean++;sc.good(b)}all++;first=true;good();b.remove();page.textContent=[page.textContent,u.lines[at]].filter(Boolean).join(' ۝ ');recite(u.no,at+1);at++;progress((round+at/n)/3);
-      if(at<n){$('ask').textContent=t('nextAyah');speak=q;return}
+      if(at<n){$('ask').textContent=t('nextAyah');speak=q;if(sound&&player)player.onended=()=>{player.onended=null;setTimeout(()=>{if(mine_===tap&&r===run)q()},1100)};return}
       busy=true;let went=false;const on=()=>{if(went||r!==run)return;went=true;if(player)player.onended=null;if(++round<3)begin();else sc.end(clean/all)};
       if(sound&&player){player.onended=()=>setTimeout(on,500);setTimeout(on,16000)}else setTimeout(on,1900);
     };
