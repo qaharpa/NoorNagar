@@ -1042,6 +1042,12 @@ async function flock(){
       c.save();c.translate(X,Y-(still?0:Math.sin(b.ph*b.beat*6.283)*2*b.s));c.scale(sx,1);c.rotate(Math.max(-.4,Math.min(.4,dy*.8)));c.globalAlpha=shade_()<.7?.75:1;c.drawImage(b.im,f%8*cw,Math.floor(f/8)*ch,cw,ch,-w/2,-h/2,w,h);c.restore()}if(!on||t>75)this.done=true}};
 }
 /** Birds that come down: some rest in the top of a tree, some hop on the grass and pull up worms. */
+/** Draws a bird at its own distance: the trees that stand nearer to us than the bird cover it. */
+const hideBox=document.createElement('canvas');
+function behind(c,G,x,y,R,Ty,draw){
+  if(!G?.pic)return draw(c);const d=Math.min(2,devicePixelRatio||1), n=Math.ceil(2*R*d), o=hideBox.getContext('2d');if(hideBox.width<n||hideBox.height<n)hideBox.width=hideBox.height=n;
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;o.clearRect(0,0,hideBox.width,hideBox.height);o.setTransform(d,0,0,d,-(x-R)*d,-(y-R)*d);draw(o);o.globalAlpha=1;o.globalCompositeOperation='destination-out';o.translate(0,Ty);G.cover(o);c.drawImage(hideBox,0,0,n,n,x-R,y-R,n/d,n/d);
+}
 async function landing(){
   const [fly,sit,FT]=await Promise.all([fetchPic('birds'),fetchPic('an-pigeon'),frontTrees()]).catch(()=>[]);if(!sit)return null;
   const n=WIDE()?'hw':'ht', D=treeMap[n], F=FLOWERS[n], small=innerWidth<641, Ty=$('town').getBoundingClientRect().top, land=document.querySelector('.land').getBoundingClientRect(), s=Math.max(land.width/F.w,land.height/F.h), l=land.left+land.width/2-F.w/2*s, L=[], t0=performance.now(), fw=fly.width/8, fh=fly.height/2, big=(y)=>(.60+.45*Math.max(0,(y-groundY()-Ty)/(innerHeight-groundY()-Ty)))*childH()*.30/165;
@@ -1050,11 +1056,11 @@ async function landing(){
   // treetops: the first dot of a tree when looking down from the sky
   if(D){const T=TREES[n].map((b,i)=>({i:i+1,b})).filter(()=>1), tops=[];for(const q of T){let y=-1,x0=1e9,x1=-1;for(let j=0;j<D.h&&y<0;j++)for(let i=0;i<D.w;i++)if(D.o[j*D.w+i]===q.i){if(y<0)y=j;x0=Math.min(x0,i);x1=Math.max(x1,i)}if(y<2)continue;const xi=Math.round((x0+x1)/2), X=l+xi*2*s, Y=land.top+y*2*s;let wide=0;for(let i=Math.max(0,xi-60);i<Math.min(D.w,xi+60);i++)if(D.o[Math.min(D.h-1,y+14)*D.w+i]===q.i)wide++;if(wide<14||X<24||X>innerWidth-24||Y>innerHeight-60||!clear(X,Y-6))continue;tops.push({X,Y:Y+3,tree:1,b:land.top+q.b*s})}
     tops.sort(()=>Math.random()-.5);for(const q of tops.slice(0,small?2:4))come({...q,z:big(q.b)*.86})}
-  for(let i=0,m=0;i<40&&m<(small?2:3);i++){const f=flower();if(!f||!clear(f.x-34,f.y-18)||!clear(f.x+34,f.y-18)||!clear(f.x,f.y-34)||L.some((b)=>Math.hypot(b.X-f.x,b.Y-f.y)<70))continue;const g=FT.at(f.y+4-Ty);if([-26,0,26].some((q)=>g.hides(f.x+q,f.y-16-Ty)))continue;m++;come({X:f.x,Y:f.y+4,z:big(f.y)*.95,tree:0})}
-  if(!L.length)return null;for(const b of L){b.z*=b.k;b.fly=tinted('birds',fly,b.col);b.sit=tinted('an-pigeon',sit,b.col)}
+  for(let i=0,m=0;i<40&&m<(small?2:3);i++){const f=flower();if(!f||!clear(f.x-34,f.y-18)||!clear(f.x+34,f.y-18)||!clear(f.x,f.y-34)||L.some((b)=>Math.hypot(b.X-f.x,b.Y-f.y)<70))continue;const g=FT.at(f.y+4-Ty);if([-30,-10,10,30].some((q)=>[-6,-20,-34].some((e)=>g.hides(f.x+q,f.y+e-Ty))))continue;m++;come({X:f.x,Y:f.y+4,z:big(f.y)*.95,tree:0})}
+  if(!L.length)return null;for(const b of L){b.z*=b.k;b.G=FT.at((b.tree?b.b:b.Y)-Ty);b.fly=tinted('birds',fly,b.col);b.sit=tinted('an-pigeon',sit,b.col)}
   const flying=(c,b,X,Y,beat,a)=>{const f=Math.floor((((beat%1)+1)%1)*16), w=fw*b.z*1.05, h=fh*b.z*1.05;c.save();c.translate(X,Y-34*b.z);c.scale(b.dir,1);c.rotate(a);c.drawImage(b.fly,f%8*fw,Math.floor(f/8)*fh,fw,fh,-w/2,-h/2,w,h);c.restore()};
-  return {near:1,done:false,hit:(X,Y)=>L.some((b)=>b.mode==='sit'&&Math.hypot(X-b.x,Y-b.y+16)<34),tap(X,Y){for(const b of L)if(b.mode==='sit'&&Math.hypot(X-b.x,Y-b.y+16)<34){b.mode='out';b.m0=performance.now()}},step(now,dt,c){let on=0;for(const b of L){
-      const t=(now-b.m0)/1000;if(b.mode==='gone')continue;on++;
+  return {near:1,done:false,hit:(X,Y)=>L.some((b)=>b.mode==='sit'&&Math.hypot(X-b.x,Y-b.y+16)<34),tap(X,Y){for(const b of L)if(b.mode==='sit'&&Math.hypot(X-b.x,Y-b.y+16)<34){b.mode='out';b.m0=performance.now()}},step(now,dt,c0){let on=0;for(const b of L){if(b.mode==='gone')continue;behind(c0,b.G,b.x,b.y-30*b.z,150*b.z+30,Ty,(c)=>{
+      const t=(now-b.m0)/1000;on++;
       if(b.mode==='wait'){if(t>=0){b.mode='in';b.m0=now}}
       else if(b.mode==='in'){const u=Math.min(1,t/3.8), e=1-(1-u)**2.1;b.x=b.sx+(b.X-b.sx)*e;b.y=b.sy+(b.Y-b.sy)*e**1.3-Math.sin(u*3.14)*16;flying(c,b,b.x,b.y,u<.5?.55:t*(2.2+u*2),u>.8?-.35*(u-.8)/.2:.12);if(u>=1){b.mode='sit';b.m0=now;b.next=now+rnd_(700,2200)}}
       else if(b.mode==='sit'){
@@ -1074,20 +1080,20 @@ async function landing(){
         c.drawImage(b.sit,n_%COLS*CW_,Math.floor(n_/COLS)*CH_,CW_,CH_,-w/2,-h*(1-26/283),w,h);c.restore();
         if(t*1000>b.stay&&b.do!=='p'&&b.do!=='g'){b.mode='out';b.m0=now}}
       else{const u=t/3;b.x+=b.dir*(60+170*u)*dt;b.y-=(150*Math.min(1,u*3)+60*u)*dt;flying(c,b,b.x,b.y,t*4.4,-.32);if(b.y<-60||b.x<-80||b.x>innerWidth+80)b.mode='gone'}
-    }if(!on)this.done=true}};
+    })}if(!on)this.done=true}};
 }
 /** A white dove glides down, pecks about, and flies off again, sooner if a child taps it. */
 async function dove(spot){
   const [fly,sit]=await Promise.all([fetchPic('birds'),fetchPic('an-pigeon')]).catch(()=>[]);if(!sit)return null;
   let roof=null;const b=document.querySelector('.house[data-g=letters] img');if(!spot&&b&&Math.random()<.5){const r=b.getBoundingClientRect(), hh=Math.min(r.height,r.width*600/520), ww=hh*520/600;roof={x:r.left+r.width/2+(pick([.26,.74])-.5)*ww,y:r.bottom-hh+.494*hh}}
-  const FT=await frontTrees(), Ty=$('town').getBoundingClientRect().top, at=spot??roof??(()=>{for(let i=0;i<14;i++){const f=flower();if(f){const g=FT.at(f.y+6-Ty);if(i>12||[-22,0,22].every((q)=>!g.hides(f.x+q,f.y-14-Ty)&&!g.hides(f.x+q,f.y-34-Ty)))return {x:f.x,y:f.y+6}}}return null})();if(!at)return null;
-  const z=(roof?.62:.60+.45*Math.max(0,(at.y-groundY())/(innerHeight-groundY())))*childH()*.30/165, dir=pick([-1,1]), sx=at.x-dir*innerWidth*.45, sy=-40, t0=performance.now(), fw=fly.width/8, fh=fly.height/2, stay=rnd_(8e3,15e3);let mode='in', m0=t0, x=at.x, y=at.y, peck=0, hop=0, k=0;
-  return {near:1,done:false,hit:(X,Y)=>mode==='sit'&&Math.hypot(X-x,Y-y+14)<36,tap(){if(mode==='sit'){mode='out';m0=performance.now()}},step(now,dt,c){
+  const FT=await frontTrees(), Ty=$('town').getBoundingClientRect().top, at=spot??roof??(()=>{for(let i=0;i<14;i++){const f=flower();if(f){const g=FT.at(f.y+6-Ty);if(i>12||[-34,-12,12,34,52].every((q)=>[-6,-20,-36].every((e)=>!g.hides(f.x+q,f.y+e-Ty))))return {x:f.x,y:f.y+6}}}return null})();if(!at)return null;
+  const z=(roof?.62:.60+.45*Math.max(0,(at.y-groundY())/(innerHeight-groundY())))*childH()*.30/165, dir=pick([-1,1]), sx=at.x-dir*innerWidth*.45, sy=-40, t0=performance.now(), fw=fly.width/8, fh=fly.height/2, stay=rnd_(8e3,15e3);let mode='in', m0=t0, x=at.x, y=at.y, peck=0;const G=roof?null:FT.at(at.y-Ty);
+  return {near:1,done:false,hit:(X,Y)=>mode==='sit'&&Math.hypot(X-x,Y-y+14)<36,tap(){if(mode==='sit'){mode='out';m0=performance.now()}},step(now,dt,c0){behind(c0,G,x,y-30*z,150*z+40,Ty,(c)=>{
       const t=(now-m0)/1000, flying=(X,Y,beat,ang)=>{const f=Math.floor((beat%1)*16), w=fw*z*1.05, h=fh*z*1.05;c.save();c.translate(X,Y-h*.02);c.scale(dir,1);c.rotate(ang);c.drawImage(fly,f%8*fw,Math.floor(f/8)*fh,fw,fh,-w/2,-h/2-10*z*4,w,h);c.restore()};
       if(mode==='in'){const u=Math.min(1,t/3.4), e=1-(1-u)**2.2;x=sx+(at.x-sx)*e;y=sy+(at.y-sy)*(e**1.25)-Math.sin(u*3.14)*18;flying(x,y,u<.55?.55:t*(2.2+u*2),u>.8?-.35*(u-.8)/.2:.12);if(u>=1){mode='sit';m0=now}}
       else if(mode==='sit'){peck+=dt;const n=(peck%2.6)/2.6, g=n<.55?(.5-.5*Math.cos(n/.55*6.283*2)):0, f=PECK[Math.min(4,Math.floor(g*4.99))], w=CW_*z, h=CH_*z;if(!roof&&n>.62&&n<.86){x+=dir*16*z*4*dt}const F=!roof&&n>.62&&n<.86?Math.floor(peck*22)%12:f;
         c.save();c.translate(x,y);c.globalAlpha=.25;c.fillStyle='#0a2408';c.beginPath();c.ellipse(4*z,0,62*z,13*z,0,0,7);c.fill();c.globalAlpha=1;c.scale(dir,1);c.drawImage(sit,F%COLS*CW_,Math.floor(F/COLS)*CH_,CW_,CH_,-w/2,-h*(1-40/440),w,h);c.restore();if(t*1000>stay){mode='out';m0=now}}
-      else{const u=t/3;x+=dir*(60+170*u)*dt;y-=(150*Math.min(1,u*3)+60*u)*dt;flying(x,y,t*4.4,-.32);if(y<-60||x<-80||x>innerWidth+80)this.done=true}}};
+      else{const u=t/3;x+=dir*(60+170*u)*dt;y-=(150*Math.min(1,u*3)+60*u)*dt;flying(x,y,t*4.4,-.32);if(y<-60||x<-80||x>innerWidth+80)this.done=true}})}};
 }
 /** Children out on the grass, each with a kite of their own. */
 const HAND=[[332,214],[346,234],[356,250]];
