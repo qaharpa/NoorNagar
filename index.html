@@ -1045,11 +1045,19 @@ function watchPrayer(){
   if(SOON.includes('prayer')||praying||!adhanOn()||!lang||!kid?.who||$('town').hidden||document.hidden||$('trip')||trip)return;const p=prayNow();if(!p)return;
   store.set('prayed',[new Date().toDateString()+p,...store.get('prayed',[])].slice(0,8));pray(p);
 }
-const SALAH=(()=>{const S=[], go=(a,b,ms)=>{const s=a<b?1:-1;for(let i=a;;i+=s){S.push([i,ms]);if(i===b)break}}, hold=(ms)=>{S[S.length-1]=[S[S.length-1][0],ms]};
-  const rakah=(first)=>{if(first){go(0,4,110);hold(900);go(5,9,110)}else go(9,9,150);hold(first?6500:5000);go(10,16,120);hold(3600);go(15,11,120);go(18,18,150);hold(1500);go(19,28,125);hold(3600);go(29,35,130);hold(2200);go(34,29,130);go(28,28,120);hold(3600)};
-  rakah(true);go(27,18,125);rakah(false);go(29,35,130);hold(6500);go(36,40,120);hold(2200);go(39,36,120);go(35,35,120);hold(500);go(41,45,120);hold(2200);go(44,41,120);go(35,35,300);hold(1800);return S})();
+// the fard rakats of each prayer; after every second rakah the child sits, and gets up again if more are left
+const RAKAHS={fajr:2,dhuhr:4,asr:4,maghrib:3,isha:4,jumuah:2};
+function salahSteps(n){const S=[], go=(a,b,ms)=>{const s=a<b?1:-1;for(let i=a;;i+=s){S.push([i,ms]);if(i===b)break}}, hold=(ms)=>{S[S.length-1]=[S[S.length-1][0],ms]};
+  for(let r=1;r<=n;r++){
+    if(r===1){go(0,4,110);hold(900);go(5,9,110)}else go(9,9,150);hold(r===1?6500:r===2?5000:3800);go(10,16,120);hold(3600);go(15,11,120);go(18,18,150);hold(1500);go(19,28,125);hold(3600);go(29,35,130);hold(2200);go(34,29,130);go(28,28,120);hold(3600);
+    if(r===n)break;
+    if(r%2){go(27,18,125);continue}
+    go(29,35,130);hold(4800);go(46,47,150);go(22,18,130);
+  }
+  go(29,35,130);hold(6500);go(36,40,120);hold(2200);go(39,36,120);go(35,35,120);hold(500);go(41,45,120);hold(2200);go(44,41,120);go(35,35,300);hold(1800);return S}
+const nextTo=(a,b)=>Math.abs(a-b)<2||a===35&&b===46||a===47&&b===22;
 async function pray(p){
-  const jum=p==='dhuhr'&&new Date().getDay()===5, name=PN[jum&&!isGirl()?'jumuah':p][LANGS.indexOf(lang)], R=document.documentElement, who_=isGirl()?'girl':'boy';
+  const jum=p==='dhuhr'&&new Date().getDay()===5, which=jum&&!isGirl()?'jumuah':p, name=PN[which][LANGS.indexOf(lang)], R=document.documentElement, who_=isGirl()?'girl':'boy';
   praying={p};hush();quiet();if(peek!==null){peek=null;skew=0;sunset()}R.classList.add('salah');
   const box=document.createElement('div');box.id='salah';box.innerHTML=`<div class="mat"></div><canvas></canvas><p role="status"><b>${t('timeFor',name)}</b>${home?'':`<small dir="auto">${esc(cityHere()?.[0]??'')}</small>`}</p>`;$('town').append(box);
   const cv=box.querySelector('canvas'), c=cv.getContext('2d'), place_=()=>{const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), k=WIDE()?1.36:1.16, H=h.height*k, W=H*620/560;box.style.cssText=`width:${W}px;height:${H}px;left:${T.width/2-W*.50}px;top:${h.bottom-T.top-H*.93}px`};place_();addEventListener('resize',place_);
@@ -1059,7 +1067,7 @@ async function pray(p){
   // the adhan, in a real person's voice
   let heard=false;if(sound){const a=new Audio(`audio/${p==='fajr'?'adhan-fajr':'adhan'}.mp3`);praying.a=a;a.volume=.9;heard=await new Promise((ok)=>{a.onended=()=>ok(true);a.onerror=()=>ok(false);a.play().catch(()=>ok(false));const w=setInterval(()=>{a.volume=sound&&!document.hidden?.9:0;if(!praying){clearInterval(w);a.pause();ok(true)}},300);a.addEventListener('ended',()=>clearInterval(w))})}
   if(!heard)await wait(7000);
-  for(const [i,ms] of SALAH){const jump=cv.dataset.i!==undefined&&Math.abs(+cv.dataset.i-i)>1;if(jump&&!STILL)for(let k=1;k<=5;k++){show(+cv.dataset.i);show(i,k/5,false);await wait(35)}show(i);cv.dataset.i=i;await wait(ms)}
+  for(const [i,ms] of salahSteps(RAKAHS[which])){const jump=cv.dataset.i!==undefined&&!nextTo(+cv.dataset.i,i);if(jump&&!STILL)for(let k=1;k<=5;k++){show(+cv.dataset.i);show(i,k/5,false);await wait(35)}show(i);cv.dataset.i=i;await wait(ms)}
   box.querySelector('b').textContent=t('accept');const s=box.querySelector('small');if(s)s.remove();await wait(3200);
   removeEventListener('resize',place_);box.classList.add('go');R.classList.remove('salah');await wait(700);box.remove();praying=null;wakeLife();
 }
