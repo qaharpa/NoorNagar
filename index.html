@@ -146,6 +146,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 #owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp) calc(var(--f,0)*50%) 0/300% 100%;filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
 #fest{position:absolute;left:0;right:0;top:calc(var(--gy,300px)*.60);z-index:1;pointer-events:none}#fest svg{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px #0003)}#fest i{position:absolute;background:url(img/orn.webp) calc(var(--i)*20%) 0/600% auto no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}.dark #fest i{filter:brightness(.85) drop-shadow(0 0 7px #ffd76a90)}
 #hero .mo{position:absolute;inset:0;width:100%;height:100%}#hero.busy::after{opacity:0}
+@media(orientation:landscape) and (max-height:520px){.land{background-image:url(img/hw.webp)!important}.dark .land{background-image:none!important}.land::after{background-image:url(img/n-hw.webp)!important}.greet{order:1;margin:8px auto 0!important}.ground{order:2;padding-top:2px!important}.ground details{font-size:12px}#town>header{padding-block:6px}#town h1{font-size:30px}.lanterns{zoom:.55}.greet{margin-top:0!important}.greet .hello{font-size:14px;padding:6px 12px;margin-bottom:10px}#hero{width:auto;height:84px}.greet:has(.umb){margin-top:34px!important}.street{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}.house img{max-height:30vh!important}.sign{font-size:12px!important;padding:4px 3px!important}}
 #wet{position:fixed;inset:0;width:100%;height:100%;z-index:59;pointer-events:none;display:none}.wetOn #wet{display:block}
 #flash{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 60% 0,#eef4ff,#c9d8ff66 55%,#c9d8ff00)}
 #mist{position:absolute;inset:calc(var(--gy,300px) + 10px) -30% auto;height:130px;opacity:0;transition:opacity 2.5s;background:radial-gradient(closest-side,#c3d3ff52,#0000) 0 0/46% 100% repeat-x;animation:mist 60s linear infinite}
@@ -376,12 +377,12 @@ const T={
   g_ramadan:['Ramadan Mubarak!','رمضان مبارک!','رمضان مبارك!'],g_eid:['Eid Mubarak!','عید مبارک!','عيد مبارك!'],g_jumuah:['Jumu’ah Mubarak!','جمعہ مبارک!','جمعة مباركة!'],
   timeFor:['It’s time for {n}','{n} کی نماز کا وقت ہو گیا ہے','حان الآن وقت صلاة {n}'],accept:['May Allah accept our prayers','اللہ ہماری نماز قبول فرمائے','تقبّل الله صلاتنا'],
   todayTimes:['Prayer times today: {n}','آج کے نماز کے اوقات: {n}','مواقيت الصلاة اليوم: {n}'],yourArea:['your area','آپ کا علاقہ','منطقتك'],masjidFirst:['Worked out from the sun, so they can differ from your masjid by a few minutes, or more if you live far from this city. Please follow your masjid, above all for fasting.','یہ اوقات سورج کے حساب سے نکالے گئے ہیں، اس لیے آپ کی مسجد کے اوقات سے چند منٹ کا فرق ہو سکتا ہے، اور اگر آپ اس شہر سے دور رہتے ہیں تو زیادہ بھی۔ براہِ کرم اپنی مسجد کے اوقات پر عمل کریں، خاص طور پر روزے کے لیے۔','حُسبت هذه المواقيت من موضع الشمس، فقد تختلف عن مسجدك بضع دقائق، أو أكثر إن كنت بعيداً عن هذه المدينة. يُرجى اتباع مواقيت مسجدك، ولا سيما للصيام.'],
-  noTimes:['Prayer times need a place. Tap “Use my own area’s weather” above to add yours.','نماز کے اوقات کے لیے جگہ معلوم ہونا ضروری ہے۔ اپنی جگہ شامل کرنے کے لیے اوپر “میرے علاقے کا موسم دکھائیں” دبائیں۔','تحتاج مواقيت الصلاة إلى مكان. اضغط «استخدم طقس منطقتي» في الأعلى لإضافة مكانك.'],
+  noTimes:['Prayer times need a place. Tap “Use my own area for weather and prayer times” above to add yours.','نماز کے اوقات کے لیے جگہ معلوم ہونا ضروری ہے۔ اپنی جگہ شامل کرنے کے لیے اوپر “موسم اور نماز کے اوقات میرے علاقے کے دکھائیں” دبائیں۔','تحتاج مواقيت الصلاة إلى مكان. اضغط «استخدم منطقتي للطقس ومواقيت الصلاة» في الأعلى لإضافة مكانك.'],
   adhanOff:['Turn the adhan and prayer off','اذان اور نماز بند کریں','أوقف الأذان والصلاة'],adhanOn:['Turn the adhan and prayer on','اذان اور نماز چالو کریں','شغّل الأذان والصلاة'],asrHan:['Use the Hanafi time for Asr','عصر کا حنفی وقت استعمال کریں','استخدم وقت العصر الحنفي'],asrStd:['Use the standard time for Asr','عصر کا عام (شافعی) وقت استعمال کریں','استخدم وقت العصر عند الجمهور'],
   wxCity:['The sky follows the real weather. It uses the main city of your time zone, so nobody is asked for a location.','آسمان اصل موسم کے مطابق بدلتا ہے۔ یہ آپ کے ٹائم زون کے بڑے شہر کا موسم دکھاتا ہے، اس لیے کسی سے لوکیشن نہیں پوچھی جاتی۔','تتبع السماء الطقس الحقيقي. نستخدم طقس المدينة الرئيسية في منطقتك الزمنية، فلا نطلب من أحد موقعه.'],
   wxHome:['The sky follows the weather in your area. Only a rough position, to about 10 km, is saved on this device and sent to the weather service.','آسمان آپ کے علاقے کے موسم کے مطابق بدلتا ہے۔ صرف آپ کی اندازاً جگہ (تقریباً 10 کلومیٹر تک) اس ڈیوائس پر محفوظ ہوتی ہے اور موسم کی سروس کو بھیجی جاتی ہے۔','تتبع السماء طقس منطقتك. يُحفظ موقع تقريبي فقط، بدقة نحو 10 كم، على هذا الجهاز ويُرسل إلى خدمة الطقس.'],
   wxNone:['The sky shows fair weather, because we don’t know which city you are near.','ہمیں معلوم نہیں کہ آپ کس شہر کے قریب ہیں، اس لیے آسمان صاف دکھایا جا رہا ہے۔','تعرض السماء طقساً صحواً لأننا لا نعرف المدينة القريبة منك.'],
-  useHome:['Use my own area’s weather','میرے علاقے کا موسم دکھائیں','استخدم طقس منطقتي'],endHome:['Stop using my area','میرا علاقہ استعمال کرنا بند کریں','توقف عن استخدام منطقتي'],noHome:['Your location couldn’t be found.','آپ کی لوکیشن معلوم نہ ہو سکی۔','تعذّر تحديد موقعك.'],
+  useHome:['Use my own area for weather and prayer times','موسم اور نماز کے اوقات میرے علاقے کے دکھائیں','استخدم منطقتي للطقس ومواقيت الصلاة'],endHome:['Stop using my area','میرا علاقہ استعمال کرنا بند کریں','توقف عن استخدام منطقتي'],noHome:['Your location couldn’t be found.','آپ کی لوکیشن معلوم نہ ہو سکی۔','تعذّر تحديد موقعك.'],
   pt:['For parents','والدین کے لیے','للوالدين'],
   p1:['This is a first version. An Islamic teacher hasn’t checked it yet, so please go through it with your child. The wudu order is the one commonly taught in Sunni schools.','یہ پہلا ورژن ہے۔ ابھی کسی دینی استاد نے اس کا جائزہ نہیں لیا، اس لیے بچے کے ساتھ مل کر کھیلیں۔ وضو کی ترتیب وہ ہے جو عام طور پر اہلِ سنت کے مدارس میں سکھائی جاتی ہے۔','هذه نسخة أولى لم يراجعها معلّم شرعي بعد، فنرجو أن تتابعها مع طفلك. ترتيب الوضوء هو الشائع تعليمه في مدارس أهل السنة.'],
   people:['People who have visited Noor Nagar','نور نگر آنے والے افراد','عدد زوّار نور نگر'],
@@ -602,6 +603,8 @@ function showPeople(){$('pv').hidden=!LIVE;$('pc').hidden=!(LIVE&&peopleNow);if(
 })();
 const CREDITS=`Also free, from the same family: ${link('https://qaharpa.github.io/HalalHai/','Halal Hai?')}, which helps you check food labels.<br>Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Word timings: ${link('https://github.com/cpfair/quran-align','quran-align')} by Collin Fair, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS. Animals and birds: Wildfire Games, from ${link('https://www.wildfiregames.com/','0 A.D.')}, ${link('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0')}, changed here. Animal voices: HerbertBoland (sheep) and pillonoise (hen), CC BY, and Erokia, felix.blume and craigsmith, CC0, through Freesound. ${link('https://open-meteo.com/','Weather data by Open-Meteo.com')}, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}.`;
 // ---- Day and night
+/** A wide screen: a computer, or a phone held sideways. */
+const WIDE=()=>innerWidth>940||innerWidth>innerHeight*1.35&&innerHeight<=520;
 const STILL=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** Rough places for common time zones, so sunset is close to the real one without asking for a location. */
 const PLACES={'Australia/Sydney':[-34,151],'Australia/Brisbane':[-27.5,153],'Australia/Melbourne':[-38,145],'Australia/Perth':[-32,116],'Australia/Adelaide':[-35,139],'Australia/Hobart':[-43,147],'Australia/Darwin':[-12,131],'Pacific/Auckland':[-37,175],'Asia/Karachi':[28,69],'Asia/Kolkata':[23,79],'Asia/Calcutta':[23,79],'Asia/Dhaka':[24,90],'Asia/Kabul':[34,69],'Asia/Dubai':[25,55],'Asia/Riyadh':[24,44],'Asia/Qatar':[25,51],'Asia/Kuwait':[29,48],'Asia/Istanbul':[41,29],'Europe/Istanbul':[41,29],'Africa/Cairo':[30,31],'Asia/Kuala_Lumpur':[3,102],'Asia/Singapore':[1,104],'Asia/Jakarta':[-6,107],'Europe/London':[52,0],'Europe/Paris':[49,2],'Europe/Berlin':[52,13],'America/New_York':[41,-74],'America/Toronto':[44,-79],'America/Chicago':[42,-88],'America/Los_Angeles':[34,-118]};
@@ -629,7 +632,7 @@ const skyTime=()=>new Date(Date.now()+skew);
 function orbit(){
   const T=$('town'), W=T.clientWidth, gy=parseFloat(T.style.getPropertyValue('--gy'))||300;if(!W)return;
   const put=(el,q,r)=>{
-    const p=Math.max(-.06,Math.min(1.06,(q.h/(q.rise||90)+1)/2)), wide=W>940, x=W*(wide?.197+.606*(SOUTH?1-p:p):(document.documentElement.dir==='rtl'?.12:.36)+.52*(SOUTH?1-p:p)), L=$('lanterns'), top=wide?Math.min(gy*.42,r+70):L.offsetTop+L.offsetHeight*.55, low=gy+r*1.25;
+    const p=Math.max(-.06,Math.min(1.06,(q.h/(q.rise||90)+1)/2)), wide=WIDE(), x=W*(wide?.197+.606*(SOUTH?1-p:p):(document.documentElement.dir==='rtl'?.12:.36)+.52*(SOUTH?1-p:p)), L=$('lanterns'), top=wide?Math.min(gy*.42,r+70):L.offsetTop+L.offsetHeight*.55, low=gy+r*1.25;
     const y=low-(low-top)*Math.max(0,(q.alt+1)/(Math.max(12,q.top)+1))**.5;
     el.style.setProperty('--x',x.toFixed(1)+'px');el.style.setProperty('--y',y.toFixed(1)+'px');el.style.visibility=q.alt<-1?'hidden':'';return x;
   };
@@ -805,7 +808,7 @@ $('flies').innerHTML=Array.from({length:24},()=>{const f=(a,b)=>(a+Math.random()
 /** On phones the grass begins behind the waving child's knees, and on wide screens behind the houses. */
 const place=()=>{
   const f=$('street').firstChild, H=$('town').offsetHeight;if(!f||!H)return;const h=$('hero');
-  const y=innerWidth>940?f.offsetTop+$('street').offsetTop+f.offsetHeight*.3:(h.offsetTop+h.parentNode.offsetTop+h.offsetHeight*.40-H*.095)/.905;
+  const y=WIDE()?f.offsetTop+$('street').offsetTop+f.offsetHeight*.3:(h.offsetTop+h.parentNode.offsetTop+h.offsetHeight*.40-H*.095)/.905;
   $('town').style.setProperty('--gy',Math.max(120,Math.round(y))+'px');orbit();
 };
 addEventListener('resize',place);$('street').addEventListener('load',place,true);document.fonts?.ready.then(place);addEventListener('load',place);
@@ -834,17 +837,23 @@ const awake=()=>!$('town').hidden&&!document.hidden&&!$('trip')&&!busyPraying()&
 const childH=()=>$('hero').offsetHeight||150, groundY=()=>parseFloat($('town').style.getPropertyValue('--gy'))||300;
 /** The place of a flower on the screen. The garden picture fills its box from the top, centred. */
 function flower(){
-  const b=document.querySelector('.land').getBoundingClientRect(), F=innerWidth>940?FLOWERS.hw:FLOWERS.ht, s=Math.max(b.width/F.w,b.height/F.h);
-  for(let i=0;i<30;i++){const [x,y]=pick(F.p), X=b.left+b.width/2+(x-.5)*F.w*s, Y=b.top+y*F.h*s;if(X>20&&X<innerWidth-20&&Y>b.top+20&&Y<innerHeight-24&&!document.elementsFromPoint(X,Y).some((e)=>e.closest?.('.house,.hello,#hero')))return {x:X,y:Y}}
+  const b=document.querySelector('.land').getBoundingClientRect(), F=WIDE()?FLOWERS.hw:FLOWERS.ht, s=Math.max(b.width/F.w,b.height/F.h);
+  for(let i=0;i<30;i++){const [x,y]=pick(F.p), X=b.left+b.width/2+(x-.5)*F.w*s, Y=b.top+y*F.h*s;if(X>20&&X<innerWidth-20&&Y>b.top+20&&Y<innerHeight-24&&![[0,0],[-26,-6],[26,-6],[0,-34],[0,12]].some(([a,q])=>document.elementsFromPoint(X+a,Y+q).some((e)=>e.closest?.('.house,.hello,#hero,.ground a,.ground summary,#by'))))return {x:X,y:Y}}
   return null;
 }
 const moo=(k,vol=.5)=>{if(sound&&ac&&ac.state==='running'&&!talking&&awake())sfx('a-'+k,vol,rnd_(.95,1.05))};
 // ---- animals on the grass
+/** Where the grass is open between the rows of houses on phones and tablets, so an animal isn't hidden behind them. */
+function lanes(){
+  const T=$('town').getBoundingClientRect().top, R=[];for(const b of document.querySelectorAll('.house')){const r=b.getBoundingClientRect(), i=b.querySelector('img').getBoundingClientRect(), t=i.bottom-Math.min(i.height,i.width*600/520)*.86-T, q=R.find((x)=>Math.abs(x.b-(r.bottom-T))<30);if(q)q.t=Math.min(q.t,t);else R.push({t,b:r.bottom-T})}
+  R.sort((a,b)=>a.t-b.t);const o=[];for(let i=1;i<R.length;i++){const gap=R[i].t-R[i-1].b;o.push({y:R[i].t+20,room:Math.max(46,gap+26)})}
+  const gy=groundY(), h=$('hero').getBoundingClientRect().bottom-T;if(R[0]&&R[0].t-Math.max(gy,h)>24)o.push({y:R[0].t+10,room:Math.max(46,(R[0].t-gy)*.8)});return o.length?o:[{y:gy+(($('town').clientHeight-gy)*.9),room:120}];
+}
 async function animal(k,opt={}){
   const A=HERD[k], img=await fetchPic('an-'+k).catch(()=>null);if(!img||!awake())return null;
-  const cv=document.createElement('canvas');cv.className='beast';const d=Math.min(2,devicePixelRatio||1), W=$('town').clientWidth, gy=groundY(), H=$('town').clientHeight, size=childH()*A.h*(innerWidth>940?1:.86);
+  const cv=document.createElement('canvas');cv.className='beast';const d=Math.min(2,devicePixelRatio||1), W=$('town').clientWidth, gy=groundY(), H=$('town').clientHeight, size=childH()*A.h*(WIDE()?1:.86);
   // far away is smaller: the ground runs from the top of the grass to the bottom of the screen
-  const wide=innerWidth>940, lane=opt.y??(wide?rnd_(.72,.90):rnd_(.42,.93)), y=gy+(H-gy)*lane, s=(wide?.62+.50*lane:.72+.34*lane), h=size*s;
+  const wide=WIDE(), free=wide?null:lanes(), row=free&&opt.y===undefined?pick(free):null, feet=$('hero').getBoundingClientRect().bottom-$('town').getBoundingClientRect().top, lane=opt.y??(row?(row.y-gy)/(H-gy):(feet-rnd_(0,7)-gy)/(H-gy)), y=gy+(H-gy)*lane, s=(wide?.62+.50*lane:.72+.34*lane), h=Math.min(size*s,row?row.room:1e3);
   // in the picture, the animal is 'tall' of the 283 lines high
   const tall={sheep:203,goat:203,cow:182,camel:206,hen:203,pigeon:165}[k], z=h/tall, w=CW_*z, hh=CH_*z;
   cv.width=Math.round(w*d);cv.height=Math.round(hh*d);cv.style.cssText=`width:${w}px;height:${hh}px;z-index:${Math.round(lane*100)}`;herd.append(cv);
@@ -908,8 +917,8 @@ async function flock(){
 /** A white dove glides down, pecks about, and flies off again, sooner if a child taps it. */
 async function dove(spot){
   const [fly,sit]=await Promise.all([fetchPic('birds'),fetchPic('an-pigeon')]).catch(()=>[]);if(!sit)return null;
-  let roof=null;const b=document.querySelector('.house[data-g=letters] img');if(!spot&&b&&Math.random()<.5){const r=b.getBoundingClientRect(), hh=Math.min(r.height,r.width*600/520), ww=hh*520/600;roof={x:r.left+r.width/2+(rnd_(.27,.40)-.5)*ww,y:r.bottom-hh+.476*hh}}
-  const at=spot??roof??(()=>{const f=flower();return f&&{x:f.x+rnd_(-20,20),y:f.y+8}})();if(!at)return null;
+  let roof=null;const b=document.querySelector('.house[data-g=letters] img');if(!spot&&b&&Math.random()<.5){const r=b.getBoundingClientRect(), hh=Math.min(r.height,r.width*600/520), ww=hh*520/600;roof={x:r.left+r.width/2+(pick([.26,.74])-.5)*ww,y:r.bottom-hh+.494*hh}}
+  const at=spot??roof??(()=>{const f=flower();return f&&{x:f.x,y:f.y+6}})();if(!at)return null;
   const z=(roof?.62:.60+.45*Math.max(0,(at.y-groundY())/(innerHeight-groundY())))*childH()*.30/165, dir=pick([-1,1]), sx=at.x-dir*innerWidth*.45, sy=-40, t0=performance.now(), fw=fly.width/8, fh=fly.height/2, stay=rnd_(8e3,15e3);let mode='in', m0=t0, x=at.x, y=at.y, peck=0, hop=0, k=0;
   return {near:1,done:false,hit:(X,Y)=>mode==='sit'&&Math.hypot(X-x,Y-y+14)<36,tap(){if(mode==='sit'){mode='out';m0=performance.now()}},step(now,dt,c){
       const t=(now-m0)/1000, flying=(X,Y,beat,ang)=>{const f=Math.floor((beat%1)*16), w=fw*z*1.05, h=fh*z*1.05;c.save();c.translate(X,Y-h*.02);c.scale(dir,1);c.rotate(ang);c.drawImage(fly,f%8*fw,Math.floor(f/8)*fh,fw,fh,-w/2,-h/2-10*z*4,w,h);c.restore()};
@@ -949,7 +958,7 @@ function smoke(now,dt,c){
   smokeP=smokeP.filter((p)=>p.t<6.5);
 }
 const PUD={hw:[[.505,.40,44],[.60,.63,62],[.36,.72,50],[.72,.80,70],[.22,.52,36]],ht:[[.47,.30,30],[.62,.52,44],[.30,.62,40],[.70,.86,56],[.40,.93,52]]};
-const puddleAt=()=>{const b=document.querySelector('.land').getBoundingClientRect(), F=innerWidth>940?FLOWERS.hw:FLOWERS.ht, s=Math.max(b.width/F.w,b.height/F.h);return PUD[innerWidth>940?'hw':'ht'].map(([x,y,r])=>({x:b.left+b.width/2+(x-.5)*F.w*s,y:b.top+y*F.h*s,r:r*s*1.5})).filter((p)=>p.y<innerHeight-14&&p.x>20&&p.x<innerWidth-20)};
+const puddleAt=()=>{const b=document.querySelector('.land').getBoundingClientRect(), F=WIDE()?FLOWERS.hw:FLOWERS.ht, s=Math.max(b.width/F.w,b.height/F.h);return PUD[WIDE()?'hw':'ht'].map(([x,y,r])=>({x:b.left+b.width/2+(x-.5)*F.w*s,y:b.top+y*F.h*s,r:r*s*1.5})).filter((p)=>p.y<innerHeight-14&&p.x>20&&p.x<innerWidth-20)};
 let wetK=0, rings=[];
 function puddles(now,dt,c){
   wetK=Math.max(0,Math.min(1,wetK+(wetGround()?dt/6:-dt/6)));if(wetK<=0)return;const grey=+($('town').style.getPropertyValue('--grey')||0);
@@ -978,20 +987,21 @@ async function moment(kind,ms){
   cv.remove();h.classList.remove('busy');moving=false;return null;
 }
 async function feedHen(){
-  const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), gy=groundY(), H=$('town').clientHeight, wide=innerWidth>940, rtl=document.documentElement.dir==='rtl', side=1, x=h.left-T.left+h.width/2+h.width*.98, y=h.bottom-T.top+6;
+  const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), gy=groundY(), H=$('town').clientHeight, wide=WIDE(), rtl=document.documentElement.dir==='rtl', side=1, x=h.left-T.left+h.width/2+h.width*.98, y=h.bottom-T.top+6;
   const a=await animal('hen',{dir:-1,x:wide?Math.min($('town').clientWidth+40,x+420):$('town').clientWidth+40,y:(y-gy)/(H-gy),stops:[x],stay:6500,onstop:()=>{moment('f',5600);seeds.push(...Array.from({length:14},()=>({x:h.left+h.width*.80,y:h.bottom-h.height*.26,vx:rnd_(8,46),vy:rnd_(-30,10),g:h.bottom+rnd_(-2,8),t:-rnd_(.6,2.6)})))}});return a;
 }
 let seeds=[];
-const SOON=['yawn','feed'];
+const SOON=[];
+let choosing=false;
 async function nextSurprise(){
   const can=MENU.filter(([n,,ok])=>!lastActs.includes(n)&&!SOON.includes(n)&&ok());if(!can.length){nextAct=performance.now()+15e3;return}
   let r=Math.random()*can.reduce((s,m)=>s+m[1],0), m=can[0];for(const q of can){r-=q[1];if(r<=0){m=q;break}}
-  lastActs=[m[0],...lastActs].slice(0,4);nextAct=Infinity;const a=await m[3]();if(a&&!acts.includes(a))acts.push(a);if(!a)nextAct=performance.now()+3e3;
+  lastActs=[m[0],...lastActs].slice(0,4);nextAct=Infinity;choosing=true;let a=null;try{a=await m[3]()}catch{}choosing=false;if(a&&!acts.includes(a))acts.push(a);if(!a)nextAct=performance.now()+3e3;
 }
 function live(now){
   living=requestAnimationFrame(live);if(now-lifeAt<15)return;const dt=Math.min(.05,(now-(lifeAt||now))/1000);lifeAt=now;
   if(!awake()){if(!gone){gone=1;for(const a of acts)a.end?.();acts=[];sizeUp(farC);sizeUp(nearC);sizeUp(wetC);nextAct=now+4e3}if($('town').hidden||document.hidden){cancelAnimationFrame(living);living=0}return}gone=0;
-  if(!acts.length&&nextAct===Infinity)nextAct=now+rnd_(9e3,20e3);if(now>nextAct)nextSurprise();
+  if(!acts.length&&!choosing&&!moving&&nextAct===Infinity)nextAct=now+rnd_(9e3,20e3);if(now>nextAct)nextSurprise();
   const far=acts.some((a)=>a.far)||farC.used, near=acts.some((a)=>a.near)||smokeP.length||seeds.length||smoky()||nearC.used, F=far?sizeUp(farC):null, N=near?sizeUp(nearC):null;farC.used=acts.some((a)=>a.far);nearC.used=!!(acts.some((a)=>a.near)||smokeP.length);
   if(N)smoke(now,dt,N);if(N)for(const q of seeds){q.t+=dt;if(q.t<0)continue;if(q.y<q.g){q.vy+=260*dt;q.x+=q.vx*dt;q.y=Math.min(q.g,q.y+q.vy*dt)}N.fillStyle='#d9a83a';N.beginPath();N.ellipse(q.x,q.y,1.9,1.2,.4,0,7);N.fill()}seeds=seeds.filter((q)=>q.t<6);owlLook(now);if(wetK>0||wetGround())puddles(now,dt,sizeUp(wetC));else if(wetC.used){sizeUp(wetC)}wetC.used=wetK>0;for(const a of acts)a.step(now,dt,a.near?N:a.far?F:null);for(const a of acts)if(a.done)a.end?.();acts=acts.filter((a)=>!a.done);
 }
@@ -999,7 +1009,7 @@ let owlT=0,owlF=0;const OWL={hw:[.822,.318,.030],ht:[.705,.185,.052]};
 function owlLook(now){
   const o=$('owl'), on=dark&&!wx.storm&&wx.rain<.5&&!wx.fog;if(o.classList.contains('on')!==on)o.classList.toggle('on',on);if(!on)return;
   if(now>owlT){owlF=owlF?0:Math.random()<.7?1:2;owlT=now+(owlF===1?160:owlF===2?rnd_(1800,3600):rnd_(2200,5200));o.style.setProperty('--f',owlF)}
-  if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=innerWidth>940?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[innerWidth>940?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*160/130}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*1.1}px`}
+  if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=WIDE()?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[WIDE()?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*160/130}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*1.1}px`}
 }
 const wakeLife=()=>{if(!living&&!STILL)living=requestAnimationFrame(live)};
 $('town').addEventListener('click',(e)=>{if(e.target.closest('button,a,summary,#hero'))return;const a=[...acts].reverse().find((a)=>a.hit?.(e.clientX,e.clientY));if(a)a.tap(e.clientX,e.clientY)});
@@ -1041,7 +1051,7 @@ async function pray(p){
   const jum=p==='dhuhr'&&new Date().getDay()===5, name=PN[jum&&!isGirl()?'jumuah':p][LANGS.indexOf(lang)], R=document.documentElement, who_=isGirl()?'girl':'boy';
   praying={p};hush();quiet();if(peek!==null){peek=null;skew=0;sunset()}R.classList.add('salah');
   const box=document.createElement('div');box.id='salah';box.innerHTML=`<div class="mat"></div><canvas></canvas><p role="status"><b>${t('timeFor',name)}</b>${home?'':`<small dir="auto">${esc(cityHere()?.[0]??'')}</small>`}</p>`;$('town').append(box);
-  const cv=box.querySelector('canvas'), c=cv.getContext('2d'), place_=()=>{const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), k=innerWidth>940?1.36:1.16, H=h.height*k, W=H*620/560;box.style.cssText=`width:${W}px;height:${H}px;left:${T.width/2-W*.50}px;top:${h.bottom-T.top-H*.93}px`};place_();addEventListener('resize',place_);
+  const cv=box.querySelector('canvas'), c=cv.getContext('2d'), place_=()=>{const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), k=WIDE()?1.36:1.16, H=h.height*k, W=H*620/560;box.style.cssText=`width:${W}px;height:${H}px;left:${T.width/2-W*.50}px;top:${h.bottom-T.top-H*.93}px`};place_();addEventListener('resize',place_);
   const img=await fetchPic(`salah-${who_}-n-${new Date().getDay()}`).catch(()=>null), fw=img?img.width/8:0, fh=img?img.height/6:0;cv.width=465;cv.height=420;
   const show=(i,al=1,clear=true)=>{if(!img)return;if(clear)c.clearRect(0,0,465,420);c.globalAlpha=al;c.drawImage(img,i%8*fw,Math.floor(i/8)*fh,fw,fh,0,0,465,420);c.globalAlpha=1};show(0);
   const wait=(ms)=>new Promise((r)=>setTimeout(r,ms));await wait(1200);
@@ -1059,7 +1069,7 @@ $('adh').onclick=()=>{store.set('adhan',!adhanOn());showPrayer()};$('asr').oncli
 function showPrayer(){
   if(SOON.includes('prayer')){$('ptimes').textContent='';$('adh').hidden=$('asr').hidden=true;return}
   prayDay='';prayNow();const f=(x)=>new Intl.DateTimeFormat(lang==='en'?undefined:lang==='ur'?'ur-PK-u-nu-latn':'ar-u-nu-latn',{hour:'numeric',minute:'2-digit'}).format(x);
-  $('ptimes').innerHTML=prayT?`<b>${t('todayTimes',home?t('yourArea'):cityHere()?.[0]??'')}</b><br>${FIVE.map((k)=>`${PN[k][LANGS.indexOf(lang)]} <span dir="ltr">${f(prayT[k])}</span>`).join(' · ')}<br>${t('masjidFirst')}`:t('noTimes');
+  $('ptimes').innerHTML=prayT?`<b>${t('todayTimes',home?t('yourArea'):cityHere()?.[0]??'')}</b><br>${FIVE.map((k)=>`${PN[k][LANGS.indexOf(lang)]} <bdi>${f(prayT[k])}</bdi>`).join(' · ')}<br>${t('masjidFirst')}`:t('noTimes');
   $('adh').textContent=t(adhanOn()?'adhanOff':'adhanOn');$('asr').textContent=t(asrShadow()===2?'asrStd':'asrHan');$('adh').hidden=$('asr').hidden=!prayT;
 }
 $('home2').onclick=()=>{if(home){moveHome(null);return}const b=$('home2');b.disabled=true;const end=(m)=>{b.disabled=false;if(m)$('wx').textContent=t(m)};if(!navigator.geolocation)return end('noHome');navigator.geolocation.getCurrentPosition((q)=>{end();moveHome([+q.coords.latitude.toFixed(1),+q.coords.longitude.toFixed(1)])},()=>end('noHome'),{maximumAge:36e5,timeout:12000})};
