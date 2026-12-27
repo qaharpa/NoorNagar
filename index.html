@@ -140,6 +140,9 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 #herd{position:absolute;inset:0;overflow:hidden;filter:brightness(calc(1 - .20*var(--grey,0))) saturate(calc(1 - .18*var(--grey,0)))}.beast{position:absolute;left:0;top:0;will-change:transform;background:radial-gradient(closest-side,#0a240880,#0a240800) 50% 91.5%/72% 9% no-repeat}.dark #herd{filter:brightness(.42) saturate(.8)}
 #salah{position:absolute;z-index:3;animation:come .9s ease both}#salah.go{opacity:0;transition:opacity .6s}@keyframes come{from{opacity:0}}#salah canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 4px #0b3d0b40)}.dark #salah canvas,.dark .mat{filter:brightness(.8)}
 .mat{position:absolute;inset:0;background:url(img/mat.webp) 50% 50%/100% 100% no-repeat}
+#codef{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:6px 0 10px}#codef label{font-weight:700}#codef input{width:9em;min-height:44px;border:0;border-radius:12px;padding:0 12px;font:inherit;color:#14290f;background:#fff}#codef button{min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:#14290f;font-weight:700}#codef span{flex-basis:100%;text-align:center}
+#tbar{position:fixed;z-index:60;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}#tbar[hidden],#tsheet[hidden]{display:none}#tbar button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:12px;background:#17203f;color:#fff;font:700 16px/1.2 system-ui,sans-serif;border:2px solid #fff}#tbar span{background:#17203fee;color:#fff;border-radius:12px;padding:8px 12px;font:600 15px/1.35 system-ui,sans-serif;max-width:min(100%,430px)}
+#tsheet{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:78vh;max-height:78dvh;overflow:auto;overscroll-behavior:contain;background:#17203f;color:#fff;border-radius:18px 18px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));font:500 16px/1.4 system-ui,sans-serif;text-align:left}#tsheet>*{max-width:900px;margin-inline:auto}#tsheet .top{position:sticky;top:0;background:#17203f;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 8px;z-index:1}#tsheet h2{font:700 20px/1.2 system-ui,sans-serif;margin:0}#tsheet h3{font:700 16px/1.3 system-ui,sans-serif;margin:16px auto 8px;color:#ffd98a}#tsheet .g{display:flex;flex-wrap:wrap;gap:8px}#tsheet button{min-height:44px;padding:0 14px;border-radius:12px;background:#33406f;color:#fff;font:600 16px/1.2 system-ui,sans-serif}#tsheet button[aria-pressed=true]{background:#ffd98a;color:#17203f}#tsheet p{margin:6px auto 0;font-size:15px;color:#cfd7f3}
 #salah p{position:absolute;left:50%;bottom:calc(100% + 2px);translate:-50% 0;width:max-content;max-width:90vw;background:#fffbea;color:#3b2a00;border-radius:20px;padding:9px 20px;box-shadow:0 6px 16px #0004;text-align:center;font-size:20px;line-height:1.35}#salah small{display:block;font-size:13px;opacity:.75;font-weight:600}
 .salah .greet{visibility:hidden}.street,.ground{transition:filter 1.2s}.salah .street{filter:brightness(.80) saturate(.72);pointer-events:none}.salah .sign{opacity:.75}.salah .ground,.salah header .tools>:not(#mute){opacity:.4;pointer-events:none}@media(min-width:941px){#salah p{left:84%;bottom:52%;translate:0 0}[dir=rtl] #salah p{left:auto;right:84%}}.salah #lanterns{filter:drop-shadow(0 0 14px #ffd76a) brightness(1.35)}
 .dark .unlit img{filter:brightness(.46) saturate(.8)!important}.dark .unlit::before{opacity:0}
@@ -194,9 +197,9 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
   <div class="greet"><i id="hero" aria-hidden="true"></i><p class="hello" id="hello"></p></div>
   <div class="street" id="street"></div>
   <div id="fest" aria-hidden="true"></div>
-  <canvas id="near" aria-hidden="true"></canvas><canvas id="wet" aria-hidden="true"></canvas>
+  <div id="tbar" lang="en" dir="ltr" hidden></div><div id="tsheet" lang="en" dir="ltr" role="dialog" aria-label="Testing menu" hidden></div><canvas id="near" aria-hidden="true"></canvas><canvas id="wet" aria-hidden="true"></canvas>
   <div class="ground">
-    <details><summary id="pt"></summary><p id="p1"></p><p id="p2"></p><p id="wx"></p><p><button class="link" id="home2"></button></p><p id="ptimes"></p><p><button class="link" id="adh"></button> &nbsp; <button class="link" id="asr"></button></p><p id="pv" hidden></p><p id="pc" hidden></p><p id="p3" lang="en" dir="ltr"></p><button class="link" id="reset"></button></details>
+    <details><summary id="pt"></summary><p id="p1"></p><p id="p2"></p><p id="wx"></p><p><button class="link" id="home2"></button></p><p id="ptimes"></p><p><button class="link" id="adh"></button> &nbsp; <button class="link" id="asr"></button></p><p id="pv" hidden></p><p id="pc" hidden></p><p id="p3" lang="en" dir="ltr"></p><button class="link" id="reset"></button><form id="codef" autocomplete="off"><label for="code"></label><input id="code" type="text" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" dir="ltr"><button></button><span role="status"></span></form></details>
     <p class="by" id="by"></p>
   </div>
 </main>
@@ -384,6 +387,7 @@ const T={
   wxHome:['The sky follows the weather in your area. Only a rough position, to about 10 km, is saved on this device and sent to the weather service.','آسمان آپ کے علاقے کے موسم کے مطابق بدلتا ہے۔ صرف آپ کی اندازاً جگہ (تقریباً 10 کلومیٹر تک) اس ڈیوائس پر محفوظ ہوتی ہے اور موسم کی سروس کو بھیجی جاتی ہے۔','تتبع السماء طقس منطقتك. يُحفظ موقع تقريبي فقط، بدقة نحو 10 كم، على هذا الجهاز ويُرسل إلى خدمة الطقس.'],
   wxNone:['The sky shows fair weather, because we don’t know which city you are near.','ہمیں معلوم نہیں کہ آپ کس شہر کے قریب ہیں، اس لیے آسمان صاف دکھایا جا رہا ہے۔','تعرض السماء طقساً صحواً لأننا لا نعرف المدينة القريبة منك.'],
   useHome:['Use my own area for weather and prayer times','موسم اور نماز کے اوقات میرے علاقے کے دکھائیں','استخدم منطقتي للطقس ومواقيت الصلاة'],endHome:['Stop using my area','میرا علاقہ استعمال کرنا بند کریں','توقف عن استخدام منطقتي'],noHome:['Your location couldn’t be found.','آپ کی لوکیشن معلوم نہ ہو سکی۔','تعذّر تحديد موقعك.'],
+  codeL:['Secret code','خفیہ کوڈ','الرمز السري'],codeB:['Open','کھولیں','افتح'],codeNo:['That code isn’t right.','یہ کوڈ درست نہیں۔','الرمز غير صحيح.'],
   pt:['For parents','والدین کے لیے','للوالدين'],
   p1:['This is a first version. An Islamic teacher hasn’t checked it yet, so please go through it with your child. The wudu order is the one commonly taught in Sunni schools.','یہ پہلا ورژن ہے۔ ابھی کسی دینی استاد نے اس کا جائزہ نہیں لیا، اس لیے بچے کے ساتھ مل کر کھیلیں۔ وضو کی ترتیب وہ ہے جو عام طور پر اہلِ سنت کے مدارس میں سکھائی جاتی ہے۔','هذه نسخة أولى لم يراجعها معلّم شرعي بعد، فنرجو أن تتابعها مع طفلك. ترتيب الوضوء هو الشائع تعليمه في مدارس أهل السنة.'],
   people:['People who have visited Noor Nagar','نور نگر آنے والے افراد','عدد زوّار نور نگر'],
@@ -433,6 +437,8 @@ const T={
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('noor.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('noor.'+k,JSON.stringify(v))}catch{}}};
 // Each child has their own lanterns, level, language, saved games and scores. Songs, recordings and sound are shared by the family.
 // The first child uses the plain names, so anything saved before there were profiles becomes theirs.
+const TEST={wx:null,feast:undefined,day:null,who:null,time:null,cut:null};   // set only from the testing menu
+const dressDay=()=>TEST.day??new Date().getDay();
 let kids=store.get('kids',[]);if(!Array.isArray(kids))kids=[];
 let kid=kids.find((k)=>k.id===store.get('kid',''))??kids[0]??null;
 const mine={at:(k,who)=>{const id=(who??kid)?.id??'p0';return id==='p0'?k:id+'.'+k},get(k,d,who){return store.get(this.at(k,who),d)},set(k,v){store.set(this.at(k),v)},
@@ -552,7 +558,7 @@ const KEYS=Object.keys(GAMES), NIGHT=['sleep','dua'];
 const esc=(x)=>String(x).replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`);
 // ---- Children
 const FACES=[['star','#7a2ff2'],['moon','#1687f5'],['lamp','#ffd60a'],['mosque','#ff8ac2'],['dates','#ffb03d'],['coin','#1a9e43']];
-const isGirl=()=>kid?.who==='girl';
+const isGirl=()=>(TEST.who??kid?.who)==='girl';
 const heroes=(now)=>`<div class="heroes" role="group" aria-label="${t('which')}">${['boy','girl'].map((x)=>`<button type="button" data-who="${x}" aria-pressed="${x===now}"><i style="--p:url(${pic(x==='girl'?'girl':'kid')})"></i>${t(x)}</button>`).join('')}</div>`;
 const setWho=(k,x)=>{k.who=x;store.set('kids',kids);good()};
 /** Asked once for a child whose profile was made before there was a choice. */
@@ -602,7 +608,7 @@ function showPeople(){$('pv').hidden=!LIVE;$('pc').hidden=!(LIVE&&peopleNow);if(
   }catch{}
   try{const x=await fetch(`${COUNTER}/counter/noor-nagar-person.json?start=2026-12-01`,{credentials:'omit',cache:'no-store'});if(x.ok){peopleNow=Number(String((await x.json()).count).replace(/\D/g,''))||null;showPeople()}}catch{}
 })();
-const CREDITS=`Also free, from the same family: ${link('https://qaharpa.github.io/HalalHai/','Halal Hai?')}, which helps you check food labels.<br>Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Word timings: ${link('https://github.com/cpfair/quran-align','quran-align')} by Collin Fair, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS. Animals and birds: Wildfire Games, from ${link('https://www.wildfiregames.com/','0 A.D.')}, ${link('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0')}, changed here. Animal voices: HerbertBoland (sheep) and pillonoise (hen), CC BY, and Erokia, felix.blume and craigsmith, CC0, through Freesound. Adhan: recorded at the Prophet’s Mosque, Madinah, by ${link('https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg','ejaz215')}, ${link('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0')}, through Wikimedia Commons; volume evened out here. ${link('https://open-meteo.com/','Weather data by Open-Meteo.com')}, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}.`;
+const CREDITS=`Also free, from the same family: ${link('https://qaharpa.github.io/HalalHai/','Halal Hai?')}, which helps you check food labels.<br>Credits. Quran recitation: Mishary Alafasy, from ${link('https://everyayah.com','EveryAyah')}. Arabic voice: “Dii” by OpenVoiceOS and TigreGotico, ${link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')}. Urdu voice: Kokoro, Apache 2.0. English voice: Kokoro, Apache 2.0. Quran text: King Fahd Quran Complex (IndoPak), through quran-api. Quran font: ${link('https://github.com/DigitalKhatt','Digital Khatt IndoPak')} by Amine Anane and Tarteel, OFL. Word timings: ${link('https://github.com/cpfair/quran-align','quran-align')} by Collin Fair, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Moon map: Ruslan Kabatsayev for ${link('https://stellarium.org','Stellarium')}, from NASA LROC data, ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}; changed into a picture of tonight’s moon. Star map: NASA, through CesiumJS. Animals and birds: Wildfire Games, from ${link('https://www.wildfiregames.com/','0 A.D.')}, ${link('https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 3.0')}, changed here. Animal voices: HerbertBoland (sheep) and pillonoise (hen), CC BY, and Erokia, felix.blume and craigsmith, CC0, through Freesound. Adhan: recorded at the Prophet’s Mosque, Madinah, by ${link('https://commons.wikimedia.org/wiki/File:33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg','ejaz215')}, ${link('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0')}, through Wikimedia Commons; volume evened out here. Fajr adhan on trial: ${link('https://github.com/nandxorandor/Athan','Ahmed Khalaf')}, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}; made louder and cleaned here. ${link('https://open-meteo.com/','Weather data by Open-Meteo.com')}, ${link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}.`;
 // ---- Day and night
 /** A wide screen: a computer, or a phone held sideways. */
 const WIDE=()=>innerWidth>940||innerWidth>innerHeight*1.35&&innerHeight<=520;
@@ -653,6 +659,7 @@ function readSky(j){
   return {cloud:Math.max(c.cloud_cover/100,wet||white?.72:0),rain:wet,snow:white,fog:k===45||k===48?1:0,storm:k>=95,after:!wet&&!white&&past,wind:c.wind_speed_10m??8,temp:c.apparent_temperature??c.temperature_2m??null,lying:(c.snow_depth??0)>.02||white>0,at:Date.now()};
 }
 async function askSky(){
+  if(TEST.wx){wx=TEST.wx;dress();return}
   if(!KNOWN())return;const key=HERE.map((v)=>v.toFixed(1)).join(), old=store.get('wx',null);
   if(old&&old.key===key&&Date.now()-old.w.at<6e5*1.5){wx=old.w;dress();return}
   if(old&&old.key===key&&Date.now()-old.w.at<72e5){wx=old.w;dress()}
@@ -660,12 +667,12 @@ async function askSky(){
     const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),current:'weather_code,cloud_cover,wind_speed_10m,apparent_temperature,snow_depth',hourly:'precipitation',past_hours:3,forecast_hours:1});
     const x=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout?.(8000)});if(!x.ok)throw 0;wx=readSky(await x.json());store.set('wx',{key,w:wx});
   }catch{if(!(old&&old.key===key&&Date.now()-old.w.at<72e5))wx=FAIR}
-  dress();
+  if(TEST.wx)wx=TEST.wx;dress();
 }
 /** Winter by the calendar, away from the tropics, or simply a cold day anywhere. Never on a hot one. */
 const cold=()=>{const m=new Date().getMonth(), w=SOUTH?m>=5&&m<=7:m===11||m<=1, T=wx.temp;return T!==null&&T<13||w&&Math.abs(HERE[0])>18&&(T===null||T<22)};
 const outfit=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
-const kidPic=(kind)=>{const o=outfit()||(kind==='wave'&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n');return `${kind}-${isGirl()?'girl':'boy'}-${o}-${new Date().getDay()}`}; // a different colour of clothes every day
+const kidPic=(kind)=>{const o=outfit()||(kind==='wave'&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n');return `${kind}-${isGirl()?'girl':'boy'}-${o}-${dressDay()}`}; // a different colour of clothes every day
 let worn='';
 function dress(){
   const R=document.documentElement, st=$('town').style, grey=Math.max(0,Math.min(1,(wx.cloud-.45)/.5))*(wx.rain||wx.snow?1:.72), sun=sunAt(skyTime()).alt;
@@ -676,7 +683,7 @@ function dress(){
     const Q=(i)=>{const x=Math.sin(i*91.7+3)*43758.5;return x-Math.floor(x)}, gy=parseFloat(st.getPropertyValue('--gy'))||300;
     $('clouds').innerHTML=Array.from({length:n},(_,i)=>{const w=(n>8?210:130)+Q(i)*(n>8?250:170), d=(230-w*.28)*(1.1-.05*Math.min(8,wx.wind/6));return `<img class="cloud" src="${pic('cloud')}" alt="" style="top:${Math.round(-30+(.06+.80*Q(i+40))*gy*.82)}px;width:${Math.round(w*(innerWidth<641?.72:1))}px;animation-duration:${Math.max(45,d).toFixed(0)}s;animation-delay:-${(((i+.5*Q(i+9))/n)*Math.max(45,d)).toFixed(1)}s">`}).join('');
   }
-  if(kid?.who){const o=outfit()+isGirl()+new Date().getDay();if(o!==worn){worn=o;const im=new Image(), q=kidPic('wave');im.onload=()=>{if(kidPic('wave')!==q)return;$('hero').style.setProperty('--p',`url(${pic(q)})`);$('hero').classList.toggle('umb',outfit().startsWith('u'));place()};im.onerror=()=>{if(!q.includes('-n-'))$('hero').style.setProperty('--p',`url(${pic(q.replace(/-(k|j)-/,'-n-'))})`)};im.src=pic(q)}}
+  if(kid?.who){const o=outfit()+isGirl()+dressDay();if(o!==worn){worn=o;const im=new Image(), q=kidPic('wave');im.onload=()=>{if(kidPic('wave')!==q)return;$('hero').style.setProperty('--p',`url(${pic(q)})`);$('hero').classList.toggle('umb',outfit().startsWith('u'));place()};im.onerror=()=>{if(!q.includes('-n-'))$('hero').style.setProperty('--p',`url(${pic(q.replace(/-(k|j)-/,'-n-'))})`)};im.src=pic(q)}}
   if($('wx').isConnected&&lang){$('wx').textContent=t(home?'wxHome':KNOWN()?'wxCity':'wxNone');$('home2').textContent=t(home?'endHome':'useHome');showPrayer()}
   pour();
 }
@@ -769,13 +776,14 @@ function dayNightButton(){
 setInterval(sunset,3e4);setInterval(askSky,3e5);addEventListener('visibilitychange',()=>{if(!document.hidden){sunset();rouse();askSky();pour()}});
 
 /** The moon is a real lunar map lit from tonight's true direction, so the crescent grows and shrinks through the Islamic month. */
-{const im=new Image();im.onload=()=>{
-  const c=$('moon').querySelector('canvas'), x=c.getContext('2d',{willReadFrequently:true}), n=300, age=Math.min(.965,Math.max(.035,moonAge())), a=age*2*Math.PI, sx=Math.sin(a), sz=-Math.cos(a);
+let moonPaint=()=>{}, moonTurn=()=>{};addEventListener('noor-place',()=>moonTurn());
+{const im=new Image();moonPaint=(at)=>{
+  const c=$('moon').querySelector('canvas'), x=c.getContext('2d',{willReadFrequently:true}), n=300, age=Math.min(.965,Math.max(.035,at??moonAge())), a=age*2*Math.PI, sx=Math.sin(a), sz=-Math.cos(a);
   x.drawImage(im,0,0,n,n);let p;try{p=x.getImageData(0,0,n,n)}catch{return}const q=p.data;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,v=(j+.5)/n*2-1,k=(j*n+i)*4,z=Math.sqrt(Math.max(0,1-u*u-v*v));let l=Math.min(1,Math.max(0,(u*sx+z*sz+.03)/.3));l=l*l*(3-2*l);const f=.07+.98*l;q[k]*=f;q[k+1]*=f;q[k+2]=q[k+2]*f+10*(1-l)}
-  x.putImageData(p,0,0);const turn=()=>{c.style.transform=SOUTH?'rotate(180deg)':''};turn();addEventListener('noor-place',turn);
+  x.putImageData(p,0,0);const turn=()=>{c.style.transform=SOUTH?'rotate(180deg)':''};turn();moonTurn=turn;
   $('moon').style.setProperty('--full',(.3+.7*(1-Math.cos(a))/2).toFixed(2));
-};im.src=pic('fullmoon')}
+};im.onload=()=>moonPaint();im.src=pic('fullmoon')}
 
 /** Stars that twinkle, and now and then a shooting star. It rests whenever the sky can't be seen. */
 const TINT=['#ffffff','#ffffff','#dbe6ff','#bcd0ff','#fff0d2','#ffdcb0'];
@@ -815,7 +823,7 @@ const place=()=>{
 addEventListener('resize',place);$('street').addEventListener('load',place,true);document.fonts?.ready.then(place);addEventListener('load',place);
 /** The Islamic date. The new day begins at sunset. It can differ by a day where the moon is sighted locally. */
 function hijri(){try{const d=new Date();if(d.getHours()>12&&sunHeight(d)<-1)d.setDate(d.getDate()+1);const o={};for(const q of new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric'}).formatToParts(d))o[q.type]=+q.value;return o}catch{return {}}}
-function feast(){const {month:m,day:d}=hijri();return m===9?'ramadan':m===10&&d<=3||m===12&&d>=10&&d<=13?'eid':new Date().getDay()===5?'jumuah':null}
+function feast(){if(TEST.feast!==undefined)return TEST.feast;const {month:m,day:d}=hijri();return m===9?'ramadan':m===10&&d<=3||m===12&&d>=10&&d<=13?'eid':new Date().getDay()===5?'jumuah':null}
 function garland(){
   const f=feast(), G=$('fest'), W=$('town').clientWidth, key=f+W+lang;if(G.dataset.k===key)return;G.dataset.k=key;const e=f&&t('g_'+f);$('hello').innerHTML=e?`<b>${e}</b><br>${t('hello')}`:t('hello');
   if(f!=='ramadan'&&f!=='eid'){G.innerHTML='';return}
@@ -839,7 +847,10 @@ const childH=()=>$('hero').offsetHeight||150, groundY=()=>parseFloat($('town').s
 /** The place of a flower on the screen. The garden picture fills its box from the top, centred. */
 function flower(){
   const b=document.querySelector('.land').getBoundingClientRect(), F=WIDE()?FLOWERS.hw:FLOWERS.ht, s=Math.max(b.width/F.w,b.height/F.h);
-  for(let i=0;i<30;i++){const [x,y]=pick(F.p), X=b.left+b.width/2+(x-.5)*F.w*s, Y=b.top+y*F.h*s;if(X>20&&X<innerWidth-20&&Y>b.top+20&&Y<innerHeight-24&&![[0,0],[-26,-6],[26,-6],[0,-34],[0,12]].some(([a,q])=>document.elementsFromPoint(X+a,Y+q).some((e)=>e.closest?.('.house,.hello,#hero,.ground a,.ground summary,#by'))))return {x:X,y:Y}}
+  // what is really drawn there: on phones a house's button is much taller than its picture
+  const R=[];for(const q of document.querySelectorAll('.house')){const i=q.querySelector('img').getBoundingClientRect(), hh=Math.min(i.height,i.width*600/520), ww=hh*520/600, m=i.left+i.width/2, r=q.getBoundingClientRect();R.push([m-ww/2,i.bottom-hh*.9,m+ww/2,i.bottom],[r.left,i.bottom-4,r.right,r.bottom])}
+  for(const q of document.querySelectorAll('.hello,#hero,.ground a,.ground summary,#by')){const r=q.getBoundingClientRect();if(r.width)R.push([r.left,r.top,r.right,r.bottom])}
+  for(let i=0;i<60;i++){const [x,y]=pick(F.p), X=b.left+b.width/2+(x-.5)*F.w*s, Y=b.top+y*F.h*s;if(X>20&&X<innerWidth-20&&Y>b.top+20&&Y<innerHeight-24&&!R.some(([l,t,r,o])=>X>l-16&&X<r+16&&Y>t-8&&Y<o+30))return {x:X,y:Y}}
   return null;
 }
 const moo=(k,vol=.5)=>{if(sound&&ac&&ac.state==='running'&&!talking&&awake())sfx('a-'+k,vol,rnd_(.95,1.05))};
@@ -981,7 +992,7 @@ const MENU=[
 const bare=()=>!outfit()&&!!kid?.who&&!STILL;let moving=false;
 /** kind y: a yawn, l: looking up at something in the sky, f: crouching to feed the hen. */
 async function moment(kind,ms){
-  if(moving||!bare())return null;moving=true;const img=await fetchPic(`mo-${isGirl()?'girl':'boy'}-n-${new Date().getDay()}`).catch(()=>null), h=$('hero');if(!img){moving=false;return null}
+  if(moving||!bare())return null;moving=true;const img=await fetchPic(`mo-${isGirl()?'girl':'boy'}-n-${dressDay()}`).catch(()=>null), h=$('hero');if(!img){moving=false;return null}
   const cv=document.createElement('canvas');cv.width=330;cv.height=512;cv.className='mo';h.append(cv);h.classList.add('busy');const c=cv.getContext('2d'), fw=img.width/6, fh=img.height/3, [a,n,hold]={y:[0,6,1500],l:[6,5,ms||3200],f:[12,6,ms||6000]}[kind], wait=(q)=>new Promise((r)=>setTimeout(r,q));
   const show=(i,al=1)=>{c.globalAlpha=al;if(al===1)c.clearRect(0,0,330,512);c.drawImage(img,i%6*fw,Math.floor(i/6)*fh,fw,fh,0,0,330,512);c.globalAlpha=1}, turn=async(i,j)=>{for(let k=1;k<=4;k++){show(i);show(j,k/4===1?.999:k/4);await wait(26)}show(j)};
   show(a);for(let i=1;i<n;i++)await turn(a+i-1,a+i);const end=performance.now()+hold;while(performance.now()<end&&awake()&&bare())await wait(120);for(let i=n-1;i>0;i--)await turn(a+i,a+i-1);
@@ -1056,28 +1067,108 @@ function salahSteps(n){const S=[], go=(a,b,ms)=>{const s=a<b?1:-1;for(let i=a;;i
   }
   go(29,35,130);hold(6500);go(36,40,120);hold(2200);go(39,36,120);go(35,35,120);hold(500);go(41,45,120);hold(2200);go(44,41,120);go(35,35,300);hold(1800);return S}
 const nextTo=(a,b)=>Math.abs(a-b)<2||a===35&&b===46||a===47&&b===22;
-async function pray(p){
-  const jum=p==='dhuhr'&&new Date().getDay()===5, which=jum&&!isGirl()?'jumuah':p, name=PN[which][LANGS.indexOf(lang)], R=document.documentElement, who_=isGirl()?'girl':'boy';
-  praying={p};hush();quiet();if(peek!==null){peek=null;skew=0;sunset()}R.classList.add('salah');
+const VOICE=new Audio();let voiceOk=false, adhanEnd=null;VOICE.preload='auto';
+const HUSH='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+const letSpeak=()=>{if(voiceOk||adhanEnd)return;VOICE.src=HUSH;VOICE.play().then(()=>{voiceOk=true;for(const e of ['touchend','click'])removeEventListener(e,letSpeak,true)}).catch(()=>{})};
+for(const e of ['touchend','click'])addEventListener(e,letSpeak,true);
+/** Plays the whole adhan. True when it was heard to its end. */
+function callAdhan(file){return new Promise((ok)=>{
+  let w=0, stuck=0, over=false, node=null;const on=()=>sound&&!document.hidden, a=VOICE;
+  const end=(v)=>{if(over)return;over=true;clearInterval(w);a.onended=a.onerror=null;a.pause();try{node?.stop()}catch{}adhanEnd=null;ok(v)};adhanEnd=end;
+  const other=async()=>{clearInterval(w);a.onerror=null;try{const x=audio(), q=await fetch(file);if(!q.ok)throw 0;const d=await q.arrayBuffer(), b=await new Promise((y,n)=>x.decodeAudioData(d,y,n));if(over)return;if(x.state!=='running')throw 0;node=x.createBufferSource();const g=x.createGain();node.buffer=b;node.connect(g).connect(x.destination);node.onended=()=>end(true);node.start();w=setInterval(()=>{g.gain.value=on()?.9:0},300)}catch{end(false)}};
+  a.src=file;a.muted=false;a.volume=.9;a.onended=()=>end(true);a.onerror=()=>end(false);
+  a.play().then(()=>{if(over)return;w=setInterval(()=>{a.muted=!on();if(a.paused&&!a.ended&&!document.hidden){stuck++;a.play().catch(()=>{});if(stuck>60)end(false)}else if(!a.paused)stuck=0},300)}).catch((e)=>{e.name==='NotAllowedError'?other():end(false)}); // a phone call can stop the sound: it carries on from there
+})}
+async function pray(p,o={}){
+  const jum=o.test?o.jum:p==='dhuhr'&&new Date().getDay()===5, file=`audio/${p==='fajr'?(o.test?'adhan-fajr-try':'adhan-fajr'):'adhan'}.mp3`, which=jum&&!isGirl()?'jumuah':p, name=PN[which][LANGS.indexOf(lang)], R=document.documentElement, who_=isGirl()?'girl':'boy';
+  praying={p};hush();quiet();if(peek!==null&&!o.test){peek=null;skew=0;sunset()}R.classList.add('salah');
   const box=document.createElement('div');box.id='salah';box.innerHTML=`<div class="mat"></div><canvas></canvas><p role="status"><b>${t('timeFor',name)}</b>${home?'':`<small dir="auto">${esc(cityHere()?.[0]??'')}</small>`}</p>`;$('town').append(box);
   const cv=box.querySelector('canvas'), c=cv.getContext('2d'), place_=()=>{const h=$('hero').getBoundingClientRect(), T=$('town').getBoundingClientRect(), k=WIDE()?1.36:1.16, H=h.height*k, W=H*620/560;box.style.cssText=`width:${W}px;height:${H}px;left:${T.width/2-W*.50}px;top:${h.bottom-T.top-H*.93}px`};place_();addEventListener('resize',place_);
-  const img=await fetchPic(`salah-${who_}-n-${new Date().getDay()}`).catch(()=>null), fw=img?img.width/8:0, fh=img?img.height/6:0;cv.width=465;cv.height=420;
+  const leave=async()=>{removeEventListener('resize',place_);box.classList.add('go');R.classList.remove('salah');await new Promise((q)=>setTimeout(q,700));box.remove();praying=null;TEST.cut=null;wakeLife();testBar()};testBar();
+  const img=await fetchPic(`salah-${who_}-n-${dressDay()}`).catch(()=>null), fw=img?img.width/8:0, fh=img?img.height/6:0;cv.width=465;cv.height=420;
   const show=(i,al=1,clear=true)=>{if(!img)return;if(clear)c.clearRect(0,0,465,420);c.globalAlpha=al;c.drawImage(img,i%8*fw,Math.floor(i/8)*fh,fw,fh,0,0,465,420);c.globalAlpha=1};show(0);
-  const wait=(ms)=>new Promise((r)=>setTimeout(r,ms));await wait(1200);
+  const wait=(ms)=>new Promise((r)=>{let w=0;const go=()=>{clearTimeout(id);clearInterval(w);r()}, id=setTimeout(go,ms);if(o.test&&ms>300)w=setInterval(()=>{if(TEST.cut==='stop')go()},100)});await wait(1200);if(TEST.cut==='stop')return leave();
   // the adhan, in a real person's voice
   // the child only stands and listens; the prayer never starts before the adhan has ended
-  let heard=false;if(sound){const a=new Audio(`audio/${p==='fajr'?'adhan-fajr':'adhan'}.mp3`);praying.a=a;a.volume=.9;
-    heard=await new Promise((ok)=>{let stuck=0;const w=setInterval(()=>{a.volume=sound&&!document.hidden?.9:0;
-        if(a.paused&&!a.ended&&!document.hidden){stuck++;a.play().catch(()=>{});if(stuck>60)end(false)}else if(!a.paused)stuck=0},300), // a phone call can stop the sound: carry on from there
-      end=(v)=>{clearInterval(w);a.pause();ok(v)};a.onended=()=>end(true);a.onerror=()=>end(false);a.play().catch((e)=>{if(e.name!=='AbortError')end(false)})})}
-  await wait(heard?4000:7000);
-  for(const [i,ms] of salahSteps(RAKAHS[which])){const jump=cv.dataset.i!==undefined&&!nextTo(+cv.dataset.i,i);if(jump&&!STILL)for(let k=1;k<=5;k++){show(+cv.dataset.i);show(i,k/5,false);await wait(35)}show(i);cv.dataset.i=i;await wait(ms)}
-  box.querySelector('b').textContent=t('accept');const s=box.querySelector('small');if(s)s.remove();await wait(3200);
-  removeEventListener('resize',place_);box.classList.add('go');R.classList.remove('salah');await wait(700);box.remove();praying=null;wakeLife();
+  const call=sound&&!o.quiet?callAdhan(file):false;testBar();const heard=await call;if(TEST.cut==='stop')return leave();
+  TEST.cut=null;testBar();await wait(heard?4000:o.test?1500:7000);
+  for(const [i,ms] of salahSteps(RAKAHS[which])){if(TEST.cut==='stop')return leave();const jump=cv.dataset.i!==undefined&&!nextTo(+cv.dataset.i,i);if(jump&&!STILL)for(let k=1;k<=5;k++){show(+cv.dataset.i);show(i,k/5,false);await wait(35)}show(i);cv.dataset.i=i;await wait(ms)}
+  box.querySelector('b').textContent=t('accept');const s=box.querySelector('small');if(s)s.remove();await wait(3200);await leave();
 }
 // taps do nothing while the adhan or the prayer goes on, except on the sound button
-for(const e of ['click','pointerdown','keydown'])addEventListener(e,(v)=>{if(praying&&!v.target.closest?.('#mute')){v.stopPropagation();v.preventDefault()}},true);
+for(const e of ['click','pointerdown','keydown'])addEventListener(e,(v)=>{if(praying&&!v.target.closest?.('#mute,#tbar')){v.stopPropagation();v.preventDefault()}},true);
 setInterval(watchPrayer,4000);
+// ---- The testing menu. A secret word in the parents' part opens it, so nothing has to be waited for. It changes nothing for anyone else, and a fresh page is normal again.
+const secret=(s)=>{let a=2166136261;for(const c of s.trim().toUpperCase())a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;return a===3901995264};
+let testNote='', testSound=false, noteT=0;const testing=()=>store.get('tst',false);
+$('codef').onsubmit=(e)=>{e.preventDefault();const i=$('code'), ok=secret(i.value);$('codef').lastChild.textContent=ok?'':t('codeNo');if(!ok)return;i.value='';i.blur();store.set('tst',true);$('codef').closest('details').open=false;place();testBar();openTest()};
+function testBar(){
+  clearTimeout(noteT);if(testNote&&!praying&&!testSound)noteT=setTimeout(()=>{testNote='';if($('tsheet').hidden)testBar()},9000);
+  const b=$('tbar'), s=testing();b.hidden=!s;if(!s){$('tsheet').hidden=true;return}
+  const B=(k,x)=>`<button data-b="${k}">${x}</button>`;
+  b.innerHTML=(praying?(adhanEnd?B('skip','Skip the adhan'):'')+B('stop','Stop'):testSound?B('hush','Stop the adhan'):B('menu','Testing menu'))+(testNote?`<span role="status">${testNote}</span>`:'');
+}
+$('tbar').onclick=(e)=>{const k=e.target.closest('button')?.dataset.b;if(k==='menu')openTest();if(k==='skip'){TEST.cut='skip';adhanEnd?.(true);setTimeout(testBar,50)}if(k==='stop'){TEST.cut='stop';testNote='';adhanEnd?.(false);testBar()}if(k==='hush')adhanEnd?.(false)};
+const SKIES={sunny:[0,3,24,0,8],cloudy:[3,72,20,0,12],grey:[3,100,18,0,14],drizzle:[61,90,19,0,10],rain:[65,100,18,0,18],storm:[95,100,21,0,22],fog:[45,100,14,0,3],snow:[73,95,-2,.05,8],after:[2,40,20,0,8,1],windy:[2,35,20,0,34],coldday:[1,20,8,0,7],coldrain:[63,95,7,0,14]};
+const skyOf=(k)=>{const [c,cl,T,sn,w,past]=SKIES[k];return readSky({current:{weather_code:c,cloud_cover:cl,wind_speed_10m:w,apparent_temperature:T,snow_depth:sn},hourly:{precipitation:[past??0,past??0,0,0]}})};
+/** Moves the town's clock to the next moment when 'ok' is true. */
+function clockTo(ok){
+  cancelAnimationFrame(trip);trip=0;const n=Date.now();let s=null;for(let i=0;i<288&&s===null;i++){const d=new Date(n+i*3e5);if(ok(d))s=i*3e5}if(s===null)return false;
+  skew=s;was=sunHeight()<-1.5;peek=sunHeight(skyTime())<-1.5;sunset();return true;
+}
+const rising=(d)=>sunHeight(new Date(+d+6e5))>sunHeight(d), H_=(d)=>d.getHours()+d.getMinutes()/60;
+const WHENS={morning:(d)=>rising(d)&&sunHeight(d)>8&&sunHeight(d)<16,noon:(d)=>Math.abs(H_(d)-12)<.1,sunset:(d)=>!rising(d)&&sunHeight(d)>0&&sunHeight(d)<2.5,night:(d)=>sunHeight(d)<-9&&(H_(d)>=19.5||H_(d)<4)};
+const byDay=()=>{if(dark||TEST.time==='sunset'){TEST.time='noon';clockTo(WHENS.noon)}}, byNight=()=>{TEST.time='night';clockTo(WHENS.night)||clockTo((d)=>sunHeight(d)<-2)};
+const setSky=(k)=>{TEST.wx=skyOf(k);wx=TEST.wx;worn='';dress()};
+const clearActs=()=>{for(const a of acts)a.end?.();acts=[];nextAct=performance.now()+6e4};
+const WATCH={sheep:'The sheep walks in from the side, stops to eat grass, and calls once.',goat:'The goat walks in from the side, eats grass, and calls once.',cow:'The cow walks in from the side, eats grass, and moos once.',camel:'The camel walks in from the side, eats grass, and calls once.',hen:'The hen walks in and pecks at the ground.',butterflies:'Butterflies fly in and land on the flowers. Tap one.',bees:'Bees visit the flowers.',flock:'Birds cross the sky, and the child looks up.',dove:'A dove lands on the grass or a roof. Tap it.',leaves:'The wind blows leaves past.',kite:'A kite rises behind the houses.',balloon:'A hot-air balloon crosses the sky slowly. Tap it.',star:'A shooting star. Watch the sky now, it is quick.',balloons:'Eid balloons float up.',yawn:'The child yawns at night.',feed:'A hen walks in from the right, and the child bends down to feed it. Give it about half a minute.'};
+async function show1(k){
+  if(STILL){testNote='This phone has Reduce Motion switched on, so animals and surprises stay hidden. Turn it off in the phone’s Accessibility settings.';return testBar()}
+  const m=MENU.find((x)=>x[0]===k), night=k==='star'||k==='yawn';clearActs();
+  if(k==='balloons'){TEST.feast='eid'}if(!m[2]()||k==='kite'||k==='leaves'){setSky(k==='leaves'?'windy':'sunny');if(k==='kite')wx.wind=16;night?byNight():byDay();$('fest').dataset.k='';garland()}
+  testNote=WATCH[k];testBar();choosing=true;let a=null;for(let i=0;i<40&&moving;i++)await new Promise((q)=>setTimeout(q,150));for(let i=0;i<4&&!a;i++){try{a=await m[3]()}catch{}if(k==='yawn')break}choosing=false;if(a&&!acts.includes(a))acts.push(a);nextAct=Infinity;wakeLife();
+}
+const SKYSAY={sunny:'Clear sky.',cloudy:'Clouds.',grey:'A grey sky.',drizzle:'Light rain, with an umbrella.',rain:'Heavy rain, with an umbrella and puddles.',storm:'A thunderstorm. Lightning now, and thunder a few seconds later.',fog:'Fog.',snow:'Snow on the grass, trees and roofs.',after:'The rain has stopped: a rainbow and puddles. Rainbows show only when the sun is low enough.',windy:'A windy day, with leaves blowing.',coldday:'A cold day: jackets, and smoke from the chimney.',coldrain:'Cold and wet: jacket and umbrella.'};
+async function testPray(k,adhan){
+  const p=k==='jumuah'?'dhuhr':k, T=prayerTimes(new Date());cancelAnimationFrame(trip);trip=0;clearActs();if(T){skew=T[p]-Date.now();was=sunHeight()<-1.5;peek=sunHeight(skyTime())<-1.5;sunset()}
+  testNote=`${{fajr:'Fajr: 2',dhuhr:'Dhuhr: 4',asr:'Asr: 4',maghrib:'Maghrib: 3',isha:'Isha: 4',jumuah:isGirl()?'Friday, girl prays Dhuhr: 4':'Jumu’ah: 2'}[k]} rakats${adhan?', after the adhan':''}.`;await pray(p,{test:true,jum:k==='jumuah',quiet:!adhan});testNote='';testBar();
+}
+const GROUPS=[
+ ['Adhan and prayer',[['say:adhan','Hear the adhan'],['say:adhan-fajr-try','Hear the Fajr adhan (on trial)'],...['fajr','dhuhr','asr','maghrib','isha','jumuah'].map((k)=>['full:'+k,'Adhan, then '+PN[k][0]]),...['fajr','dhuhr','asr','maghrib','isha','jumuah'].map((k)=>['pray:'+k,PN[k][0]+' prayer only'])]],
+ ['Animals',[['show:sheep','Sheep'],['show:goat','Goat'],['show:cow','Cow'],['show:camel','Camel'],['show:hen','Hen'],['show:feed','Feed the hen'],['show:dove','Dove'],['show:flock','Birds'],['show:butterflies','Butterflies'],['show:bees','Bees'],['owl','Owl']],'If the sound is on, you can tap an animal to hear it again.'],
+ ['Surprises',[['show:kite','Kite'],['show:balloon','Hot-air balloon'],['show:leaves','Blowing leaves'],['show:star','Shooting star'],['show:yawn','Child yawns'],['party','All lanterns lit']]],
+ ['Weather',[['sky:sunny','Sunny'],['sky:cloudy','Cloudy'],['sky:grey','Grey'],['sky:drizzle','Light rain'],['sky:rain','Heavy rain'],['sky:storm','Thunderstorm'],['sky:after','Rainbow'],['sky:fog','Fog'],['sky:snow','Snow'],['sky:windy','Windy'],['sky:coldday','Cold day'],['sky:coldrain','Cold rain']],'After choosing the weather, tap a house to walk through it.'],
+ ['Time of day',[['time:morning','Morning'],['time:noon','Midday'],['time:sunset','Sunset'],['time:night','Night']]],
+ ['Moon',[['moon:.09','Crescent'],['moon:.25','Half moon'],['moon:.5','Full moon']]],
+ ['Special days',[['feast:ramadan','Ramadan'],['feast:eid','Eid'],['show:balloons','Eid balloons'],['feast:jumuah','Friday'],['feast:','Ordinary day']]],
+ ['Clothes',[['who:boy','Boy'],['who:girl','Girl'],...['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((d,i)=>['day:'+i,d])],'Jackets and umbrellas come with cold and rain.']];
+const picked=()=>new Set([TEST.sky&&'sky:'+TEST.sky,TEST.time&&'time:'+TEST.time,TEST.moon&&'moon:'+TEST.moon,TEST.feast!==undefined&&'feast:'+(TEST.feast??''),'who:'+(isGirl()?'girl':'boy'),'day:'+dressDay()].filter(Boolean));
+function openTest(){
+  if(praying)return;const s=$('tsheet'), on=picked(), at=s.scrollTop;
+  s.innerHTML=`<div class="top"><h2>Testing menu</h2><button data-t="shut">Close</button></div>${sound?'':'<p>The sound is off. Turn it on with the speaker button to hear anything.</p>'}<div class="g" style="margin-top:8px"><button data-t="normal">Back to normal</button><button data-t="hide">Lock this menu again</button></div>`+GROUPS.map(([n,L,p])=>`<h3>${n}</h3><div class="g">${L.map(([k,x])=>`<button data-t="${k}"${/^(sky|time|moon|feast|who|day):/.test(k)?` aria-pressed="${on.has(k)}"`:''}>${x}</button>`).join('')}</div>${p?`<p>${p}</p>`:''}`).join('');
+  s.hidden=false;s.scrollTop=at;$('tbar').hidden=true;
+}
+function testNormal(){Object.assign(TEST,{wx:null,feast:undefined,day:null,who:null,time:null,sky:null,moon:null});cancelAnimationFrame(trip);trip=0;peek=null;skew=0;worn='';wx=store.get('wx',null)?.w??FAIR;moonPaint();clearActs();nextAct=performance.now()+8e3;$('fest').dataset.k='';sunset();askSky();testNote=''}
+$('tsheet').onclick=async(e)=>{
+  const k=e.target.closest('button')?.dataset.t;if(!k)return;audio();const [a,v]=k.split(':');$('tsheet').hidden=true;testNote='';
+  if(a!=='shut')scrollTo({top:0,behavior:'instant'});
+  if(a==='hide'){testNormal();store.set('tst',false)}
+  if(a==='normal')testNormal();
+  if(a==='show')return show1(v);
+  if(a==='owl'){setSky('sunny');clearActs();byNight();testNote='The owl sits in a tree near the top. It blinks and turns its head.'}
+  if(a==='sky'){TEST.sky=v;clearActs();setSky(v);if(v==='after'){TEST.time='morning';clockTo((d)=>rising(d)&&sunHeight(d)>14&&sunHeight(d)<24)}else if(dark&&TEST.time!=='night')byDay();testNote=SKYSAY[v];if(v==='windy')show1('leaves');if(v==='storm'&&!STILL)setTimeout(()=>{if(wx.storm&&!$('town').hidden)lightning(groundY())},700)}
+  if(a==='time'){TEST.time=v;clearActs();if(!clockTo(WHENS[v]))v==='night'?byNight():clockTo((d)=>Math.abs(H_(d)-12)<.1);testNote=v==='night'?'Night. The windows light up one by one.':''}
+  if(a==='moon'){TEST.moon=v;moonPaint(+v);setSky('sunny');TEST.time='night';clockTo((d)=>sunHeight(d)<-9&&moonAt(d).alt>20)||byNight();testNote='The real moon’s place in the sky, with the shape you chose.'}
+  if(a==='feast'){TEST.feast=v||null;worn='';$('fest').dataset.k='';garland();dress();testNote=v==='jumuah'?'On Fridays the boy wears a cap, unless it is cold or wet.':''}
+  if(a==='who'){TEST.who=v;worn='';dress()}
+  if(a==='day'){TEST.day=+v;worn='';dress()}
+  if(a==='party')return party();
+  if(a==='full')return testPray(v,true);if(a==='pray')return testPray(v,false);
+  if(a==='say'){if(!sound){testNote='The sound is off. Turn it on with the speaker button first.';return testBar()}testSound=true;testNote=v==='adhan'?'The adhan from Madinah, about 3 minutes.':'Fajr adhan by Ahmed Khalaf, about 1 minute 40. It is not used at Fajr yet.';const q=callAdhan(`audio/${v}.mp3`);testBar();const done=await q;testSound=false;testNote='';if(!done&&0)testNote='';return testBar()}
+  testBar();
+};
+testBar();
+
 $('adh').onclick=()=>{store.set('adhan',!adhanOn());showPrayer()};$('asr').onclick=()=>{store.set('asr',asrShadow()===2?1:2);prayDay='';showPrayer()};
 function showPrayer(){
   if(SOON.includes('prayer')){$('ptimes').textContent='';$('adh').hidden=$('asr').hidden=true;return}
@@ -1090,7 +1181,7 @@ function town(speakUp=true){
   wakeLife();game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
   if(kid&&!kid.who)return pickWho();
-  $('p3').innerHTML=CREDITS;$('pv').textContent=t('counting');showPeople();worn='';$('fest').dataset.k='';garland();dress();
+  $('p3').innerHTML=CREDITS;{const f=$('codef');f.children[0].textContent=t('codeL');f.children[2].textContent=t('codeB');f.children[3].textContent=''}testBar();$('pv').textContent=t('counting');showPeople();worn='';$('fest').dataset.k='';garland();dress();
   delete $('reset').dataset.sure;$('who').hidden=true;$('me').innerHTML=`${face(kid)}<bdi>${esc(kid?.name??'')}</bdi>`;$('me').setAttribute('aria-label',`${kid?.name??''}. ${t('who')}`);
   for(const k of ['name','hello','by','pt','p1','p2','reset'])$(k).textContent=t(k);$('fest').dataset.k='';garland();
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.v===lang);
