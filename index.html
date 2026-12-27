@@ -148,7 +148,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .salah .greet{visibility:hidden}.street,.ground{transition:filter 1.2s}.salah .street{filter:brightness(.80) saturate(.72);pointer-events:none}.salah .sign{opacity:.75}.salah .ground,.salah header .tools>:not(#mute){opacity:.4;pointer-events:none}@media(min-width:941px){#salah p{left:84%;bottom:52%;translate:0 0}[dir=rtl] #salah p{left:auto;right:84%}}.salah #lanterns{filter:drop-shadow(0 0 14px #ffd76a) brightness(1.35)}
 .dark .unlit img{filter:brightness(.46) saturate(.8)!important}.dark .unlit::before{opacity:0}
 @media(max-width:940px){#fest{top:0!important;z-index:0}#town>header{position:relative;z-index:1}}
-#owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp) calc(var(--f,0)*33.333%) 0/400% 100%;-webkit-mask:linear-gradient(#000 74%,#0000 81%);mask:linear-gradient(#000 74%,#0000 81%);filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
+#owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp?v=3) calc(var(--f,0)*33.333%) 0/400% 100%;-webkit-mask:linear-gradient(#000 74%,#0000 81%);mask:linear-gradient(#000 74%,#0000 81%);filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
 #fest{position:absolute;left:0;right:0;top:calc(var(--gy,300px)*.60);z-index:1;pointer-events:none}#fest svg{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px #0003)}#fest i{position:absolute;background:url(img/orn.webp) calc(var(--i)*20%) 0/600% auto no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}.dark #fest i{filter:brightness(.85) drop-shadow(0 0 7px #ffd76a90)}
 .street.seven{grid-template-columns:repeat(7,minmax(0,1fr));max-width:1400px}
 @media(max-width:940px){.street.seven{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.house.tent{grid-column:1/-1;justify-self:center;width:calc(33.33% + 30px)}}
@@ -1272,7 +1272,7 @@ function live(now){
   if(!awake()){if(!gone){gone=1;for(const a of acts)a.end?.();acts=[];sizeUp(farC);sizeUp(nearC);sizeUp(wetC);nextAct=now+4e3}if($('town').hidden||document.hidden){cancelAnimationFrame(living);living=0}return}gone=0;blow(now);
   if(!acts.length&&!choosing&&!moving&&nextAct===Infinity)nextAct=now+rnd_(9e3,20e3);if(now>nextAct)nextSurprise();
   const far=acts.some((a)=>a.far)||farC.used, near=acts.some((a)=>a.near)||smokeP.length||seeds.length||smoky()||nearC.used, F=far?sizeUp(farC):null, N=near?sizeUp(nearC):null;farC.used=acts.some((a)=>a.far);nearC.used=!!(acts.some((a)=>a.near)||smokeP.length);
-  if(N)smoke(now,dt,N);if(N)for(const q of seeds){q.t+=dt;if(q.t<0)continue;if(q.y<q.g){q.vy+=260*dt;q.x+=q.vx*dt;q.y=Math.min(q.g,q.y+q.vy*dt)}N.fillStyle='#d9a83a';N.beginPath();N.ellipse(q.x,q.y,1.9,1.2,.4,0,7);N.fill()}seeds=seeds.filter((q)=>q.t<14);owlLook(now);if(wetK>0||wetGround())puddles(now,dt,sizeUp(wetC));else if(wetC.used){sizeUp(wetC)}wetC.used=wetK>0;for(const a of acts)a.step(now,dt,a.near?N:a.far?F:null);for(const a of acts)if(a.done)a.end?.();acts=acts.filter((a)=>!a.done);
+  if(N)smoke(now,dt,N);if(N)for(const q of seeds){q.t+=dt;if(q.t<0)continue;if(q.y<q.g){q.vy+=260*dt;q.x+=q.vx*dt;q.y=Math.min(q.g,q.y+q.vy*dt)}N.fillStyle='#d9a83a';N.beginPath();N.ellipse(q.x,q.y,1.9,1.2,.4,0,7);N.fill()}seeds=seeds.filter((q)=>q.t<14);if(wetK>0||wetGround())puddles(now,dt,sizeUp(wetC));else if(wetC.used){sizeUp(wetC)}wetC.used=wetK>0;for(const a of acts)a.step(now,dt,a.near?N:a.far?F:null);for(const a of acts)if(a.done)a.end?.();acts=acts.filter((a)=>!a.done);
 }
 let blow=()=>{};
 /** Trees in the wind. The garden picture is drawn again on a canvas, and a small map says how far each dot may move: nothing at the foot of a tree, most at its top. */
@@ -1315,15 +1315,16 @@ blow=(now)=>{
   T+=Math.min(.06,(now-last)/1000);last=now;W_+=(f-W_)*.02;const P=FLOWERS[k], s=Math.max(W/P.w,H/P.h);
   gl.viewport(0,0,w,h);gl.uniform2f(U.S,W/s,H/s);gl.uniform2f(U.F,P.w,P.h);gl.uniform1f(U.t,T);gl.uniform1f(U.w,W_);gl.uniform1f(U.d,SOUTH?1:-1);gl.drawArrays(gl.TRIANGLES,0,3);if(shown===want)c.style.opacity=1;
 }}
+setInterval(()=>{if(!document.hidden&&!$('town').hidden)owlLook(performance.now())},50);        // on its own clock, so that nothing else can hold it up
 let owlT=0,owlF=0,owlTwo=false;const OWL={hw:[.831,.271,.031],ht:[.701,.142,.050]};        // the top of its tree, and how wide the owl's picture is
 let hootAt=0;const hoot=(v)=>{const k=Math.random()<.65?'owl2':'owl';if(!moo(k,v))return false;owlF=0;owlT=performance.now()+2600;$('owl').style.setProperty('--f',0);return true};
 function owlLook(now){
   const o=$('owl'), on=dark&&!wx.storm&&wx.rain<.5&&!wx.fog;if(o.classList.contains('on')!==on){o.classList.toggle('on',on);hootAt=now+rnd_(2600,4200)}if(!on)return;
   if(now>hootAt)hootAt=now+(hoot(.42)?rnd_(24e3,55e3):1500);
   if(now>owlT){ // slow blinks, often, and sometimes two together; now and then it turns its head
-    if(owlF===1){owlF=0;const again=!owlTwo&&Math.random()<.4;owlTwo=again;owlT=now+(again?rnd_(240,380):rnd_(1300,3000))}
+    if(owlF===1){owlF=0;const again=!owlTwo&&Math.random()<.4;owlTwo=again;owlT=now+(again?rnd_(300,450):rnd_(1200,2700))}
     else if(owlF>1){owlF=0;owlT=now+rnd_(500,1200)}
-    else if(owlTwo||Math.random()<.87){owlF=1;owlT=now+rnd_(300,430)}
+    else if(owlTwo||Math.random()<.87){owlF=1;owlT=now+rnd_(420,600)}
     else{owlF=Math.random()<.5?2:3;owlT=now+rnd_(1200,2200)}
     o.style.setProperty('--f',owlF)}
   if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=WIDE()?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[WIDE()?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*4/3}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*4/3*.765}px`}
