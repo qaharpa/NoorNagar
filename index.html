@@ -151,6 +151,21 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 @media(max-width:940px){#fest{top:0!important;z-index:0}#town>header{position:relative;z-index:1}}
 #owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp) calc(var(--f,0)*33.333%) 0/400% 100%;-webkit-mask:linear-gradient(#000 74%,#0000 81%);mask:linear-gradient(#000 74%,#0000 81%);filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
 #fest{position:absolute;left:0;right:0;top:calc(var(--gy,300px)*.60);z-index:1;pointer-events:none}#fest svg{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px #0003)}#fest i{position:absolute;background:url(img/orn.webp) calc(var(--i)*20%) 0/600% auto no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}.dark #fest i{filter:brightness(.85) drop-shadow(0 0 7px #ffd76a90)}
+.street.seven{grid-template-columns:repeat(7,minmax(0,1fr));max-width:1400px}
+@media(max-width:940px){.street.seven{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.house.tent{grid-column:1/-1;justify-self:center;width:calc(33.33% + 30px)}}
+.gfield{border-radius:22px;touch-action:none;cursor:pointer;outline:0;background:#1b2a6b}.gfield canvas{width:100%;height:100%;display:block}
+.morn{width:100%;display:grid;gap:12px}.mview{position:relative;height:clamp(170px,30vh,300px);border-radius:22px;overflow:hidden;background:linear-gradient(#2a3a86,#ff9d6e 78%);isolation:isolate;box-shadow:0 10px 22px #0003}
+.mview::before{content:"";position:absolute;inset:0;background:linear-gradient(#2b93ee,#d9f2ff);opacity:calc(var(--u,0)*1.25);transition:opacity 1.6s;z-index:-3}
+.msun{position:absolute;left:18%;top:calc(66% - var(--u,0)*52%);width:52px;height:52px;border-radius:50%;background:radial-gradient(#fffbe0 40%,#ffd45a 62%,#ffb84a00 72%);box-shadow:0 0 50px 18px #ffcf6a88;transition:top 1.6s;z-index:-2}
+.mland{position:absolute;left:0;bottom:0;width:100%;height:52%;object-fit:cover;object-position:50% 12%;z-index:-1;filter:brightness(calc(.62 + var(--u,0)*.42)) saturate(.95);transition:filter 1.6s}
+.mhome,.mmosq{position:absolute;bottom:16%;height:58%;filter:brightness(calc(.7 + var(--u,0)*.35));transition:filter 1.6s}.mhome{left:1%}.mmosq{right:2%;height:70%}
+.mkid{position:absolute;bottom:4%;left:calc(var(--x,.1)*100%);height:44%;aspect-ratio:400/620;background-size:300% 100%;transition:left 1.3s ease-in-out;filter:drop-shadow(0 3px 3px #0005)}
+.mrow{display:flex;justify-content:center;gap:5px;direction:ltr}.mrow i{width:34px;height:34px;border-radius:50%;background:#fff6;display:grid;place-items:center;font-style:normal;font-size:20px}.mrow i.on{background:#fff;box-shadow:0 0 0 3px #ffb020;animation:in .4s}
+.morn .cards{min-height:150px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.morn .card big{display:block;font-size:38px;line-height:1.15}
+.share{width:100%;max-width:900px;display:grid;gap:16px;justify-items:center}.basket{min-height:104px;min-width:min(100%,420px);max-width:640px;padding:10px 16px 12px;border-radius:20px 20px 34px 34px;background:repeating-linear-gradient(90deg,#c98d4a 0 14px,#b67a3a 14px 28px);box-shadow:inset 0 0 0 5px #8a5722,0 10px 20px #0004;text-align:center}
+.basket b,.pile b{display:inline-block;min-width:38px;padding:1px 10px;border-radius:99px;background:#fff;color:#2b1055;font-size:20px}.pk{font-style:normal;font-size:27px;line-height:1.05;display:inline-block}.flyer{position:fixed;z-index:5;pointer-events:none;font-size:34px}
+.homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}.hm{display:grid;gap:8px;align-content:start}.give{background:linear-gradient(#fff,#f1edff);border:0;border-bottom:7px solid var(--c);border-radius:22px;padding:6px 6px 10px;font-weight:800;font-size:clamp(15px,3.8vw,20px);line-height:1.2;color:var(--ink)}.give img{display:block;height:clamp(76px,15vh,130px);margin:0 auto 4px}.give big{display:grid;place-items:center;height:clamp(76px,15vh,130px);margin:0 auto 4px;font-size:clamp(50px,10vh,86px);line-height:1}
+.pile{min-height:112px;border:3px dashed #fff9;border-radius:18px;background:#ffffff26;padding:8px 4px;text-align:center}.glad3 .pile{border-color:#fff;background:#ffffff66;transition:.3s}
 @media(max-width:940px){#fest{z-index:0}:root:is([data-fest=eid],[data-fest=ramadan]) #town>header{margin-top:30px}}
 #hero .mo{position:absolute;inset:0;width:100%;height:100%}#hero.busy::after{opacity:0}
 @media(orientation:landscape) and (max-height:520px){.land{background-image:url(img/hw.webp)!important}.dark .land{background-image:none!important}.land::after{background-image:url(img/n-hw.webp)!important}.greet{order:1;margin:8px auto 0!important}.ground{order:2;padding-top:2px!important}.ground details{font-size:12px}#town>header{padding-block:6px}#town h1{font-size:30px}.lanterns{zoom:.55}.greet{margin-top:0!important}.greet .hello{font-size:14px;padding:6px 12px;margin-bottom:10px}#hero{width:auto;height:84px}.greet:has(.umb){margin-top:34px!important}.street{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}.house img{max-height:30vh!important}.sign{font-size:12px!important;padding:4px 3px!important}}
@@ -446,7 +461,7 @@ let kids=store.get('kids',[]);if(!Array.isArray(kids))kids=[];
 let kid=kids.find((k)=>k.id===store.get('kid',''))??kids[0]??null;
 const mine={at:(k,who)=>{const id=(who??kid)?.id??'p0';return id==='p0'?k:id+'.'+k},get(k,d,who){return store.get(this.at(k,who),d)},set(k,v){store.set(this.at(k),v)},
   wipe(who){const all=GAME_KEYS.flatMap((g)=>[0,1].flatMap((l)=>['log-'+g+l,'save-'+g+l,g+'-best'+l]));for(const k of ['stars','level','lang','tonight','party0','party1','whole','best0','best1',...all])try{localStorage.removeItem('noor.'+this.at(k,who))}catch{}}};
-const SETS=[['wudu','letters','deeds','memory'],['surah','quiz','shop','sky']], GAME_KEYS=SETS.flat();
+const SETS=[['wudu','letters','deeds','memory'],['surah','quiz','shop','sky']], GAME_KEYS=[...SETS.flat(),'moon','eidday','share','friday'];
 let lang,level,stars,sound=store.get('sound',true),game=null,run=0;
 const loadKid=()=>{lang=mine.get('lang',store.get('lang','en'));level=mine.get('level',0)?1:0;stars=mine.get('stars',{})};loadKid();
 const L=()=>LANGS.indexOf(lang), t=(k,n='')=>T[k][L()].replace('{n}',n), w=(row)=>row[L()];
@@ -561,6 +576,10 @@ const GAMES={
  sleep:{name:['Sleepy House','نیند گھر','بيت النوم'],c:'#4a2fd0',bg:['#1a1060','#1a1060']},
  dua:{name:['Night Duas','رات کی دعائیں','أذكار الليل'],c:'#1a9e43',bg:['#1a1060','#1a1060']},
 };
+const FEST_TXT={"moon":["Find the Moon","چاند ڈھونڈو","ابحث عن الهلال"],"eidday":["Eid Morning","عید کی صبح","صباح العيد"],"share":["Share the Meat","گوشت بانٹو","وزّع اللحم"],"friday":["Off to Jumu’ah","چلو جمعہ پڑھنے","هيا إلى الجمعة"],"m_ask":["Find the new moon!","نیا چاند ڈھونڈو!","ابحث عن الهلال الجديد!"],"m_how":["Move the telescope. Tap when you see it!","دوربین گھماؤ۔ چاند نظر آئے تو دباؤ!","حرّك المنظار، واضغط عندما تراه!"],"m_yes":["We can see the moon! Ramadan Mubarak!","چاند نظر آ گیا! رمضان مبارک!","رأينا الهلال! رمضان مبارك!"],"m_no":["Not there. Look for a thin, curved line.","یہاں نہیں۔ پتلی سی گول لکیر ڈھونڈو۔","ليس هنا. ابحث عن قوس رفيع."],"m_star":["That is a star. Look for a thin, curved line.","یہ ستارہ ہے۔ پتلی سی گول لکیر ڈھونڈو۔","هذه نجمة. ابحث عن قوس رفيع."],"m_low":["Look low, near where the sun went down.","نیچے دیکھو، جہاں سورج ڈوبا تھا۔","انظر قريباً من مكان غروب الشمس."],"e_fajr":["Pray Fajr","فجر کی نماز پڑھنا","صلاة الفجر"],"e_dates":["Eat some dates","کھجوریں کھانا","أكل التمر"],"s_ask":["Share the meat equally!","گوشت برابر برابر بانٹو!","وزّع اللحم بالتساوي!"],"s_fam":["Family","گھر والے","الأهل"],"s_nei":["Neighbours","پڑوسی","الجيران"],"s_poor":["People in need","ضرورت مند لوگ","المحتاجون"],"s_yes":["Fair shares! Everyone is happy.","برابر حصے! سب خوش ہیں۔","حصص متساوية! الجميع سعداء."],"s_no":["Not equal yet. Tap a pile to take one back.","ابھی برابر نہیں۔ واپس لینے کے لیے ڈھیر کو دباؤ۔","ليست متساوية بعد. اضغط على كومة لتستعيد قطعة."],"f_ask":["Collect the good things on the way!","راستے میں اچھی چیزیں جمع کرو!","اجمع الأشياء الحسنة في الطريق!"],"f_how":["Tap left or right to change sides.","ایک طرف جانے کے لیے دائیں یا بائیں دباؤ۔","اضغط يميناً أو يساراً لتغيّر مكانك."],"f_yes":["You reached the mosque in time!","تم وقت پر مسجد پہنچ گئے!","وصلت إلى المسجد في الوقت!"],"f_no":["Not now. First, Jumu’ah!","ابھی نہیں، پہلے جمعہ!","ليس الآن، الجمعة أولاً!"],"bath":["Take a bath","غسل کرنا","الاغتسال"],"clean":["Wear clean clothes","صاف کپڑے پہننا","لبس ثياب نظيفة"],"fitrana":["Give Zakat al-Fitr","فطرانہ دینا","إخراج زكاة الفطر"],"takbir":["Say the takbir","تکبیر کہنا","قول التكبير"],"eidpray":["Go to Eid prayer","عید کی نماز پڑھنا","أداء صلاة العيد"],"khutbah":["Listen to the khutbah","خطبہ سننا","الاستماع إلى الخطبة"],"mubarak":["Say Eid Mubarak","عید مبارک کہنا","قول عيد مبارك"],"kahf":["Read Surah Al-Kahf","سورۃ الکہف پڑھنا","قراءة سورة الكهف"],"salawat":["Send blessings on the Prophet ﷺ","درود شریف پڑھنا","الصلاة على النبي ﷺ"],"early":["Go early to the mosque","مسجد جلدی جانا","التبكير إلى المسجد"],"dua":["Make dua","دعا کرنا","الدعاء"],"teeth":["Brush your teeth","دانت صاف کرنا","تنظيف الأسنان"],"perfume":["Perfume","خوشبو","عطر"]};
+// One more game on each special day, in the festival tent
+Object.assign(GAMES,{moon:{name:FEST_TXT.moon,c:'#3a4fd0',bg:['#1b2a6b','#3b4b9c']},eidday:{name:FEST_TXT.eidday,c:'#ff7a1a',bg:['#ff9d5c','#ffd08a']},share:{name:FEST_TXT.share,c:'#c0392b',bg:['#2f9e74','#7ccf8f']},friday:{name:FEST_TXT.friday,c:'#12805a',bg:['#2b93ee','#8fd0fb']}});
+const TENT={ramadan:'moon',fitr:'eidday',adha:'share',jumuah:'friday'}, art=(k)=>Object.values(TENT).includes(k)?'tent':k, EMO='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
 const KEYS=Object.keys(GAMES), NIGHT=['sleep','dua'];
 
 const esc=(x)=>String(x).replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`);
@@ -683,7 +702,7 @@ const outfit=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
 const DRESSED={};
 /** The picture of a house. On special days it wears lights and bunting, put together once and kept. */
 function housePic(k){
-  const f=feast(), base=(dark?'n-':'h-')+k+snowed();if(!f)return pic(base);const key=base+f;if(DRESSED[key]?.u)return DRESSED[key].u;
+  const f=art(k)==='tent'?null:feast(), base=(dark?'n-':'h-')+art(k)+snowed();if(!f)return pic(base);const key=base+f;if(DRESSED[key]?.u)return DRESSED[key].u;
   if(!DRESSED[key]){DRESSED[key]={};Promise.all([fetchPic(base),fetchPic(`fx-${f}-${k}${dark?'-n':''}`)]).then(([a,b])=>{const q=document.createElement('canvas');q.width=a.naturalWidth;q.height=a.naturalHeight;const x=q.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,0,0,q.width,q.height);q.toBlob((o)=>{if(!o)return;DRESSED[key].u=URL.createObjectURL(o);paintHouses(k)})}).catch(()=>{delete DRESSED[key]})}
   return pic(base);
 }
@@ -1244,14 +1263,15 @@ void main(){
   // gusts travel across the garden
   float x=q.x*d*.0021,g=.52+.30*sin(t*.55-x)+.18*sin(t*1.27-x*2.3+1.7);
   float s=.62*g+.34*g*sin(t*(1.9+.5*sin(ph))+ph)+.13*sin(t*3.7+ph*2.1);
-  vec2 o=vec2(d*h*s*w*.105,abs(h*s*w*.012));
+  vec2 o=vec2(d*h*s*w*.062,abs(h*s*w*.006));        // branches give a little; it is mostly the leaves that move
   // each bunch of leaves trembles by itself
-  float f=l*w*(.5+.9*g)*2.6;
-  o+=f*vec2(sin(t*8.3+q.y*.19+q.x*.07+ph)+.5*sin(t*13.1+q.x*.33),.7*sin(t*9.7+q.x*.23+ph)+.4*sin(t*12.3+q.y*.31));
+  float f=l*w*(.45+.9*g)*1.9;
+  vec2 c=q+vec2(sin(q.y*.21)*3.,sin(q.x*.19)*3.);float n1=sin(c.x*.61+t*7.9+ph)*sin(c.y*.57-t*6.7),n2=sin(c.x*.43-t*9.1+c.y*.31),n3=sin(c.y*.67+t*8.6+c.x*.27+ph*2.);
+  o+=f*vec2(n1+.55*n2,.6*n3+.35*n1);
   vec4 r=texture2D(a,(q-o)/F);
   // bent grass shines a little as the gust goes over it
   float sh=sin(q.x*d*.012-t*2.3+sin(q.y*.021+t*.4)*1.6)*sin(q.y*.034+q.x*.006-t*.7);r.rgb*=1.+.055*w*g*sh*(1.-l)*step(.02,q.y/F.y-.05);
-  r.rgb*=1.-.05*l*w*sin(t*8.3+q.y*.19+q.x*.07+ph);
+  r.rgb*=1.+l*w*(.13*n1+.08*n3);                       // a leaf that turns shows its lighter side
   gl_FragColor=r;}`;
 function start(){
   gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!gl){lost=true;return}
@@ -1415,7 +1435,7 @@ $('tsheet').onclick=async(e)=>{
   if(a==='sky'){TEST.sky=v;clearActs();setSky(v);if(v==='after'){TEST.time='morning';clockTo((d)=>rising(d)&&sunHeight(d)>14&&sunHeight(d)<24)}else if(v==='coldnight')byNight();else if(v==='sunny'||dark&&!TEST.mine)byDay();testNote=SKYSAY[v];if(v==='windy')show1('leaves');if(v==='storm'&&!STILL)setTimeout(()=>{if(wx.storm&&!$('town').hidden)lightning(groundY())},700)}
   if(a==='time'){TEST.time=v;TEST.mine=1;clearActs();if(!clockTo(WHENS[v]))(v==='night'?byNight():clockTo((d)=>Math.abs(H_(d)-12)<.1),TEST.mine=1);testNote=v==='night'?'Night. The windows light up one by one.':''}
   if(a==='moon'){TEST.moon=v;moonPaint(+v);setSky('sunny');TEST.time='night';clockTo((d)=>sunHeight(d)<-9&&moonAt(d).alt>20)||byNight();testNote='The real moon’s place in the sky, with the shape you chose.'}
-  if(a==='feast'){TEST.feast=v==='adha'?'eid':v||null;TEST.adha=v==='adha';worn='';$('fest').dataset.k='';garland();dress();testNote=v?'The houses wear lights and bunting. Go into the games: the questions, good deeds, letters, cards and shopping match the day.'+(v==='jumuah'?' The boy wears a cap, unless it is cold or wet.':''):''}
+  if(a==='feast'){TEST.feast=v==='adha'?'eid':v||null;TEST.adha=v==='adha';worn='';$('fest').dataset.k='';garland();dress();if(!$('town').hidden)town(false);testNote=v?'A festival tent with a new game stands in the town: '+GAMES[TENT[occasion()]].name[0]+'. The houses wear lights and bunting, and the other games match the day too.'+(v==='jumuah'?' The boy wears a cap, unless it is cold or wet.':''):''}
   if(a==='who'){TEST.who=v;worn='';dress()}
   if(a==='day'){TEST.day=+v;worn='';dress()}
   if(a==='party')return party();
@@ -1447,7 +1467,7 @@ function town(speakUp=true){
   const here=[...SETS[level],...NIGHT], won=(k)=>!!stars[k+(NIGHT.includes(k)?0:level)], lit=here.map(won);
   $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
   $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
-  $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${housePic(k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
+  const tent=TENT[occasion()];$('street').classList.toggle('seven',!!tent);$('street').innerHTML=(tent?WIDE()?[...here.slice(0,3),tent,...here.slice(3)]:[tent,...here]:here).map((k)=>`<button class="house${k===tent?' tent':''}" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${housePic(k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+Math.max(0,here.indexOf(k)))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
   dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');warm();
   const full=lit.every(Boolean);$('lanterns').classList.toggle('full',full);
   if(full&&!mine.get('party'+level,0)){const r=run;setTimeout(()=>{if(r===run&&!$('town').hidden)party()},speakUp===false?5200:900)}
@@ -1463,7 +1483,7 @@ $('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();visit(
 // ---- Walking to a house
 // The lawn, the path, the houses and the child were all made with one 3D camera, so a place on the lawn can be worked out exactly.
 // x is across, y is away from us and z is up. DOOR holds each door: its picture edges on the 520 by 600 house picture, then where it stands.
-const DOOR={"letters":{"l":225.3,"r":294.7,"t":395.6,"b":507.9,"q":[211,611,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.005},"wudu":{"l":215.3,"r":304.7,"t":362.4,"b":507.9,"q":[152,557,616,957],"x":0.0,"y":-0.869,"w":0.8,"h":1.302},"deeds":{"l":227.6,"r":292.4,"t":397.9,"b":507.9,"q":[224,614,562,957],"x":0.0,"y":-0.869,"w":0.58,"h":0.984},"memory":{"l":226.6,"r":293.4,"t":391.0,"b":506.2,"q":[218,603,566,957],"x":0.0,"y":-0.819,"w":0.6,"h":1.034},"surah":{"l":226.6,"r":293.4,"t":421.0,"b":506.6,"q":[218,651,566,957],"x":0.0,"y":-0.831,"w":0.599,"h":0.768},"quiz":{"l":219.6,"r":300.4,"t":400.7,"b":497.6,"q":[178,619,597,957],"x":0.0,"y":-0.56,"w":0.74,"h":0.887},"shop":{"l":229.9,"r":312.4,"t":307.8,"b":506.6,"q":[190,470,619,957],"x":0.1,"y":-0.831,"w":0.74,"h":1.784},"sky":{"l":228.4,"r":291.6,"t":417.4,"b":511.7,"q":[229,645,557,957],"x":0.0,"y":-0.979,"w":0.561,"h":0.837},"sleep":{"l":225.3,"r":294.7,"t":422.1,"b":507.9,"q":[211,653,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":0.768},"dua":{"l":223.1,"r":296.9,"t":386.8,"b":507.9,"q":[197,597,581,957],"x":0.0,"y":-0.869,"w":0.66,"h":1.083}}, ADV=[0.0,0.0281,0.0557,0.0824,0.1021,0.1178,0.1402,0.1608,0.1796,0.1965,0.2116,0.2268,0.2426,0.2558,0.2693,0.2847,0.3021,0.3216,0.3429,0.366,0.3907,0.4168,0.4439,0.4718,0.5,0.5281,0.5557,0.5824,0.6021,0.6178,0.6402,0.6608,0.6796,0.6965,0.7116,0.7268,0.7426,0.7558,0.7693,0.7847,0.8021,0.8216,0.8429,0.866,0.8907,0.9168,0.9439,0.9718,1.0], STRIDE=0.4074;
+const DOOR={"tent":{"l":218.5,"r":301.5,"t":395.0,"b":522.0,"q":[176,610,605,957],"x":0.0,"y":-1.27,"w":0.72,"h":1.22},"letters":{"l":225.3,"r":294.7,"t":395.6,"b":507.9,"q":[211,611,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.005},"wudu":{"l":215.3,"r":304.7,"t":362.4,"b":507.9,"q":[152,557,616,957],"x":0.0,"y":-0.869,"w":0.8,"h":1.302},"deeds":{"l":227.6,"r":292.4,"t":397.9,"b":507.9,"q":[224,614,562,957],"x":0.0,"y":-0.869,"w":0.58,"h":0.984},"memory":{"l":226.6,"r":293.4,"t":391.0,"b":506.2,"q":[218,603,566,957],"x":0.0,"y":-0.819,"w":0.6,"h":1.034},"surah":{"l":226.6,"r":293.4,"t":421.0,"b":506.6,"q":[218,651,566,957],"x":0.0,"y":-0.831,"w":0.599,"h":0.768},"quiz":{"l":219.6,"r":300.4,"t":400.7,"b":497.6,"q":[178,619,597,957],"x":0.0,"y":-0.56,"w":0.74,"h":0.887},"shop":{"l":229.9,"r":312.4,"t":307.8,"b":506.6,"q":[190,470,619,957],"x":0.1,"y":-0.831,"w":0.74,"h":1.784},"sky":{"l":228.4,"r":291.6,"t":417.4,"b":511.7,"q":[229,645,557,957],"x":0.0,"y":-0.979,"w":0.561,"h":0.837},"sleep":{"l":225.3,"r":294.7,"t":422.1,"b":507.9,"q":[211,653,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":0.768},"dua":{"l":223.1,"r":296.9,"t":386.8,"b":507.9,"q":[197,597,581,957],"x":0.0,"y":-0.869,"w":0.66,"h":1.083}}, ADV=[0.0,0.0281,0.0557,0.0824,0.1021,0.1178,0.1402,0.1608,0.1796,0.1965,0.2116,0.2268,0.2426,0.2558,0.2693,0.2847,0.3021,0.3216,0.3429,0.366,0.3907,0.4168,0.4439,0.4718,0.5,0.5281,0.5557,0.5824,0.6021,0.6178,0.6402,0.6608,0.6796,0.6965,0.7116,0.7268,0.7426,0.7558,0.7693,0.7847,0.8021,0.8216,0.8429,0.866,0.8907,0.9168,0.9439,0.9718,1.0], STRIDE=0.4074;
 const spotOn=(x,y,z=0)=>{const a=y+13.5,b=z-4.1,d=a*0.986156-b*0.165820;return {x:260+1466.667*x/d,y:300-1466.667*(a*0.165820+b*0.986156)/d,u:1466.667/d}};
 const ready={};
 const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=()=>{delete ready[n];no()};i.src=pic(n)});
@@ -1471,18 +1491,18 @@ const noises={}, NOISES=['step0','step1','step2','step3','door-open','door-close
 const noise=(n)=>noises[n]??=fetch(`audio/${n}.mp3`).then((x)=>x.ok?x.arrayBuffer():Promise.reject()).then((b)=>new Promise((ok,no)=>audio().decodeAudioData(b,ok,no))).catch(()=>{delete noises[n]});
 async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;o.connect(g).connect(x.destination);o.start()}catch{}}
 const snowed=()=>wx.lying?'s':'';
-const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h+snowed(),'path-'+h+snowed(),`r-${h}-${k}${snowed()}`,`o-${h}-${k}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
+const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h+snowed(),'path-'+h+snowed(),`r-${h}-${art(k)}${snowed()}`,`o-${h}-${art(k)}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
 /** Fetches the walking pictures quietly, once the town has settled. */
 function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
 const been={};
 async function visit(b){
-  const k=b.dataset.g, D=DOOR[k], town_=$('town');
+  const k=b.dataset.g, D=DOOR[art(k)], town_=$('town');
   if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return open(k,true);
   const r=++run;say('');quiet();
   const got=await Promise.race([Promise.all(tripPics(k).map(fetchPic)).catch(()=>null),nap(2500).then(()=>null)]);
   if(r!==run)return;if(!got)return open(k,true);
   for(const n of NOISES)noise(n);
-  let lights=null;if(feast())fetchPic(`fx-${feast()}-${k}${dark?'-n':''}`).then((q)=>{lights=q}).catch(()=>{});
+  let lights=null;if(feast()&&art(k)===k)fetchPic(`fx-${feast()}-${k}${dark?'-n':''}`).then((q)=>{lights=q}).catch(()=>{});
   const [walker,shade,lawn,path,house,doors,above,counter]=got, night=dark, shop=k==='shop';
   const ease=(u)=>u*u*(3-2*u), lin=(a,b_,u)=>a+(b_-a)*u, part=(t_,a,b_)=>Math.max(0,Math.min(1,(t_-a)/(b_-a)));
   // The camera: first exactly over the house in the town, then in front of the lawn, then a little nearer the door.
@@ -1604,7 +1624,7 @@ function open(k,calm=false){
   $('gname').textContent=w(g.name);$('home').setAttribute('aria-label',t('home'));$('again').setAttribute('aria-label',t('hear'));
   $('stage').className=level?'hard':'easy';$('stage').onclick=null;$('stage').innerHTML='';$('board').innerHTML='';document.querySelectorAll('.round-up,.pts').forEach((b)=>b.remove());progress(0);scrollTo(0,0);
   $('ask').textContent='';if(!calm)say(w(g.name),lang,true);
-  const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
+  const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua,moon,eidday,share,friday}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
   if(calm){
     $('stage').innerHTML=`<div class="intro"><img src="${housePic(k)}" alt=""><b>${w(g.name)}</b></div>`;let went=false;
     const go=()=>{if(went||r!==run)return;went=true;$('stage').onclick=null;$('stage').innerHTML='';begin()};
@@ -1915,6 +1935,133 @@ const QUIZ=[
  [["Which surah is the longest?","Al-Baqarah","Al-Kawthar","Al-Ikhlas"],["سب سے لمبی سورت کون سی ہے؟","البقرہ","الکوثر","الاخلاص"],["ما أطول سورة في القرآن؟","البقرة","الكوثر","الإخلاص"]],
  [["What does “Alhamdulillah” mean?","All praise is for Allah","Allah is the greatest","Peace be upon you"],["”الحمد للہ“ کا کیا مطلب ہے؟","تمام تعریفیں اللہ کے لیے ہیں","اللہ سب سے بڑا ہے","تم پر سلامتی ہو"],["أي عبارة نقولها لنشكر الله؟","الحمد لله","السلام عليكم","بسم الله"]]
 ];
+// ---- The four special-day games, played in the festival tent
+const canvasStage=()=>{ // a picture that fills the playing field, drawn in ordinary screen dots
+  $('stage').innerHTML='<div class="field gfield"><canvas></canvas></div>';const f=$('stage').firstChild, cv=f.firstChild, c=cv.getContext('2d'), S={f,cv,c,W:0,H:0};
+  S.size=()=>{const d=Math.min(2,devicePixelRatio||1);if(S.W!==f.clientWidth||S.H!==f.clientHeight){S.W=f.clientWidth;S.H=f.clientHeight;cv.width=Math.round(S.W*d);cv.height=Math.round(S.H*d);S.fresh=1}c.setTransform(d,0,0,d,0,0)};S.size();
+  S.mark=(x,y)=>{const e=document.createElement('i');e.style.cssText=`position:absolute;left:${x-20}px;top:${y-20}px;width:40px;height:40px`;f.append(e);setTimeout(()=>e.remove(),1200);return e};return S};
+const FX=(k)=>FEST_TXT[k][L()];
+
+// Ramadan: look through a telescope for the thin new moon, low in the evening sky.
+function moon(r,sv){
+  const EACH=3, sc=scoring(r,3,sv,()=>({clean})), S=canvasStage(), {c,f}=S;let round=+sv?.round||0, at=0, clean=+sv?.clean||0, first=true, live=false, found=0, t0=0, hinted=false;progress(round/3);
+  let night=null, cloud=null;fetchPic('n-hw').then((i)=>{const q=document.createElement('canvas');q.width=i.width;q.height=i.height;const x=q.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,0,0,i.height*.6);g.addColorStop(0,'rgba(120,70,70,.42)');g.addColorStop(.35,'rgba(40,30,60,.40)');g.addColorStop(1,'rgba(8,12,40,.60)');x.fillStyle=g;x.fillRect(0,0,i.width,i.height);night=q}).catch(()=>{});fetchPic('cloud').then((i)=>cloud=i).catch(()=>{});
+  const R=()=>Math.max(52,Math.min(92,S.W*.13)), Z=2.7, hor=()=>S.H*.74;let P={x:0,y:0}, M=null, sun=0, stars=[], clouds=[], spots=[];
+  const deal=()=>{ // a new evening
+    first=true;found=0;hinted=false;sun=pick([.16,.84])*S.W;const s=sun<S.W/2?1:-1, w=S.W, h=hor();
+    M={x:Math.max(40,Math.min(w-40,sun+s*rnd_(level?.02:.06,level?.46:.34)*w)),y:h*rnd_(level?.26:.42,level?.80:.76)};
+    stars=Array.from({length:70+round*25},()=>({x:Math.random()*w,y:Math.random()**1.3*h*.94,m:Math.random()**3.2,p:Math.random()*9}));
+    spots=Array.from({length:1+round+level},()=>{let x,y;do{x=rnd_(.08,.92)*w;y=rnd_(.16,.74)*h}while(Math.hypot(x-M.x,y-M.y)<R()*1.3);return {x,y,c:pick(['#fff6da','#ffe0b0','#dfe9ff'])}});       // bright planets that can fool you
+    clouds=Array.from({length:[2,4,6][round]+level},()=>({x:rnd_(-.1,1.1)*w,y:rnd_(.10,.80)*h,w:rnd_(.24,.46)*Math.max(w,420),v:rnd_(4,12)*(Math.random()<.5?1:-1),a:rnd_(.30,.62)}));
+    P={x:w/2,y:h*.32};t0=performance.now();live=true;ask(FX('m_ask'));if(!at&&!round)afterVoice(900,()=>r===run&&live&&say(FX('m_how')))};
+  const crescent=(x,y,q,a)=>{ // the lit edge faces the place where the sun went down
+    const g=Math.atan2(hor()+S.H*.10-y,sun-x);c.save();c.translate(x,y);c.rotate(g);c.globalAlpha=a*.055;c.fillStyle='#cdd6ee';c.beginPath();c.arc(0,0,q,0,7);c.fill();c.globalAlpha=a;c.fillStyle='#fffbe8';c.shadowColor='#fff3c4';c.shadowBlur=q*.5;
+    c.beginPath();c.arc(0,0,q,-1.45,1.45);c.ellipse(0,0,q*.84,q*1.0,0,1.45,-1.45,true);c.fill();c.restore()};
+  const sky=(now,big)=>{ // big: seen through the telescope
+    const w=S.W,h=hor(), k=(now-t0)/1000, g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#101a46');g.addColorStop(.45,'#2b3f86');g.addColorStop(.72,'#7a6aa6');g.addColorStop(.88,'#e08d6a');g.addColorStop(1,'#ffc26b');c.fillStyle=g;c.fillRect(-w,-h,w*3,h*2.2);
+    const q=c.createRadialGradient(sun,h*1.03,4,sun,h*1.03,w*.42);q.addColorStop(0,'rgba(255,226,150,.95)');q.addColorStop(.3,'rgba(255,180,96,.50)');q.addColorStop(.65,'rgba(255,160,90,.14)');q.addColorStop(1,'rgba(255,150,80,0)');c.fillStyle=q;c.fillRect(0,0,w,h*1.1);
+    for(const s of stars){c.globalAlpha=(.25+.75*s.m)*(.75+.25*Math.sin(k*2+s.p))*Math.max(0,1-(s.y/h)**2.2);c.fillStyle='#fff';c.beginPath();c.arc(s.x,s.y,(.5+1.1*s.m)*(big?.6:1),0,7);c.fill()}
+    for(const s of spots){c.save();c.globalAlpha=.95;c.fillStyle=s.c;c.shadowColor=s.c;c.shadowBlur=8;c.beginPath();c.arc(s.x,s.y,big?2.1:2.3,0,7);c.fill();c.restore()}
+    const m=Math.max(9,Math.min(13,w*.013));crescent(M.x,M.y,m,found?1:big?.96:.30);
+    if(cloud)for(const b of clouds){const x=((b.x+b.v*k+b.w*.5)%(w+b.w)+w+b.w)%(w+b.w)-b.w*.5, hh=b.w*cloud.height/cloud.width*.62;c.globalAlpha=b.a*(found?.35:1);c.save();c.filter=S.fast?'none':'brightness(.62) sepia(.25) blur(1.5px)';c.drawImage(cloud,x-b.w/2,b.y-hh/2,b.w,hh);c.restore()}c.globalAlpha=1};
+  const layer=document.createElement('canvas');
+  const draw=(now)=>{if(r!==run||!f.isConnected)return;requestAnimationFrame(draw);S.size();if(S.fresh){S.fresh=0;if(live&&!found&&M)deal()}if(!M)return;const w=S.W,H=S.H,h=hor();
+    // clouds drawn soft once are cheaper than a blur in every frame
+    if(cloud&&!S.fast){const q=document.createElement('canvas');q.width=cloud.width;q.height=cloud.height;const x=q.getContext('2d');x.filter='blur(5px)';x.drawImage(cloud,0,0);x.filter='none';x.globalCompositeOperation='source-atop';x.fillStyle='rgba(74,70,110,.62)';x.fillRect(0,0,q.width,q.height);cloud=q;S.fast=1}
+    c.globalAlpha=1;sky(now,false);
+    if(night){const s=Math.max(w/night.width,(H-h)*1.9/night.height), iw=w/s;c.drawImage(night,(night.width-iw)/2,0,iw,Math.min(night.height,(H-h+24)/s),0,h-16,w,H-h+24);}else{c.fillStyle='#16253f';c.fillRect(0,h,w,H-h)}
+    // the telescope
+    const q=R();c.save();c.beginPath();c.arc(P.x,P.y,q,0,7);c.clip();c.translate(P.x,P.y);c.scale(Z,Z);c.translate(-P.x,-P.y);sky(now,true);c.restore();
+    c.save();const v=c.createRadialGradient(P.x,P.y,q*.72,P.x,P.y,q);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,10,.55)');c.fillStyle=v;c.beginPath();c.arc(P.x,P.y,q,0,7);c.fill();c.lineWidth=q*.13;const b=c.createLinearGradient(P.x-q,P.y-q,P.x+q,P.y+q);b.addColorStop(0,'#ffe7a0');b.addColorStop(.35,'#b9822c');b.addColorStop(.6,'#f6cf72');b.addColorStop(1,'#7c5218');c.strokeStyle=b;c.shadowColor='#0009';c.shadowBlur=14;c.beginPath();c.arc(P.x,P.y,q*1.05,0,7);c.stroke();c.shadowBlur=0;c.lineWidth=1.4;c.strokeStyle='#5a3a10';for(const e of[.99,1.12]){c.beginPath();c.arc(P.x,P.y,q*e,0,7);c.stroke()}c.restore();
+    if(live&&!found&&!hinted&&now-t0>(level?26e3:16e3)){hinted=true;say(FX('m_low'));$('ask').textContent=FX('m_low')}};
+  const seen=()=>Math.hypot(M.x-P.x,M.y-P.y)<R()/Z*.98;
+  const check=()=>{if(!live||found||r!==run)return;const e=S.mark(P.x,P.y);
+    if(seen()){found=1;live=false;clearTimeout(askTimer);waitId++;if(first){clean++;sc.good(e)}good();[660,880,1175].forEach((q,i)=>tone(q,i*.12,.3));$('ask').textContent=FX('m_yes');say(FX('m_yes'));at++;progress((round*EACH+at)/(EACH*3));
+      const next=()=>{if(r!==run)return;if(at<EACH)deal();else if(++round<3)begin();else sc.end(clean/(EACH*3))};afterVoice(1500,next);return}
+    sc.miss(e);first=false;hint(FX(spots.some((s)=>Math.hypot(s.x-P.x,s.y-P.y)<R()/Z)?'m_star':'m_no'),()=>{if(live)$('ask').textContent=FX('m_ask')})};
+  let down=null;const at_=(e)=>{const b=f.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top}}, go=(p)=>{P.x=Math.max(10,Math.min(S.W-10,p.x));P.y=Math.max(10,Math.min(S.H*.80,p.y))};
+  f.onpointerdown=(e)=>{const p=at_(e);down={...p,in:Math.hypot(p.x-P.x,p.y-P.y)<R()*1.1,dx:P.x-p.x,dy:P.y-p.y,far:0};f.setPointerCapture?.(e.pointerId);if(!down.in){go(p);down.dx=down.dy=0}};
+  f.onpointermove=(e)=>{if(!live)return;const p=at_(e);if(down){down.far=Math.max(down.far,Math.hypot(p.x-down.x,p.y-down.y));if(down.far>5)go({x:p.x+down.dx,y:p.y+down.dy})}else if(e.pointerType==='mouse')go(p)};
+  f.onpointerup=()=>{if(down&&down.far<9&&down.in)check();down=null};f.onpointercancel=()=>{down=null};
+  f.tabIndex=0;f.setAttribute('aria-label',FX('m_how'));f.onkeydown=(e)=>{const d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(d){go({x:P.x+d[0],y:P.y+d[1]});e.preventDefault()}else if(e.key==='Enter'||e.key===' '){check();e.preventDefault()}};
+  const begin=()=>{at=0;live=false;sc.start(round,deal)};begin();requestAnimationFrame(draw);
+}
+
+// Eid al-Fitr: the morning of Eid, one step after another, while the sun comes up and the child comes nearer to the Eid prayer.
+const EIDDAY=[['🌅','e_fajr',0],['🛁','bath',1],['👕','clean',2],['🌴','e_dates',3],['🌾','fitrana',3],['📣','takbir',4],['🕌','eidpray',5],['👂','khutbah',6],['🤗','mubarak',7]];
+function eidday(r,sv){
+  const SHOWN=level?[3,4,5]:[2,2,3], N=EIDDAY.length, all=N*3, sc=scoring(r,3,sv,()=>({clean}));let round=+sv?.round||0, at=0, clean=+sv?.clean||0, first=true, busy=true;
+  $('stage').innerHTML=`<div class="morn"><div class="mview"><img class="mland" src="${pic('hw')}" alt=""><i class="msun"></i><img class="mhome" src="${pic('h-deeds')}" alt=""><img class="mmosq" src="${pic('h-dua')}" alt=""><i class="mkid" style="background-image:url(${pic(kidPic('wave'))})"></i></div><div class="mrow">${EIDDAY.map(()=>'<i></i>').join('')}</div><div class="cards"></div></div>`;
+  const v=$('stage').querySelector('.mview'), box=$('stage').querySelector('.cards'), row=[...$('stage').querySelectorAll('.mrow i')], txt=(k)=>FEST_TXT[EIDDAY[k][1]][L()];progress(round/3);
+  const look=()=>{v.style.setProperty('--u',at/N);v.querySelector('.mkid').style.setProperty('--x',at<5?.10+at*.012:.16+(Math.min(at,7)-5+1)/3*.62)};
+  const q=()=>ask(t(at?'next':'first'));
+  const deal=()=>{const me=EIDDAY[at], far=EIDDAY.map((_,i)=>i).filter((i)=>EIDDAY[i][2]>me[2]+(at>4?0:1));let o=[at,...shuffle(far).slice(0,SHOWN[round]-1)];if(at===N-1){const done=shuffle([0,1,2,3,4,5,6]).slice(0,SHOWN[round]-1);o=[at,...done]}
+    box.innerHTML=shuffle(o).map((i)=>`<button class="card" data-i="${i}" style="--c:${PAINT[i%7]}"><big aria-hidden="true">${EIDDAY[i][0]}</big>${txt(i)}</button>`).join('');first=true;busy=false;q()};
+  box.onclick=(e)=>{const b=e.target.closest('.card');if(!b||busy||r!==run)return;if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
+    busy=true;if(first){clean++;sc.good(b)}good();say(txt(at));clearTimeout(askTimer);$('ask').textContent=txt(at);row[at].textContent=EIDDAY[at][0];row[at].classList.add('on');at++;look();progress((round*N+at)/all);box.innerHTML='';
+    if(at===6)[0,.5,1].forEach((d)=>tone(392,d,.3,'sine'));
+    afterVoice(level?600:900,()=>{if(r!==run)return;if(at<N)return deal();if(++round<3)begin();else sc.end(clean/all)})};
+  const begin=()=>{at=0;box.innerHTML='';row.forEach((e)=>{e.textContent='';e.classList.remove('on')});look();sc.start(round,deal)};begin();
+}
+
+// Eid al-Adha: share the meat out equally between the family, the neighbours and people in need.
+function share(r,sv){
+  const SETS_=level?[[9,12,6],[12,15,9],[15,18,12]]:[[3,6,3],[6,9,3],[9,6,12]], sc=scoring(r,3,sv,()=>({clean}));let round=+sv?.round||0, at=0, clean=+sv?.clean||0, first=true, left=0, got=[0,0,0], busy=true;progress(round/3);
+  $('stage').innerHTML=`<div class="share"><div class="basket"><b></b><div></div></div><div class="homes">${[['👨‍👩‍👧‍👦','s_fam','deeds'],['👋','s_nei','sleep'],['🤲','s_poor','']].map(([e,k,h],i)=>`<div class="hm"><button class="give" data-i="${i}" style="--c:${PAINT[i*2]}">${h?`<img src="${pic('h-'+h)}" alt="">`:`<big aria-hidden="true">${e}</big>`}<span>${FX(k)}</span></button><button class="pile" data-p="${i}"><b>0</b><div></div></button></div>`).join('')}</div></div>`;
+  const st=$('stage').firstChild, bk=st.querySelector('.basket'), piles=[...st.querySelectorAll('.pile')], pack='<i class="pk" aria-hidden="true">🥩</i>', q=()=>ask(FX('s_ask'));
+  const draw=()=>{bk.firstChild.textContent=left;bk.lastChild.innerHTML=pack.repeat(left);piles.forEach((p,i)=>{p.firstChild.textContent=got[i];p.lastChild.innerHTML=pack.repeat(got[i]);p.setAttribute('aria-label',`${FX(['s_fam','s_nei','s_poor'][i])}: ${got[i]}`)})};
+  const fly=(a,b)=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),e=document.createElement('i');e.className='pk flyer';e.textContent='🥩';e.style.left=A.left+A.width/2-18+'px';e.style.top=A.top+A.height/2-18+'px';$('play').append(e);e.animate([{transform:'none'},{transform:`translate(${(B.left+B.width/2-A.left-A.width/2)/2}px,${(B.top-A.top)/2-50}px) scale(1.25)`},{transform:`translate(${B.left+B.width/2-A.left-A.width/2}px,${B.top+B.height/2-A.top-A.height/2}px)`}],{duration:330,easing:'ease-in-out'}).onfinish=()=>e.remove();setTimeout(()=>e.remove(),420)};
+  const deal=()=>{left=SETS_[round][at];got=[0,0,0];first=true;busy=false;draw();q()};
+  const check=()=>{if(left)return;if(got[0]===got[1]&&got[1]===got[2]){busy=true;const e=st.querySelector('.homes');if(first){clean++;sc.good(e)}good();$('ask').textContent=FX('s_yes');say(FX('s_yes'));clearTimeout(askTimer);st.classList.add('glad3');[523,659,784].forEach((f,i)=>tone(f,i*.1,.22));at++;progress((round*3+at)/9);
+      afterVoice(1100,()=>{if(r!==run)return;st.classList.remove('glad3');if(at<3)deal();else if(++round<3)begin();else sc.end(clean/9)})}
+    else{sc.miss(piles[got.indexOf(Math.max(...got))]);first=false;hint(FX('s_no'),()=>{})}};
+  st.onclick=(e)=>{if(busy||r!==run)return;const g=e.target.closest('.give'), p=e.target.closest('.pile');
+    if(p&&(got[+p.dataset.p]===0||left&&false)){return give(+p.dataset.p,p)}
+    if(g)return give(+g.dataset.i,piles[+g.dataset.i]);if(p){const i=+p.dataset.p;got[i]--;left++;fly(p,bk);tone(300,0,.1,'sine',240);draw()}};
+  const give=(i,to)=>{if(!left)return shake(bk);left--;got[i]++;fly(bk,to);tone(420+got[i]*28,0,.12);draw();if(!left)setTimeout(()=>r===run&&!busy&&!left&&check(),420)};
+  const begin=()=>{at=0;left=0;got=[0,0,0];busy=true;draw();sc.start(round,deal)};begin();
+}
+
+// Friday: walk to the mosque, gather what we do for Jumu'ah, and step around what can wait.
+const FRI_GOOD=[['🛁','bath'],['👕','clean'],['🧴','perfume'],['🪥','teeth'],['📖','kahf'],['💚','salawat'],['🕌','early'],['🤲','dua']], FRI_BAD=['📱','🎮','📺','⚽','🧸','🚲'];
+function friday(r,sv){
+  const S=canvasStage(), {c,f}=S, sc=scoring(r,3,sv,()=>({caught,met})), GOODS=level?9:7, BADS=level?[4,5,6]:[2,3,4], SPEED=level?[3.3,3.9,4.5]:[2.3,2.7,3.1], GAP=level?2.5:2.9, F=()=>Math.min(S.H*.95,S.W*1.2), CAM=1.55, NEAR=2.5, LANE=.62;
+  let round=+sv?.round||0, caught=+sv?.caught||0, met=+sv?.met||0, lane=0, lx=0, z=0, going=false, items=[], goal=0, last=0, ph=0, sway=0, arrived=0;const total=GOODS*3;progress(round/3);
+  let img=null;Promise.all([fetchPic(kidPic('go')),fetchPic('go-shade'),fetchPic('road'),fetchPic('trees4'),fetchPic((dark?'n-':'h-')+'dua')]).then((q)=>img=q).catch(()=>{});
+  const hor=()=>S.H*.34, at=(x,d,y=0)=>{const s=F()/Math.max(.2,d);return {x:S.W/2+(x-lx*.35)*s,y:hor()+(CAM-y)*s*.62,s}};
+  let wood=[];const seed=(from,to)=>{for(let d=from;d<to;d+=rnd_(1.1,2.0))for(const s of[-1,1])if(Math.random()<.72)wood.push({d:d+rnd_(-.4,.4),x:s*(2.0+Math.random()**1.5*6),k:Math.floor(Math.random()*4),h:rnd_(1.9,3.1)})};
+  const begin=()=>{const o=shuffle([...shuffle([...FRI_GOOD,...FRI_GOOD]).slice(0,GOODS).map((g)=>({g})),...Array.from({length:BADS[round]},()=>({b:pick(FRI_BAD)}))]);z=0;lane=0;arrived=0;items=[];let l=0;o.forEach((q,i)=>{let n;do n=pick([-1,0,1]);while(n===l&&Math.random()<.7);l=n;items.push({...q,l:n,d:8+i*GAP,p:Math.random()*6})});goal=8+o.length*GAP+7;wood=[];seed(1,goal+34);going=false;ask(FX('f_ask'));sc.start(round,()=>{going=true;last=0;if(!round)afterVoice(300,()=>r===run&&going&&say(FX('f_how')))})};
+  const move=(d)=>{const n=Math.max(-1,Math.min(1,lane+d));if(n!==lane){lane=n;tone(320,0,.07,'sine',420)}};
+  let sx=null;f.onpointerdown=(e)=>{const b=f.getBoundingClientRect(), x=e.clientX-b.left;sx=e.clientX;const k=S.W/2+(lane*LANE-lx*.35)*F()/NEAR;move(x>k+18?1:x<k-18?-1:0)};
+  const keys=(e)=>{if(r!==run){removeEventListener('keydown',keys);return}if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1);else return;e.preventDefault()};addEventListener('keydown',keys);
+  const draw=(now)=>{if(r!==run||!f.isConnected)return;requestAnimationFrame(draw);S.size();const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!img)return;const [walker,shade,road,trees,mosq]=img, W=S.W, H=S.H, h=hor();
+    const left=goal-z, v=going?SPEED[round]*Math.min(1,Math.max(0,left-NEAR-.7)/1.6+.02):0;z+=v*dt;lx+=(lane*LANE-lx)*Math.min(1,dt*9);ph+=v*dt/.95;
+    // sky
+    const g=c.createLinearGradient(0,0,0,h);if(dark){g.addColorStop(0,'#0b1238');g.addColorStop(1,'#34468f')}else{g.addColorStop(0,'#2b93ee');g.addColorStop(1,'#d9f2ff')}c.globalAlpha=1;c.fillStyle=g;c.fillRect(0,0,W,h+2);
+    // the ground: thin strips of one long picture of the road, each at its own distance
+    const TW=road.width, TH=road.height, WIDE_=6.4, LONG=WIDE_*TH/TW;c.fillStyle=dark?'#17422a':'#4c9a3c';c.fillRect(0,h,W,H-h);
+    for(let y=Math.ceil(h)+1;y<H;y+=y<h+40?1:2){const s=(y-h)/(CAM*.62), d=F()/s, st=y<h+40?1:2, w=WIDE_*s;let u=(z+d)/LONG;u=u-2*Math.floor(u/2);u=u>1?2-u:u;const ty=Math.max(0,Math.min(TH-2,(1-u)*(TH-2))), x=W/2-lx*.35*s;
+      const lo=Math.max(1,Math.min(6,TH/LONG*d*d/F()/(CAM*.62)*st));c.drawImage(road,0,ty,TW,Math.min(lo,TH-ty),x-w/2,y,w,st+.6);if(w<W+Math.abs(lx)*s){const q=w*.32;for(const e of[-1,1]){let k=0;for(;k<4&&w/2+k*q<W;k++)c.drawImage(road,e>0===(k%2===0)?0:TW*.68,ty,TW*.32,Math.min(lo,TH-ty),e>0?x+w/2+k*q:x-w/2-(k+1)*q,y,q+.7,st+.6);const X=w/2+k*q;if(X<W)c.drawImage(road,TW*.02,ty,TW*.30,Math.min(lo,TH-ty),e>0?x+X:x-W-X,y,W+.7,st+.6)}}}
+    if(dark){c.fillStyle='rgba(8,16,60,.42)';c.fillRect(0,h,W,H-h)}
+    const haze=c.createLinearGradient(0,h-2,0,h+H*.10);haze.addColorStop(0,dark?'rgba(52,70,143,.9)':'rgba(205,236,250,.85)');haze.addColorStop(1,'rgba(200,235,250,0)');c.fillStyle=haze;c.fillRect(0,h-2,W,H*.12);
+    // everything that stands on the ground, the farthest first
+    const L_=[];for(const w of wood){const d=w.d-z;if(d>.9&&d<34)L_.push([d,0,w])}for(const i of items){const d=i.d-z;if(d>.7&&d<26&&!i.hit)L_.push([d,1,i])}{const d=goal+1.2-z;if(d<60)L_.push([d,2])}L_.push([NEAR,3]);L_.sort((a,b)=>b[0]-a[0]);
+    for(const [d,k,o] of L_){
+      if(k===0){const p=at(o.x,d), hh=o.h*p.s*.62, tw=trees.width/4, w=hh*tw/trees.height;if(p.x+w<0||p.x-w>W)continue;c.globalAlpha=Math.min(1,(34-d)/6)*Math.min(1,(d-.9)*2);c.drawImage(trees,o.k*tw,0,tw,trees.height,p.x-w/2,p.y-hh*.955,w,hh);if(dark){c.globalAlpha=1}}
+      else if(k===2){const p=at(0,d), w=3.5*p.s, hh=w*mosq.height/mosq.width;c.globalAlpha=Math.min(1,(60-d)/12);c.drawImage(mosq,p.x-w/2,p.y-hh*.88,w,hh)}
+      else if(k===1){const p=at(o.l*LANE,d,0), q=.40*p.s, bob=Math.sin(now/420+o.p)*.03*p.s, y=p.y-q*.86+bob;c.globalAlpha=Math.min(1,(26-d)/5)*.28;c.fillStyle='#071c05';c.beginPath();c.ellipse(p.x,p.y,q*.46,q*.13,0,0,7);c.fill();c.globalAlpha=Math.min(1,(26-d)/5);
+        const gl=c.createRadialGradient(p.x-q*.16,y-q*.18,q*.05,p.x,y,q*.56);gl.addColorStop(0,'#ffffff');gl.addColorStop(.7,o.g?'#fff3cf':'#e9edf5');gl.addColorStop(1,o.g?'#ffd05a':'#aab4c8');c.fillStyle=gl;c.beginPath();c.arc(p.x,y,q*.52,0,7);c.fill();c.lineWidth=Math.max(1,q*.045);c.strokeStyle=o.g?'#e09a1c':'#7d879c';c.stroke();c.font=`${q*.60}px ${EMO}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#000';c.fillText(o.g?o.g[0]:o.b,p.x,y+q*.04)}
+      else{const p=at(lx,NEAR), tall=1.02*p.s*.62*1.25, wet=walker.width/walker.height<.9&&walker.width>2500, FW=walker.width/6, FH=walker.height/6, n=going&&v>.05?Math.floor((ph%1)*24)%24:30, U=outfit().startsWith('u'), CW=U?620:400, CH=U?740:560, k_=tall/470;c.globalAlpha=.30;c.fillStyle='#071c05';c.beginPath();c.ellipse(p.x+tall*.05,p.y,tall*.24,tall*.06,0,0,7);c.fill();c.globalAlpha=1;c.drawImage(walker,n%6*FW,Math.floor(n/6)*FH,FW,FH,p.x-CW/2*k_,p.y-(CH-45)*k_,CW*k_,CH*k_);
+        if(going&&v>.05){const e=Math.floor(ph*2);if(e!==sway){sway=e;sfx('step'+(e%4),.34)}}}}
+    c.globalAlpha=1;
+    // reaching a thing: the child is on its side of the road
+    for(const i of items){const d=i.d-z;if(i.hit||i.gone||d>NEAR+.12)continue;if(Math.abs(i.l*LANE-lx)<LANE*.52){i.hit=1;const p=at(i.l*LANE,NEAR), e=S.mark(p.x,p.y-90);if(i.g){caught++;sc.good(e);good();const q=FEST_TXT[i.g[1]][L()];$('ask').textContent=q;say(q)}else{sc.miss(e);bad();$('ask').textContent=FX('f_no');say(FX('f_no'))}}else{i.gone=1;if(i.g)sc.reset()}progress(Math.min(1,(round+z/goal)/3))}
+    if(going&&left<NEAR+.85&&!arrived){arrived=1;going=false;[523,659,784,1047].forEach((q,i)=>tone(q,i*.12,.3));afterVoice(500,()=>{if(r!==run)return;$('ask').textContent=FX('f_yes');say(FX('f_yes'));afterVoice(1200,()=>{if(r!==run)return;if(++round<3)begin();else sc.end(Math.min(1,caught/total))})})}
+  };
+  begin();requestAnimationFrame(draw);
+}
+
+// ---- 6. Quiz Castle: the game
 const quiz=(r,sv)=>choose4(r,sv,3,5,(round,at)=>{const F=FEST(), own=F&&(round===0||round===1&&F.quiz.length>5+at), [text,...options]=(own?fresh('quiz'+occasion(),F.quiz):fresh('quiz',QUIZ))[L()];return {text,options,right:options[0]}});
 
 // ---- 7. Sadaqah Shop: what is left after shopping, then sharing fairly.
