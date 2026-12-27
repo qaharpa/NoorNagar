@@ -1315,12 +1315,17 @@ blow=(now)=>{
   T+=Math.min(.06,(now-last)/1000);last=now;W_+=(f-W_)*.02;const P=FLOWERS[k], s=Math.max(W/P.w,H/P.h);
   gl.viewport(0,0,w,h);gl.uniform2f(U.S,W/s,H/s);gl.uniform2f(U.F,P.w,P.h);gl.uniform1f(U.t,T);gl.uniform1f(U.w,W_);gl.uniform1f(U.d,SOUTH?1:-1);gl.drawArrays(gl.TRIANGLES,0,3);if(shown===want)c.style.opacity=1;
 }}
-let owlT=0,owlF=0;const OWL={hw:[.831,.271,.024],ht:[.701,.142,.040]};        // the top of its tree, and how wide the owl's picture is
+let owlT=0,owlF=0,owlTwo=false;const OWL={hw:[.831,.271,.031],ht:[.701,.142,.050]};        // the top of its tree, and how wide the owl's picture is
 let hootAt=0;const hoot=(v)=>{const k=Math.random()<.65?'owl2':'owl';if(!moo(k,v))return false;owlF=0;owlT=performance.now()+2600;$('owl').style.setProperty('--f',0);return true};
 function owlLook(now){
   const o=$('owl'), on=dark&&!wx.storm&&wx.rain<.5&&!wx.fog;if(o.classList.contains('on')!==on){o.classList.toggle('on',on);hootAt=now+rnd_(2600,4200)}if(!on)return;
   if(now>hootAt)hootAt=now+(hoot(.42)?rnd_(24e3,55e3):1500);
-  if(now>owlT){owlF=owlF?0:Math.random()<.6?1:Math.random()<.5?2:3;owlT=now+(owlF===1?160:owlF>1?rnd_(1800,3600):rnd_(2200,5200));o.style.setProperty('--f',owlF)}
+  if(now>owlT){ // slow blinks, often, and sometimes two together; now and then it turns its head
+    if(owlF===1){owlF=0;const again=!owlTwo&&Math.random()<.4;owlTwo=again;owlT=now+(again?rnd_(240,380):rnd_(1300,3000))}
+    else if(owlF>1){owlF=0;owlT=now+rnd_(500,1200)}
+    else if(owlTwo||Math.random()<.87){owlF=1;owlT=now+rnd_(300,430)}
+    else{owlF=Math.random()<.5?2:3;owlT=now+rnd_(1200,2200)}
+    o.style.setProperty('--f',owlF)}
   if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=WIDE()?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[WIDE()?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*4/3}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*4/3*.765}px`}
 }
 const wakeLife=()=>{if(!living&&!STILL)living=requestAnimationFrame(live)};
