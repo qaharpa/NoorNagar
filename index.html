@@ -1531,7 +1531,7 @@ async function visit(b){
   const t1=950,tp=750,tq=tp+850,tr=1300,t2=tr+560,t3=t2+R1.turns*PACE+260,t4=t3+400,t5=t4+720,t6=t5+R2.turns*PACE+260,t7=t6+(shop?120:0),t8=t7+560,t9=t8+(shop?1100:650);
   const cell=document.createElement('canvas');const UMB=outfit().startsWith('u'), CW=UMB?620:400, CH=UMB?740:560, FW=walker.width/6, FH=walker.height/6;cell.width=CW;cell.height=CH;const cc=cell.getContext('2d',{willReadFrequently:false});
   const trail=document.createElement('canvas');trail.width=path.width;trail.height=path.height;const tc=trail.getContext('2d');
-  const PX=-10,PY=470,PW=540,PH=480;                     // where the path picture lies
+  const PX=-110,PY=470,PW=740,PH=480;                     // where the path picture lies
   const rnd=(i)=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
   const arch=()=>{const w=D.r-D.l;c.beginPath();if(shop)c.rect(D.l,D.t,w,D.b-D.t);else{c.moveTo(D.l,D.b+1);c.lineTo(D.l,D.t+w*.62);c.bezierCurveTo(D.l,D.t+w*.22,D.l+w*.22,D.t+w*.03,D.l+w/2,D.t);c.bezierCurveTo(D.r-w*.22,D.t+w*.03,D.r,D.t+w*.22,D.r,D.t+w*.62);c.lineTo(D.r,D.b+1);c.closePath()}};
   let t0=performance.now(),foot=-1,opened=false,shut=false;
