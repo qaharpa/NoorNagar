@@ -57,7 +57,7 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-
 /* The orange of sunrise and sunset. "late" lies over the night sky, for the last light after sunset. */
 .late{visibility:hidden}.dark .late{visibility:visible}
 .glow{position:absolute;inset:0;opacity:var(--low,0);background:radial-gradient(ellipse 75% 60% at var(--x,50%) var(--gy,300px),#ff8a3ad9,#ff9a5a00 75%),linear-gradient(#6a4fc000,#b06ac45c calc(var(--gy,300px)*.45),#ff9a6acc calc(var(--gy,300px)*.95))}
-.bow{position:absolute;left:50%;top:120px;width:max(900px,86vw);translate:-50% 0;opacity:.5;filter:blur(6px)}
+.bow{position:absolute;left:50%;top:120px;width:max(900px,86vw);translate:-50% 0;filter:blur(6px)}
 .land{position:absolute;inset:var(--gy,300px) 0 0;background:url(img/hw.webp) 50% 0/cover}
 @media(max-width:940px){.land{background-image:url(img/ht.webp)}}
 .cloud{position:absolute;width:230px;left:0;animation:drift 70s linear infinite}
@@ -77,6 +77,8 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .lanterns img:nth-child(even){animation-delay:-1.6s}
 .greet{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:2px;margin:4px 12px -8px}
 #hero{flex:none;width:104px;aspect-ratio:600/930;background:var(--p) 0 0/300% 100%;animation:wave 1.3s steps(1) infinite;filter:drop-shadow(0 8px 5px #0b3d0b59)}
+#hero{position:relative}#hero::before{content:"";position:absolute;z-index:-1;left:16%;right:16%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#0b3d0b8c,#0b3d0b00)}.greet{isolation:isolate}
+@media(max-width:940px){.greet .hello{align-self:flex-start}}
 @keyframes wave{0%{background-position:0 0}25%{background-position:50% 0}50%{background-position:100% 0}75%{background-position:50% 0}}
 .hello{position:relative;font-weight:800;font-size:19px;line-height:1.25;background:#fff;border-radius:22px;padding:10px 18px;max-width:230px;margin-bottom:46px;box-shadow:0 6px 12px #0b2a5533}
 .hello::before{content:"";position:absolute;top:58%;inset-inline-start:-13px;border:9px solid #0000;border-inline-end-color:#fff;border-inline-start-width:0}
@@ -113,7 +115,8 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .dark .land{background-image:none}.dark .land::after{opacity:1}
 @media(max-width:940px){.land::after{background-image:url(img/n-ht.webp)}}
 @media(max-width:640px){#moon{width:70px;height:70px;margin:-35px 0 0 -35px}#moon::before{inset:-170%}}
-.bow{transition:opacity 2.5s}.dark .bow{opacity:0}
+/* Only after rain, when the sun is out again. */
+.bow{transition:opacity 2.5s;opacity:0}.rainbow:not(.dark) .bow{opacity:.5}
 .cloud{transition:opacity 2.5s}.dark .cloud{opacity:.4;filter:brightness(.5) saturate(1.5)}
 #mist{position:absolute;inset:calc(var(--gy,300px) + 10px) -30% auto;height:130px;opacity:0;transition:opacity 2.5s;background:radial-gradient(closest-side,#c3d3ff52,#0000) 0 0/46% 100% repeat-x;animation:mist 60s linear infinite}
 @keyframes mist{to{background-position:46vw 0}}
@@ -667,7 +670,7 @@ $('flies').innerHTML=Array.from({length:24},()=>{const f=(a,b)=>(a+Math.random()
 /** On phones the grass begins behind the waving child's knees, and on wide screens behind the houses. */
 const place=()=>{
   const f=$('street').firstChild, H=$('town').offsetHeight;if(!f||!H)return;const h=$('hero');
-  const y=innerWidth>940?f.offsetTop+$('street').offsetTop+f.offsetHeight*.3:(h.offsetTop+h.parentNode.offsetTop+h.offsetHeight*.88-H*.095)/.905;
+  const y=innerWidth>940?f.offsetTop+$('street').offsetTop+f.offsetHeight*.3:(h.offsetTop+h.parentNode.offsetTop+h.offsetHeight*.40-H*.095)/.905;
   $('town').style.setProperty('--gy',Math.max(120,Math.round(y))+'px');orbit();
 };
 addEventListener('resize',place);$('street').addEventListener('load',place,true);document.fonts?.ready.then(place);addEventListener('load',place);
