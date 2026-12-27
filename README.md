@@ -23,6 +23,6 @@ This game must stay free and without ads, because some of the parts below may no
 - **English voice** (`voice-en.json`): Kokoro, Apache 2.0.
 - **Urdu voice** (`voice-ur.json`): Kokoro, Apache 2.0.
 - **Moon** (`img/fullmoon.webp`): map by Ruslan Kabatsayev for Stellarium, from NASA LROC data, CC BY-SA 4.0. Changed: projected to a disc and brightened. Shared under the same licence.
-- **Stars** (`img/milky.webp`): NASA star map, through CesiumJS (Apache 2.0). Changed: cropped, turned and brightened.
+- **Owl** (`audio/a-owl*.mp3`): Benboncan, https://freesound.org/s/64544/, CC BY 3.0. Changed: cut, filtered, a little echo added.
 - **Fonts**: Baloo Bhaijaan 2, SIL Open Font License, loaded from Google Fonts.
 - **"Twinkle, Twinkle, Little Star"**: Jane Taylor, 1806. The other rhymes were written for Noor Nagar.
