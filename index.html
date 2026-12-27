@@ -1065,8 +1065,12 @@ async function pray(p){
   const show=(i,al=1,clear=true)=>{if(!img)return;if(clear)c.clearRect(0,0,465,420);c.globalAlpha=al;c.drawImage(img,i%8*fw,Math.floor(i/8)*fh,fw,fh,0,0,465,420);c.globalAlpha=1};show(0);
   const wait=(ms)=>new Promise((r)=>setTimeout(r,ms));await wait(1200);
   // the adhan, in a real person's voice
-  let heard=false;if(sound){const a=new Audio(`audio/${p==='fajr'?'adhan-fajr':'adhan'}.mp3`);praying.a=a;a.volume=.9;heard=await new Promise((ok)=>{a.onended=()=>ok(true);a.onerror=()=>ok(false);a.play().catch(()=>ok(false));const w=setInterval(()=>{a.volume=sound&&!document.hidden?.9:0;if(!praying){clearInterval(w);a.pause();ok(true)}},300);a.addEventListener('ended',()=>clearInterval(w))})}
-  if(!heard)await wait(7000);
+  // the child only stands and listens; the prayer never starts before the adhan has ended
+  let heard=false;if(sound){const a=new Audio(`audio/${p==='fajr'?'adhan-fajr':'adhan'}.mp3`);praying.a=a;a.volume=.9;
+    heard=await new Promise((ok)=>{let stuck=0;const w=setInterval(()=>{a.volume=sound&&!document.hidden?.9:0;
+        if(a.paused&&!a.ended&&!document.hidden){stuck++;a.play().catch(()=>{});if(stuck>60)end(false)}else if(!a.paused)stuck=0},300), // a phone call can stop the sound: carry on from there
+      end=(v)=>{clearInterval(w);a.pause();ok(v)};a.onended=()=>end(true);a.onerror=()=>end(false);a.play().catch((e)=>{if(e.name!=='AbortError')end(false)})})}
+  await wait(heard?4000:7000);
   for(const [i,ms] of salahSteps(RAKAHS[which])){const jump=cv.dataset.i!==undefined&&!nextTo(+cv.dataset.i,i);if(jump&&!STILL)for(let k=1;k<=5;k++){show(+cv.dataset.i);show(i,k/5,false);await wait(35)}show(i);cv.dataset.i=i;await wait(ms)}
   box.querySelector('b').textContent=t('accept');const s=box.querySelector('small');if(s)s.remove();await wait(3200);
   removeEventListener('resize',place_);box.classList.add('go');R.classList.remove('salah');await wait(700);box.remove();praying=null;wakeLife();
