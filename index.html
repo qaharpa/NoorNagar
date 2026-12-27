@@ -116,7 +116,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 #play.night #heaven{--gy:78vh}
 #play.night #heaven::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:url(img/n-blur.webp) 50% 100%/cover;-webkit-mask:linear-gradient(#0000,#000 60%);mask:linear-gradient(#0000,#000 60%);opacity:.8}
 .land::after{content:"";position:absolute;inset:0;background:url(img/n-hw.webp) 50% 0/cover;opacity:0;transition:opacity 2.5s}
-.dark .land{background-image:none}.dark .land::after{opacity:1}
+.dark .land{background-image:none}.dark .land::after{opacity:1}#sway{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .7s}
 @media(max-width:940px){.land::after{background-image:url(img/n-ht.webp)}}
 @media(max-width:640px){#moon{width:70px;height:70px;margin:-35px 0 0 -35px}#moon::before{inset:-170%}}
 /* Only after rain, when the sun is out again. */
@@ -182,7 +182,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
     <div id="heaven"><div id="milky"></div><canvas id="twinkle"></canvas><div id="moon"><canvas width="300" height="300"></canvas></div></div>
     <div class="glow late"></div>
     <div id="veil2"></div><div id="deck"><i></i><i></i></div><svg id="bolt"></svg><div id="clouds"></div><canvas id="far"></canvas><div id="flash"></div>
-    <div class="land"></div><canvas id="puddle"></canvas><div id="owl"></div><div id="herd"></div><div id="fog"></div><div id="mist"></div><div id="flies"></div>
+    <div class="land"><canvas id="sway"></canvas></div><canvas id="puddle"></canvas><div id="owl"></div><div id="herd"></div><div id="fog"></div><div id="mist"></div><div id="flies"></div>
   </div>
   <header>
     <h1 id="name">Noor Nagar</h1>
@@ -1176,11 +1176,51 @@ async function nextSurprise(){
 }
 function live(now){
   living=requestAnimationFrame(live);if(now-lifeAt<15)return;const dt=Math.min(.05,(now-(lifeAt||now))/1000);lifeAt=now;
-  if(!awake()){if(!gone){gone=1;for(const a of acts)a.end?.();acts=[];sizeUp(farC);sizeUp(nearC);sizeUp(wetC);nextAct=now+4e3}if($('town').hidden||document.hidden){cancelAnimationFrame(living);living=0}return}gone=0;
+  if(!awake()){if(!gone){gone=1;for(const a of acts)a.end?.();acts=[];sizeUp(farC);sizeUp(nearC);sizeUp(wetC);nextAct=now+4e3}if($('town').hidden||document.hidden){cancelAnimationFrame(living);living=0}return}gone=0;blow(now);
   if(!acts.length&&!choosing&&!moving&&nextAct===Infinity)nextAct=now+rnd_(9e3,20e3);if(now>nextAct)nextSurprise();
   const far=acts.some((a)=>a.far)||farC.used, near=acts.some((a)=>a.near)||smokeP.length||seeds.length||smoky()||nearC.used, F=far?sizeUp(farC):null, N=near?sizeUp(nearC):null;farC.used=acts.some((a)=>a.far);nearC.used=!!(acts.some((a)=>a.near)||smokeP.length);
   if(N)smoke(now,dt,N);if(N)for(const q of seeds){q.t+=dt;if(q.t<0)continue;if(q.y<q.g){q.vy+=260*dt;q.x+=q.vx*dt;q.y=Math.min(q.g,q.y+q.vy*dt)}N.fillStyle='#d9a83a';N.beginPath();N.ellipse(q.x,q.y,1.9,1.2,.4,0,7);N.fill()}seeds=seeds.filter((q)=>q.t<14);owlLook(now);if(wetK>0||wetGround())puddles(now,dt,sizeUp(wetC));else if(wetC.used){sizeUp(wetC)}wetC.used=wetK>0;for(const a of acts)a.step(now,dt,a.near?N:a.far?F:null);for(const a of acts)if(a.done)a.end?.();acts=acts.filter((a)=>!a.done);
 }
+let blow=()=>{};
+/** Trees in the wind. The garden picture is drawn again on a canvas, and a small map says how far each dot may move: nothing at the foot of a tree, most at its top. */
+{const c=$('sway');let gl=null, prog=null, U={}, tex={}, busy=false, shown='', last=0, frame=0, lost=false, T=0, W_=0;
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D a,m;uniform vec2 S,F;uniform float t,w,d;
+void main(){
+  vec2 q=vec2((v.x-.5)*S.x+.5*F.x,v.y*S.y);            // the place in the picture, in its own dots
+  vec4 k=texture2D(m,q/F);float h=k.r*1.6*190.,ph=k.g*18.85,l=k.b;
+  // gusts travel across the garden
+  float x=q.x*d*.0021,g=.52+.30*sin(t*.55-x)+.18*sin(t*1.27-x*2.3+1.7);
+  float s=.62*g+.34*g*sin(t*(1.9+.5*sin(ph))+ph)+.13*sin(t*3.7+ph*2.1);
+  vec2 o=vec2(d*h*s*w*.105,abs(h*s*w*.012));
+  // each bunch of leaves trembles by itself
+  float f=l*w*(.5+.9*g)*2.6;
+  o+=f*vec2(sin(t*8.3+q.y*.19+q.x*.07+ph)+.5*sin(t*13.1+q.x*.33),.7*sin(t*9.7+q.x*.23+ph)+.4*sin(t*12.3+q.y*.31));
+  vec4 r=texture2D(a,(q-o)/F);
+  // bent grass shines a little as the gust goes over it
+  float sh=sin(q.x*d*.012-t*2.3+sin(q.y*.021+t*.4)*1.6)*sin(q.y*.034+q.x*.006-t*.7);r.rgb*=1.+.055*w*g*sh*(1.-l)*step(.02,q.y/F.y-.05);
+  r.rgb*=1.-.05*l*w*sin(t*8.3+q.y*.19+q.x*.07+ph);
+  gl_FragColor=r;}`;
+function start(){
+  gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!gl){lost=true;return}
+  const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog)}catch(e){console.warn(e);lost=true;return}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const i=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,2,gl.FLOAT,false,0,0);
+  for(const n of ['a','m','S','F','t','w','d'])U[n]=gl.getUniformLocation(prog,n);gl.uniform1i(U.a,0);gl.uniform1i(U.m,1);
+}
+c.addEventListener('webglcontextlost',(e)=>{e.preventDefault();lost=true;c.style.opacity=0});c.addEventListener('webglcontextrestored',()=>{lost=false;gl=null;tex={};shown=''});
+const load=async(unit,n)=>{const im=await fetchPic(n);if(!gl||lost)throw 0;gl.activeTexture(gl.TEXTURE0+unit);const x=tex[unit]??=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,unit===0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
+/** How hard it blows, 0 to 1.2. A light breeze still moves the leaves a little. */
+const force=()=>wx.wind<5?0:Math.min(1.2,.10+(wx.wind-5)/34);
+blow=(now)=>{
+  if(lost||now-last<30)return;const f=force(), k=WIDE()?'hw':'ht', want=(wx.lying?(dark?'sn-':'sl-'):dark?'n-':'')+k;
+  if(!f){if(shown){c.style.opacity=0;shown=''}return}
+  if(!gl){start();if(lost)return}
+  if(shown!==want){c.style.opacity=0;if(!busy){busy=true;setTimeout(async()=>{try{await load(0,want);await load(1,'sw-'+k);shown=want;W_=f}catch{}busy=false},shown?700:0)}if(!shown)return}
+  const b=c.parentNode, W=b.clientWidth, H=b.clientHeight, D=Math.min(W<641?1.6:1.25,devicePixelRatio||1), w=Math.round(W*D), h=Math.round(H*D);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  T+=Math.min(.06,(now-last)/1000);last=now;W_+=(f-W_)*.02;const P=FLOWERS[k], s=Math.max(W/P.w,H/P.h);
+  gl.viewport(0,0,w,h);gl.uniform2f(U.S,W/s,H/s);gl.uniform2f(U.F,P.w,P.h);gl.uniform1f(U.t,T);gl.uniform1f(U.w,W_);gl.uniform1f(U.d,SOUTH?1:-1);gl.drawArrays(gl.TRIANGLES,0,3);if(shown===want)c.style.opacity=1;
+}}
 let owlT=0,owlF=0;const OWL={hw:[.822,.318,.030],ht:[.705,.185,.052]};
 function owlLook(now){
   const o=$('owl'), on=dark&&!wx.storm&&wx.rain<.5&&!wx.fog;if(o.classList.contains('on')!==on)o.classList.toggle('on',on);if(!on)return;
@@ -1285,14 +1325,14 @@ const WHENS={morning:(d)=>rising(d)&&sunHeight(d)>8&&sunHeight(d)<16,noon:(d)=>M
 const byDay=()=>{TEST.mine=0;if(dark||TEST.time==='sunset'){TEST.time='noon';clockTo(WHENS.noon)}}, byNight=()=>{TEST.mine=0;TEST.time='night';clockTo(WHENS.night)||clockTo((d)=>sunHeight(d)<-2)};
 const setSky=(k)=>{TEST.wx=skyOf(k);wx=TEST.wx;worn='';dress()};
 const clearActs=()=>{for(const a of acts)a.end?.();acts=[];nextAct=performance.now()+6e4};
-const WATCH={sheep:'The sheep walks in and calls. Then it pulls up grass and chews it.',goat:'The goat walks in and calls. Then it pulls up grass and chews it.',cow:'The cow walks in and moos. Then it pulls up grass and chews it.',camel:'The camel walks in and calls. Then it pulls up grass and chews it.',hen:'The hen walks in, clucks, and pecks at the ground.',butterflies:'Butterflies fly in and land on the flowers. Tap one.',bees:'Bees visit the flowers.',flock:'Many birds fly, each in its own way. After a few seconds some land in the treetops, and some pull worms from the grass.',dove:'A dove lands on the grass or a roof. Tap it.',leaves:'The wind blows leaves past.',kite:'Children stand on the grass and fly their kites. Tap a kite to make it loop.',balloon:'A hot-air balloon with a family in it crosses the sky slowly. They wave.',star:'A shooting star. Watch the sky now, it is quick.',balloons:'Eid balloons float up.',yawn:'The child yawns at night.',feed:'A hen walks in from the right, and the child bends down to feed it. Give it about half a minute.'};
+const WATCH={sheep:'The sheep walks in and calls. Then it pulls up grass and chews it.',goat:'The goat walks in and calls. Then it pulls up grass and chews it.',cow:'The cow walks in and moos. Then it pulls up grass and chews it.',camel:'The camel walks in and calls. Then it pulls up grass and chews it.',hen:'The hen walks in, clucks, and pecks at the ground.',butterflies:'Butterflies fly in and land on the flowers. Tap one.',bees:'Bees visit the flowers.',flock:'Many birds fly, each in its own way. After a few seconds some land in the treetops, and some pull worms from the grass.',dove:'A dove lands on the grass or a roof. Tap it.',leaves:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',kite:'Children stand on the grass and fly their kites. Tap a kite to make it loop.',balloon:'A hot-air balloon with a family in it crosses the sky slowly. They wave.',star:'A shooting star. Watch the sky now, it is quick.',balloons:'Eid balloons float up.',yawn:'The child yawns at night.',feed:'A hen walks in from the right, and the child bends down to feed it. Give it about half a minute.'};
 async function show1(k){
   if(STILL){testNote='This phone has Reduce Motion switched on, so animals and surprises stay hidden. Turn it off in the phone’s Accessibility settings.';return testBar()}
   const m=MENU.find((x)=>x[0]===k), night=k==='star'||k==='yawn';clearActs();
   if(k==='balloons'){TEST.feast='eid'}if(!m[2]()||k==='kite'||k==='leaves'){setSky(k==='leaves'?'windy':'sunny');if(k==='kite')wx.wind=16;night?byNight():byDay();$('fest').dataset.k='';garland()}
   testNote=WATCH[k];testBar();choosing=true;let a=null;for(let i=0;i<40&&moving;i++)await new Promise((q)=>setTimeout(q,150));for(let i=0;i<4&&!a;i++){try{a=await m[3]()}catch{}if(k==='yawn')break}choosing=false;if(a&&!acts.includes(a))acts.push(a);nextAct=Infinity;wakeLife();
 }
-const SKYSAY={sunny:'Sunshine and a clear blue sky.',cloudy:'Clouds.',grey:'A grey sky.',drizzle:'Light rain, with an umbrella.',rain:'Heavy rain, with an umbrella and puddles.',storm:'A thunderstorm. Lightning now, and thunder a few seconds later.',fog:'Fog.',snow:'Snow on the grass, trees and roofs.',after:'The rain has stopped: a rainbow and puddles. Rainbows show only when the sun is low enough.',windy:'A windy day, with leaves blowing.',coldday:'A cold day: jackets, and smoke from the chimney.',coldrain:'Cold and wet: jacket and umbrella.'};
+const SKYSAY={sunny:'Sunshine and a clear blue sky.',cloudy:'Clouds.',grey:'A grey sky.',drizzle:'Light rain, with an umbrella.',rain:'Heavy rain, with an umbrella and puddles.',storm:'A thunderstorm. Lightning now, and thunder a few seconds later.',fog:'Fog.',snow:'Snow on the grass, trees and roofs.',after:'The rain has stopped: a rainbow and puddles. Rainbows show only when the sun is low enough.',windy:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',coldday:'A cold day: jackets, and smoke from the chimney.',coldrain:'Cold and wet: jacket and umbrella.'};
 async function testPray(k,adhan){
   const p=k==='jumuah'?'dhuhr':k, T=prayerTimes(new Date());cancelAnimationFrame(trip);trip=0;clearActs();if(T){skew=T[p]-Date.now();was=sunHeight()<-1.5;peek=sunHeight(skyTime())<-1.5;sunset()}
   testNote=`${{fajr:'Fajr: 2',dhuhr:'Dhuhr: 4',asr:'Asr: 4',maghrib:'Maghrib: 3',isha:'Isha: 4',jumuah:isGirl()?'Friday, girl prays Dhuhr: 4':'Jumu’ah: 2'}[k]} rakats${adhan?', after the adhan':''}.`;await pray(p,{test:true,jum:k==='jumuah',quiet:!adhan});testNote='';testBar();
