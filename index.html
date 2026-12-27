@@ -844,7 +844,7 @@ async function animal(k,opt={}){
   const A=HERD[k], img=await fetchPic('an-'+k).catch(()=>null);if(!img||!awake())return null;
   const cv=document.createElement('canvas');cv.className='beast';const d=Math.min(2,devicePixelRatio||1), W=$('town').clientWidth, gy=groundY(), H=$('town').clientHeight, size=childH()*A.h*(innerWidth>940?1:.86);
   // far away is smaller: the ground runs from the top of the grass to the bottom of the screen
-  const wide=innerWidth>940, lane=opt.y??(wide?pick([rnd_(.44,.54),rnd_(.74,.90)]):rnd_(.10,.92)), y=gy+(H-gy)*lane, s=(wide?.62+.50*lane:.72+.34*lane), h=size*s;
+  const wide=innerWidth>940, lane=opt.y??(wide?rnd_(.72,.90):rnd_(.42,.93)), y=gy+(H-gy)*lane, s=(wide?.62+.50*lane:.72+.34*lane), h=size*s;
   // in the picture, the animal is 'tall' of the 283 lines high
   const tall={sheep:203,goat:203,cow:182,camel:206,hen:203,pigeon:165}[k], z=h/tall, w=CW_*z, hh=CH_*z;
   cv.width=Math.round(w*d);cv.height=Math.round(hh*d);cv.style.cssText=`width:${w}px;height:${hh}px;z-index:${Math.round(lane*100)}`;herd.append(cv);
@@ -982,7 +982,7 @@ async function feedHen(){
   const a=await animal('hen',{dir:-1,x:wide?Math.min($('town').clientWidth+40,x+420):$('town').clientWidth+40,y:(y-gy)/(H-gy),stops:[x],stay:6500,onstop:()=>{moment('f',5600);seeds.push(...Array.from({length:14},()=>({x:h.left+h.width*.80,y:h.bottom-h.height*.26,vx:rnd_(8,46),vy:rnd_(-30,10),g:h.bottom+rnd_(-2,8),t:-rnd_(.6,2.6)})))}});return a;
 }
 let seeds=[];
-const SOON=['sheep','goat','cow','camel','hen','flock','dove','feed','yawn','prayer'];
+const SOON=['yawn','feed'];
 async function nextSurprise(){
   const can=MENU.filter(([n,,ok])=>!lastActs.includes(n)&&!SOON.includes(n)&&ok());if(!can.length){nextAct=performance.now()+15e3;return}
   let r=Math.random()*can.reduce((s,m)=>s+m[1],0), m=can[0];for(const q of can){r-=q[1];if(r<=0){m=q;break}}
@@ -1261,7 +1261,7 @@ function confetti(){
 function party(){
   if($('party'))return;mine.set('party'+level,1);
   const p=document.createElement('div');p.id='party';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','pw');
-  p.innerHTML=`<canvas></canvas><div class="glad"><div class="glow">${PAINT.slice(0,6).map((c)=>lantern(true,c)).join('')}</div><h2 id="pw">${t('win')}</h2><p>${t('party')}</p><div class="pals" aria-hidden="true"><i style="--p:url(${pic('wave-boy')})"></i><i style="--p:url(${pic('wave-girl')})"></i></div><button class="go"><span>${t('keepOn')}</span></button></div>`;
+  p.innerHTML=`<canvas></canvas><div class="glad"><div class="glow">${PAINT.slice(0,6).map((c)=>lantern(true,c)).join('')}</div><h2 id="pw">${t('win')}</h2><p>${t('party')}</p><div class="pals" aria-hidden="true"><i style="--p:url(${pic('wave-boy-n-'+new Date().getDay())})"></i><i style="--p:url(${pic('wave-girl-n-'+new Date().getDay())})"></i></div><button class="go"><span>${t('keepOn')}</span></button></div>`;
   document.body.append(p);const c=p.querySelector('canvas'), x=c.getContext('2d'), r=run;let W=0,H=0,D=1,on=true,last=0,next=0,count=0;const up=[],bits=[];
   const size=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D};size();addEventListener('resize',size);
   const end=()=>{if(!on)return;on=false;removeEventListener('resize',size);removeEventListener('keydown',key);p.classList.add('bye');setTimeout(()=>p.remove(),450);hush();if(r===run)say(t('hello'))}, key=(e)=>e.key==='Escape'&&end();
@@ -1832,7 +1832,7 @@ function dua(r){
   list();loadTapes().then(()=>{if(TAPED.every((d)=>tapes.has(key(d))))st.querySelector('[data-setup]')?.remove()});
 }
 { // Phones allow no sound before the first touch, so the game begins with one.
-  const p=page(`<div class="start"><span class="logo">${t('name')}</span><div class="pals" aria-hidden="true"><i style="--p:url(${pic('wave-boy')})"></i><i style="--p:url(${pic('wave-girl')})"></i></div><button class="go" id="start"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd60a"/><path d="M15 11.5q0-2.500 2.300-1.300l12.200 8q2 1.800 0 3.600l-12.200 8q-2.300 1.200-2.300-1.300z" fill="#7a2ff2"/></svg><span>${t('enter')}</span></button></div>`);
+  const p=page(`<div class="start"><span class="logo">${t('name')}</span><div class="pals" aria-hidden="true"><i style="--p:url(${pic('wave-boy-n-'+new Date().getDay())})"></i><i style="--p:url(${pic('wave-girl-n-'+new Date().getDay())})"></i></div><button class="go" id="start"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd60a"/><path d="M15 11.5q0-2.500 2.300-1.300l12.200 8q2 1.800 0 3.600l-12.200 8q-2.300 1.200-2.300-1.300z" fill="#7a2ff2"/></svg><span>${t('enter')}</span></button></div>`);
   loadClips(lang);const hi=()=>say(t('startSay'));
   // Some browsers allow sound at once. Others wait for a touch, so touching anywhere but the button says it too.
   try{const x=audio();setTimeout(()=>{if(x.state==='running'&&$('start'))hi()},500)}catch{}
