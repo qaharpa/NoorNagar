@@ -149,7 +149,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .salah .greet{visibility:hidden}.street,.ground{transition:filter 1.2s}.salah .street{filter:brightness(.80) saturate(.72);pointer-events:none}.salah .sign{opacity:.75}.salah .ground,.salah header .tools>:not(#mute){opacity:.4;pointer-events:none}@media(min-width:941px){#salah p{left:84%;bottom:52%;translate:0 0}[dir=rtl] #salah p{left:auto;right:84%}}.salah #lanterns{filter:drop-shadow(0 0 14px #ffd76a) brightness(1.35)}
 .dark .unlit img{filter:brightness(.46) saturate(.8)!important}.dark .unlit::before{opacity:0}
 @media(max-width:940px){#fest{top:0!important;z-index:0}#town>header{position:relative;z-index:1}}
-#owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp) calc(var(--f,0)*50%) 0/300% 100%;filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
+#owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp) calc(var(--f,0)*33.333%) 0/400% 100%;-webkit-mask:linear-gradient(#000 74%,#0000 81%);mask:linear-gradient(#000 74%,#0000 81%);filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
 #fest{position:absolute;left:0;right:0;top:calc(var(--gy,300px)*.60);z-index:1;pointer-events:none}#fest svg{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px #0003)}#fest i{position:absolute;background:url(img/orn.webp) calc(var(--i)*20%) 0/600% auto no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}.dark #fest i{filter:brightness(.85) drop-shadow(0 0 7px #ffd76a90)}
 @media(max-width:940px){#fest{z-index:0}:root:is([data-fest=eid],[data-fest=ramadan]) #town>header{margin-top:30px}}
 #hero .mo{position:absolute;inset:0;width:100%;height:100%}#hero.busy::after{opacity:0}
@@ -678,7 +678,7 @@ async function askSky(){
   if(TEST.wx)wx=TEST.wx;dress();
 }
 /** Winter by the calendar, away from the tropics, or simply a cold day anywhere. Never on a hot one. */
-const cold=()=>{const m=new Date().getMonth(), w=SOUTH?m>=5&&m<=7:m===11||m<=1, T=wx.temp;return T!==null&&T<13||w&&Math.abs(HERE[0])>18&&(T===null||T<22)};
+const cold=()=>{const m=new Date().getMonth(), w=SOUTH?m>=5&&m<=7:m===11||m<=1, T=wx.temp;return T!==null&&T<13||T!==null&&T<22&&wx.rain>=.9||w&&Math.abs(HERE[0])>18&&(T===null||T<22)};
 const outfit=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
 const DRESSED={};
 /** The picture of a house. On special days it wears lights and bunting, put together once and kept. */
@@ -1050,9 +1050,9 @@ async function flock(){
 /** Birds that come down: some rest in the top of a tree, some hop on the grass and pull up worms. */
 /** Draws a bird at its own distance: the trees that stand nearer to us than the bird cover it. */
 const hideBox=document.createElement('canvas');
-function behind(c,G,x,y,R,Ty,draw){
+function behind(c,G,x,y,R,Ty,draw,still){
   if(!G?.on)return draw(c);const d=Math.min(2,devicePixelRatio||1), n=Math.ceil(2*R*d), o=hideBox.getContext('2d');if(hideBox.width<n||hideBox.height<n)hideBox.width=hideBox.height=n;
-  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;o.clearRect(0,0,hideBox.width,hideBox.height);o.setTransform(d,0,0,d,-(x-R)*d,-(y-R)*d);draw(o);o.globalAlpha=1;o.globalCompositeOperation='destination-out';o.translate(0,Ty);G.piece(o,x,y-Ty,R);c.drawImage(hideBox,0,0,n,n,x-R,y-R,n/d,n/d);
+  o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;o.clearRect(0,0,n,n);o.setTransform(d,0,0,d,-(x-R)*d,-(y-R)*d);draw(o);o.globalAlpha=1;o.globalCompositeOperation='destination-out';o.translate(0,Ty);if(still)G.cover(o);else G.piece(o,x,y-Ty,R);c.drawImage(hideBox,0,0,n,n,x-R,y-R,n/d,n/d);
 }
 async function landing(){
   const [fly,sit,FT]=await Promise.all([fetchPic('birds'),fetchPic('an-pigeon'),frontTrees()]).catch(()=>[]);if(!sit)return null;
@@ -1116,7 +1116,7 @@ async function kite(){
     if(!ok)continue;let kx=0;for(let k=0;k<30;k++){kx=Math.max(26,Math.min(W-26,ok.x+wind*rnd_(.05,.22)*W));if(!L.some((q)=>Math.abs(q.kx-kx)<(small?70:150)))break}
     L.push({...ok,im:pics[i],kx,ky:rnd_(top,Math.max(top+20,T.top+gy*(small?.86:.62))),S:(small?15:25)*rnd_(.85,1.15),col:COL[i],p:rnd_(0,20),at:i*rnd_(.6,1.6),look:i%3,f:0,n:0})}
   if(!L.length)return null;L.sort((a,b)=>a.y-b.y);
-  return {near:1,done:false,hit:(X,Y)=>L.some((b)=>Math.hypot(X-b.X,Y-b.Y)<40||Math.abs(X-b.x)<b.hw&&Y<b.y&&Y>b.y-b.h),tap(X,Y){for(const b of L)if(Math.hypot(X-b.X,Y-b.Y)<40||Math.abs(X-b.x)<b.hw&&Y<b.y&&Y>b.y-b.h)b.loop=performance.now()},step(now,dt,c){
+  return {near:1,done:false,hit:(X,Y)=>L.some((b)=>Math.hypot(X-b.X,Y-b.Y)<40||Math.abs(X-b.x)<b.hw&&Y<b.y&&Y>b.y-b.h),tap(X,Y){for(const b of L)if(Math.hypot(X-b.X,Y-b.Y)<40||Math.abs(X-b.x)<b.hw&&Y<b.y&&Y>b.y-b.h)b.loop=performance.now()},step(now,dt,c0){
       let on=0;for(const b of L){const t=(now-t0)/1000-b.at;if(t<0){on++;continue}if(t>life+2)continue;on++;const seen=Math.min(1,t/1.1,(life+2-t)/1.1);
         // the arm gives small tugs, now and then
         if(now>b.n){b.f=pick([0,1,1,2]);b.n=now+rnd_(160,b.f===1?1500:420)}
@@ -1124,6 +1124,8 @@ async function kite(){
         const s=t+b.p, up=Math.min(1,Math.max(0,(t-.9)/5)), off=Math.max(0,Math.min(1,(t-(life-4))/4)), e=up*up*(3-2*up)*(1-off*off*(3-2*off)), lp=b.loop?Math.min(1,(now-b.loop)/1300):1, R=b.S*2.2;
         let X=HX+(b.kx-HX)*(.25+.75*e)+(Math.sin(s*.42)*30+Math.sin(s*1.1)*11)*e, Y=HY-14+(b.ky-HY+14)*e+(Math.sin(s*.9)*13+Math.cos(s*2.3)*4)*e;if(lp<1){const q=lp*6.283;X+=Math.sin(q)*R;Y+=(1-Math.cos(q))*R*.8}
         b.X=X;b.Y=Y;const a=(.32*Math.sin(s*.8)+.12*Math.sin(s*2.7)-.12*side)+(lp<1?lp*6.283:0), S=b.S, col=b.col;
+        const l_=Math.min(X-b.S*4-34,b.x-b.hw*1.4), r_=Math.max(X+b.S*4+34,b.x+b.hw*1.4), t_=Math.min(Y-b.S*2,b.y-b.h*1.1), b_=Math.max(b.y+12,Y+b.S*6);b.G??=FT.at(b.y-T.top);
+        behind(c0,b.G,(l_+r_)/2,(t_+b_)/2,Math.max(r_-l_,b_-t_)/2,T.top,(c)=>{
         c.save();c.globalAlpha=seen;
         // the child
         c.fillStyle='#0a240866';c.beginPath();c.ellipse(b.x,b.y-1,b.hw*.95,b.h*.045,0,0,7);c.fill();
@@ -1135,12 +1137,33 @@ async function kite(){
         for(let i=3;i<18;i+=4){const p=Q[i];c.fillStyle=i%8===3?col[1]:col[0];for(const m of[-1,1]){c.beginPath();c.moveTo(...p);c.lineTo(p[0]+m*5,p[1]-3);c.lineTo(p[0]+m*5,p[1]+3);c.fill()}}
         // the kite
         c.translate(X,Y);c.rotate(a);const w=S*.8*(1+.05*Math.sin(s*6)), M=-S*.15;[[0,-S,w,M],[w,M,0,S*1.3],[0,S*1.3,-w,M],[-w,M,0,-S]].forEach(([p,q,r,v],i)=>{for(const f of[col[b.look===0?i%2:b.look===1?(i<2?0:1):(i===0||i===3?0:1)],`rgba(0,0,20,${[.02,.16,.24,.08][i]})`]){c.fillStyle=f;c.beginPath();c.moveTo(0,M);c.lineTo(p,q);c.lineTo(r,v);c.fill()}});
-        c.strokeStyle='#5a3a1c';c.lineWidth=1.1;c.beginPath();c.moveTo(0,-S);c.lineTo(0,S*1.3);c.moveTo(-w,M);c.quadraticCurveTo(0,-S*.34,w,M);c.stroke();c.restore()}
+        c.strokeStyle='#5a3a1c';c.lineWidth=1.1;c.beginPath();c.moveTo(0,-S);c.lineTo(0,S*1.3);c.moveTo(-w,M);c.quadraticCurveTo(0,-S*.34,w,M);c.stroke();c.restore()},1)}
       if(!on)this.done=true}};
 }
+/** The roar of the balloon's burner: soft, low noise that swells and dies away. */
+function roar(len){
+  if(!sound||!ac||ac.state!=='running'||$('town').hidden||document.hidden||talking)return;
+  const n=Math.floor(ac.sampleRate*len), b=ac.createBuffer(1,n,ac.sampleRate), q=b.getChannelData(0);let v=0;for(let i=0;i<n;i++){const u=i/n;v=v*.93+(Math.random()*2-1)*.30;q[i]=v*Math.min(1,u*9)*Math.min(1,(1-u)*5)*(.85+.15*Math.sin(i*.0021))}
+  const o=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();o.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=.16;o.connect(f).connect(g).connect(ac.destination);o.start();
+}
 async function hotAir(){
-  const img=await fetchPic('hotair').catch(()=>null);if(!img)return null;const dir=wx.wind>4?pick([-1,1]):1, t0=performance.now(), W=innerWidth, h=groundY()*(W<641?.50:.60), iw=img.width/3, w=h*iw/img.height, y0=groundY()*(W<641?rnd_(.42,.50):rnd_(.36,.44)), v=Math.max(13,(W+w*2)/75);let bump=0;
-  return {far:1,done:false,hit(X,Y){return Math.abs(X-this.x)<w/2&&Math.abs(Y-this.y)<h/2},tap(){bump=1},step(now,dt,c){const t=(now-t0)/1000;this.x=(dir>0?-w:W+w)+dir*v*t;this.y=y0+Math.sin(t*.16)*14-bump*20*Math.sin(Math.min(1,1-bump)*3.14);bump=Math.max(0,bump-dt*.4);c.save();c.translate(this.x,this.y);c.rotate(Math.sin(t*.5)*.018);const wv=[0,1,2,1][Math.floor(t*4)%4];c.drawImage(img,(t%7<4.2?wv:0)*iw,0,iw,img.height,-w/2,-h/2,w,h);c.restore();if(dir>0?this.x>W+w:this.x<-w)this.done=true}};
+  const img=await fetchPic('hotair').catch(()=>null);if(!img)return null;const dir=wx.wind>4?pick([-1,1]):1, t0=performance.now(), W=innerWidth, h=groundY()*(W<641?.50:.60), iw=img.width/3, w=h*iw/img.height, y0=groundY()*(W<641?rnd_(.42,.50):rnd_(.36,.44)), v=Math.max(13,(W+w*2)/75);let bump=0, burn=0, on=false, next=1.2, off=0, vy=0;
+  // The flame shines through the cloth: the balloon's own shape, filled with firelight that is brightest near the opening
+  const glow=document.createElement('canvas');glow.width=iw;glow.height=img.height;{const x=glow.getContext('2d');x.drawImage(img,0,0,iw,img.height,0,0,iw,img.height);x.globalCompositeOperation='source-in';const g=x.createRadialGradient(174,300,8,174,235,205);g.addColorStop(0,'rgba(255,214,120,1)');g.addColorStop(.25,'rgba(255,164,62,.85)');g.addColorStop(.6,'rgba(255,120,40,.42)');g.addColorStop(1,'rgba(255,110,40,0)');x.fillStyle=g;x.fillRect(0,0,iw,336);x.clearRect(0,336,iw,img.height-336)}
+  const tongue=(c,T,ht,wd,seed,cols)=>{ // one tongue of fire, from the burner upwards
+    const N=9, L=[], R=[];for(let i=0;i<=N;i++){const u=i/N, k=wd*Math.sin(Math.min(1,u*2.6+.22)*1.57)*Math.pow(1-u,.72), m=(Math.sin(T*19-u*7+seed)*2.4+Math.sin(T*31-u*12+seed*2)*1.5)*u;L.push([174+m-k,348-u*ht]);R.push([174+m+k,348-u*ht])}
+    const P=[...L,...R.reverse()], g=c.createLinearGradient(0,348,0,348-ht);cols.forEach(([a,q])=>g.addColorStop(a,q));c.fillStyle=g;c.beginPath();P.forEach((p,i)=>{const n=P[(i+1)%P.length];if(!i)c.moveTo((p[0]+n[0])/2,(p[1]+n[1])/2);else c.quadraticCurveTo(p[0],p[1],(p[0]+n[0])/2,(p[1]+n[1])/2)});c.closePath();c.fill()};
+  return {far:1,done:false,hit(X,Y){return Math.abs(X-this.x)<w/2&&Math.abs(Y-this.y)<h/2},tap(){bump=1;if(!on)next=0},step(now,dt,c){const t=(now-t0)/1000;
+    // the burner: a burst of fire, then a rest. The hot air lifts the balloon, and in between it sinks slowly.
+    if(t>next||!next){on=!on;const len=on?rnd_(1.7,2.5):rnd_(3.6,6);next=t+len;if(on)roar(len+.4)}
+    burn+=((on?1:0)-burn)*Math.min(1,dt*(on?9:5));vy+=((on?-13:4.5)-vy)*Math.min(1,dt*.7);off=Math.max(-34,Math.min(22,off+vy*dt));
+    this.x=(dir>0?-w:W+w)+dir*v*t;this.y=y0+off+Math.sin(t*.16)*8-bump*20*Math.sin(Math.min(1,1-bump)*3.14);bump=Math.max(0,bump-dt*.4);c.save();c.translate(this.x,this.y);c.rotate(Math.sin(t*.5)*.018);const wv=[0,1,2,1][Math.floor(t*4)%4], k=h/img.height;c.drawImage(img,(t%7<4.2?wv:0)*iw,0,iw,img.height,-w/2,-h/2,w,h);
+    c.translate(-w/2,-h/2);c.scale(k,k);
+    if(burn>.02){const f=burn*(.86+.14*Math.sin(t*23)*Math.sin(t*37+1));c.globalCompositeOperation='lighter';c.globalAlpha=f*(dark?.80:.42);c.drawImage(glow,0,0);c.globalCompositeOperation='source-over';
+      c.globalAlpha=Math.min(1,burn*1.3);tongue(c,t,96*f,15,0,[[0,'rgba(70,130,255,.85)'],[.12,'rgba(255,170,50,.95)'],[.45,'rgba(255,120,24,.80)'],[1,'rgba(255,70,10,0)']]);tongue(c,t,70*f,9.5,2,[[0,'rgba(120,180,255,.9)'],[.12,'rgba(255,226,120,1)'],[.6,'rgba(255,190,60,.85)'],[1,'rgba(255,150,40,0)']]);tongue(c,t,44*f,5,4,[[0,'rgba(210,230,255,.95)'],[.2,'rgba(255,252,225,1)'],[1,'rgba(255,240,170,0)']]);
+      // its light on the people and the ropes
+      c.globalCompositeOperation='lighter';c.globalAlpha=f*(dark?.5:.22);const g=c.createRadialGradient(174,350,2,174,372,62);g.addColorStop(0,'rgba(255,181,74,1)');g.addColorStop(.5,'rgba(255,160,60,.45)');g.addColorStop(1,'rgba(255,140,40,0)');c.fillStyle=g;c.fillRect(104,300,140,146)}
+    c.restore();if(dir>0?this.x>W+w:this.x<-w)this.done=true}};
 }
 function leaves(){
   const t0=performance.now(), dir=SOUTH?1:-1, n=innerWidth<641?16:30, L=Array.from({length:n},()=>({x:rnd_(-.3,1)*innerWidth*dir+(dir<0?innerWidth:0),y:rnd_(.2,.95)*innerHeight,z:rnd_(.5,1.1),t:rnd_(0,9),r:rnd_(0,6),c:pick(['#6f9a2c','#8fae33','#b98a25','#a9661f','#4f8a2c'])}));
@@ -1250,11 +1273,11 @@ blow=(now)=>{
   T+=Math.min(.06,(now-last)/1000);last=now;W_+=(f-W_)*.02;const P=FLOWERS[k], s=Math.max(W/P.w,H/P.h);
   gl.viewport(0,0,w,h);gl.uniform2f(U.S,W/s,H/s);gl.uniform2f(U.F,P.w,P.h);gl.uniform1f(U.t,T);gl.uniform1f(U.w,W_);gl.uniform1f(U.d,SOUTH?1:-1);gl.drawArrays(gl.TRIANGLES,0,3);if(shown===want)c.style.opacity=1;
 }}
-let owlT=0,owlF=0;const OWL={hw:[.822,.318,.030],ht:[.705,.185,.052]};
+let owlT=0,owlF=0;const OWL={hw:[.831,.271,.024],ht:[.701,.142,.040]};        // the top of its tree, and how wide the owl's picture is
 function owlLook(now){
   const o=$('owl'), on=dark&&!wx.storm&&wx.rain<.5&&!wx.fog;if(o.classList.contains('on')!==on)o.classList.toggle('on',on);if(!on)return;
-  if(now>owlT){owlF=owlF?0:Math.random()<.7?1:2;owlT=now+(owlF===1?160:owlF===2?rnd_(1800,3600):rnd_(2200,5200));o.style.setProperty('--f',owlF)}
-  if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=WIDE()?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[WIDE()?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*160/130}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*1.1}px`}
+  if(now>owlT){owlF=owlF?0:Math.random()<.6?1:Math.random()<.5?2:3;owlT=now+(owlF===1?160:owlF>1?rnd_(1800,3600):rnd_(2200,5200));o.style.setProperty('--f',owlF)}
+  if(o.dataset.w!==innerWidth+'x'+groundY()){o.dataset.w=innerWidth+'x'+groundY();const F=WIDE()?FLOWERS.hw:FLOWERS.ht,[x,y,z]=OWL[WIDE()?'hw':'ht'],W=$('town').clientWidth,h=$('town').clientHeight-groundY(),k=Math.max(W/F.w,h/F.h),s=z*F.w*k;o.style.cssText+=`;width:${s}px;height:${s*4/3}px;left:${W/2+(x-.5)*F.w*k-s/2}px;top:${groundY()+y*F.h*k-s*4/3*.765}px`}
 }
 const wakeLife=()=>{if(!living&&!STILL)living=requestAnimationFrame(live)};
 $('town').addEventListener('click',(e)=>{if(e.target.closest('button,a,summary,#hero'))return;const a=[...acts].reverse().find((a)=>a.hit?.(e.clientX,e.clientY));if(a)a.tap(e.clientX,e.clientY)});
@@ -1342,7 +1365,7 @@ function testBar(){
   b.innerHTML=(praying?(adhanEnd?B('skip','Skip the adhan'):'')+B('stop','Stop'):testSound?B('hush','Stop the adhan'):B('menu','Testing menu'))+(testNote?`<span role="status">${testNote}</span>`:'');
 }
 $('tbar').onclick=(e)=>{const k=e.target.closest('button')?.dataset.b;if(k==='menu')openTest();if(k==='skip'){TEST.cut='skip';adhanEnd?.(true);setTimeout(testBar,50)}if(k==='stop'){TEST.cut='stop';testNote='';adhanEnd?.(false);testBar()}if(k==='hush')adhanEnd?.(false)};
-const SKIES={sunny:[0,3,24,0,8],cloudy:[3,72,20,0,12],grey:[3,100,18,0,14],drizzle:[61,90,19,0,10],rain:[65,100,18,0,18],storm:[95,100,21,0,22],fog:[45,100,14,0,3],snow:[73,95,-2,.05,8],after:[2,40,20,0,8,1],windy:[2,35,20,0,34],coldday:[1,20,8,0,7],coldrain:[63,95,7,0,14]};
+const SKIES={sunny:[0,3,24,0,8],cloudy:[3,72,20,0,12],grey:[3,100,18,0,14],drizzle:[61,90,19,0,10],rain:[65,100,18,0,18],storm:[95,100,21,0,22],fog:[45,100,14,0,3],snow:[73,95,-2,.05,8],after:[2,40,20,0,8,1],windy:[2,35,20,0,34],coldday:[1,20,8,0,7],coldrain:[63,95,7,0,14],coldnight:[1,20,5,0,7]};
 const skyOf=(k)=>{const [c,cl,T,sn,w,past]=SKIES[k];return readSky({current:{weather_code:c,cloud_cover:cl,wind_speed_10m:w,apparent_temperature:T,snow_depth:sn},hourly:{precipitation:[past??0,past??0,0,0]}})};
 /** Moves the town's clock to the next moment when 'ok' is true. */
 function clockTo(ok){
@@ -1354,14 +1377,14 @@ const WHENS={morning:(d)=>rising(d)&&sunHeight(d)>8&&sunHeight(d)<16,noon:(d)=>M
 const byDay=()=>{TEST.mine=0;if(dark||TEST.time==='sunset'){TEST.time='noon';clockTo(WHENS.noon)}}, byNight=()=>{TEST.mine=0;TEST.time='night';clockTo(WHENS.night)||clockTo((d)=>sunHeight(d)<-2)};
 const setSky=(k)=>{TEST.wx=skyOf(k);wx=TEST.wx;worn='';dress()};
 const clearActs=()=>{for(const a of acts)a.end?.();acts=[];nextAct=performance.now()+6e4};
-const WATCH={sheep:'The sheep walks in and calls. Then it pulls up grass and chews it.',goat:'The goat walks in and calls. Then it pulls up grass and chews it.',cow:'The cow walks in and moos. Then it pulls up grass and chews it.',camel:'The camel walks in and calls. Then it pulls up grass and chews it.',hen:'The hen walks in, clucks, and pecks at the ground.',butterflies:'Butterflies fly in and land on the flowers. Tap one.',bees:'Bees visit the flowers.',flock:'Many birds fly, each in its own way. After a few seconds some land in the treetops, and some pull worms from the grass.',dove:'A dove lands on the grass or a roof. Tap it.',leaves:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',kite:'Children stand on the grass and fly their kites. Tap a kite to make it loop.',balloon:'A hot-air balloon with a family in it crosses the sky slowly. They wave.',star:'A shooting star. Watch the sky now, it is quick.',balloons:'Eid balloons float up.',yawn:'The child yawns at night.',feed:'A hen walks in from the right, and the child bends down to feed it. Give it about half a minute.'};
+const WATCH={sheep:'The sheep walks in and calls. Then it pulls up grass and chews it.',goat:'The goat walks in and calls. Then it pulls up grass and chews it.',cow:'The cow walks in and moos. Then it pulls up grass and chews it.',camel:'The camel walks in and calls. Then it pulls up grass and chews it.',hen:'The hen walks in, clucks, and pecks at the ground.',butterflies:'Butterflies fly in and land on the flowers. Tap one.',bees:'Bees visit the flowers.',flock:'Many birds fly, each in its own way. After a few seconds some land in the treetops, and some pull worms from the grass.',dove:'A dove lands on the grass or a roof. Tap it.',leaves:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',kite:'Children stand on the grass and fly their kites. Tap a kite to make it loop.',balloon:'A hot-air balloon with a family in it crosses the sky slowly. Every few seconds the burner shoots a flame up into it, and it rises a little. Tap it for another flame.',star:'A shooting star. Watch the sky now, it is quick.',balloons:'Eid balloons float up.',yawn:'The child yawns at night.',feed:'A hen walks in from the right, and the child bends down to feed it. Give it about half a minute.'};
 async function show1(k){
   if(STILL){testNote='This phone has Reduce Motion switched on, so animals and surprises stay hidden. Turn it off in the phone’s Accessibility settings.';return testBar()}
   const m=MENU.find((x)=>x[0]===k), night=k==='star'||k==='yawn';clearActs();
   if(k==='balloons'){TEST.feast='eid';TEST.adha=false}if(!m[2]()||k==='kite'||k==='leaves'){setSky(k==='leaves'?'windy':'sunny');if(k==='kite')wx.wind=16;night?byNight():byDay();$('fest').dataset.k='';garland()}
   testNote=WATCH[k];testBar();choosing=true;let a=null;for(let i=0;i<40&&moving;i++)await new Promise((q)=>setTimeout(q,150));for(let i=0;i<4&&!a;i++){try{a=await m[3]()}catch{}if(k==='yawn')break}choosing=false;if(a&&!acts.includes(a))acts.push(a);nextAct=Infinity;wakeLife();
 }
-const SKYSAY={sunny:'Sunshine and a clear blue sky.',cloudy:'Clouds.',grey:'A grey sky.',drizzle:'Light rain, with an umbrella.',rain:'Heavy rain, with an umbrella and puddles.',storm:'A thunderstorm. Lightning now, and thunder a few seconds later.',fog:'Fog.',snow:'Snow on the grass, trees and roofs.',after:'The rain has stopped: a rainbow and puddles. Rainbows show only when the sun is low enough.',windy:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',coldday:'A cold day: jackets, and smoke from the chimney.',coldrain:'Cold and wet: jacket and umbrella.'};
+const SKYSAY={sunny:'Sunshine and a clear blue sky.',cloudy:'Clouds.',grey:'A grey sky.',drizzle:'Light rain, with an umbrella.',rain:'Heavy rain: umbrella, jacket, hat and gloves, and puddles. On a warm day the real app shows only the umbrella.',storm:'A thunderstorm. Lightning now, and thunder a few seconds later.',fog:'Fog.',snow:'Snow on the grass, trees and roofs.',after:'The rain has stopped: a rainbow and puddles. Rainbows show only when the sun is low enough.',windy:'A windy day: the trees bend, their leaves rustle, and loose leaves fly past.',coldday:'A cold day: jacket, woolly hat and gloves, and smoke from the chimney.',coldnight:'A cold night: jacket, woolly hat and gloves.',coldrain:'Cold and wet: jacket, hat, gloves and umbrella.'};
 async function testPray(k,adhan){
   const p=k==='jumuah'?'dhuhr':k, T=prayerTimes(new Date());cancelAnimationFrame(trip);trip=0;clearActs();if(T){skew=T[p]-Date.now();was=sunHeight()<-1.5;peek=sunHeight(skyTime())<-1.5;sunset()}
   testNote=`${{fajr:'Fajr: 2',dhuhr:'Dhuhr: 4',asr:'Asr: 4',maghrib:'Maghrib: 3',isha:'Isha: 4',jumuah:isGirl()?'Friday, girl prays Dhuhr: 4':'Jumu’ah: 2'}[k]} rakats${adhan?', after the adhan':''}.`;await pray(p,{test:true,jum:k==='jumuah',quiet:!adhan});testNote='';testBar();
@@ -1370,7 +1393,7 @@ const GROUPS=[
  ['Adhan and prayer',[['say:adhan','Hear the adhan'],['say:adhan-fajr-try','Hear the Fajr adhan (on trial)'],...['fajr','dhuhr','asr','maghrib','isha','jumuah'].map((k)=>['full:'+k,'Adhan, then '+PN[k][0]]),...['fajr','dhuhr','asr','maghrib','isha','jumuah'].map((k)=>['pray:'+k,PN[k][0]+' prayer only'])]],
  ['Animals',[['show:sheep','Sheep'],['show:goat','Goat'],['show:cow','Cow'],['show:camel','Camel'],['show:hen','Hen'],['show:feed','Feed the hen'],['show:dove','Dove'],['show:flock','Many birds'],['show:butterflies','Butterflies'],['show:bees','Bees'],['owl','Owl']],'If the sound is on, you can tap an animal to hear it again.'],
  ['Surprises',[['show:kite','Children flying kites'],['show:balloon','Hot-air balloon'],['show:leaves','Blowing leaves'],['show:star','Shooting star'],['show:yawn','Child yawns'],['party','All lanterns lit']]],
- ['Weather',[['sky:sunny','Sunny'],['sky:cloudy','Cloudy'],['sky:grey','Grey'],['sky:drizzle','Light rain'],['sky:rain','Heavy rain'],['sky:storm','Thunderstorm'],['sky:after','Rainbow'],['sky:fog','Fog'],['sky:snow','Snow'],['sky:windy','Windy'],['sky:coldday','Cold day'],['sky:coldrain','Cold rain']],'After choosing the weather, tap a house to walk through it.'],
+ ['Weather',[['sky:sunny','Sunny'],['sky:cloudy','Cloudy'],['sky:grey','Grey'],['sky:drizzle','Light rain'],['sky:rain','Heavy rain'],['sky:storm','Thunderstorm'],['sky:after','Rainbow'],['sky:fog','Fog'],['sky:snow','Snow'],['sky:windy','Windy'],['sky:coldday','Cold day'],['sky:coldnight','Cold night'],['sky:coldrain','Cold rain']],'After choosing the weather, tap a house to walk through it.'],
  ['Time of day',[['time:morning','Morning'],['time:noon','Midday'],['time:sunset','Sunset'],['time:night','Night']]],
  ['Moon',[['moon:.09','Crescent'],['moon:.25','Half moon'],['moon:.5','Full moon']]],
  ['Special days',[['feast:ramadan','Ramadan'],['feast:eid','Eid al-Fitr'],['feast:adha','Eid al-Adha'],['show:balloons','Eid balloons'],['feast:jumuah','Friday'],['feast:','Ordinary day']]],
@@ -1388,8 +1411,8 @@ $('tsheet').onclick=async(e)=>{
   if(a==='hide'){testNormal();store.set('tst',false)}
   if(a==='normal')testNormal();
   if(a==='show')return show1(v);
-  if(a==='owl'){setSky('sunny');clearActs();byNight();testNote='The owl sits in a tree near the top. It blinks and turns its head.'}
-  if(a==='sky'){TEST.sky=v;clearActs();setSky(v);if(v==='after'){TEST.time='morning';clockTo((d)=>rising(d)&&sunHeight(d)>14&&sunHeight(d)<24)}else if(v==='sunny'||dark&&!TEST.mine)byDay();testNote=SKYSAY[v];if(v==='windy')show1('leaves');if(v==='storm'&&!STILL)setTimeout(()=>{if(wx.storm&&!$('town').hidden)lightning(groundY())},700)}
+  if(a==='owl'){setSky('sunny');clearActs();byNight();testNote='The owl sits on top of a tree on the right. It blinks and turns its head.'}
+  if(a==='sky'){TEST.sky=v;clearActs();setSky(v);if(v==='after'){TEST.time='morning';clockTo((d)=>rising(d)&&sunHeight(d)>14&&sunHeight(d)<24)}else if(v==='coldnight')byNight();else if(v==='sunny'||dark&&!TEST.mine)byDay();testNote=SKYSAY[v];if(v==='windy')show1('leaves');if(v==='storm'&&!STILL)setTimeout(()=>{if(wx.storm&&!$('town').hidden)lightning(groundY())},700)}
   if(a==='time'){TEST.time=v;TEST.mine=1;clearActs();if(!clockTo(WHENS[v]))(v==='night'?byNight():clockTo((d)=>Math.abs(H_(d)-12)<.1),TEST.mine=1);testNote=v==='night'?'Night. The windows light up one by one.':''}
   if(a==='moon'){TEST.moon=v;moonPaint(+v);setSky('sunny');TEST.time='night';clockTo((d)=>sunHeight(d)<-9&&moonAt(d).alt>20)||byNight();testNote='The real moon’s place in the sky, with the shape you chose.'}
   if(a==='feast'){TEST.feast=v==='adha'?'eid':v||null;TEST.adha=v==='adha';worn='';$('fest').dataset.k='';garland();dress();testNote=v?'The houses wear lights and bunting. Go into the games: the questions, good deeds, letters, cards and shopping match the day.'+(v==='jumuah'?' The boy wears a cap, unless it is cold or wet.':''):''}
