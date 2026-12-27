@@ -129,12 +129,13 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .house img{filter:brightness(calc(1 - .13*var(--grey,0))) saturate(calc(1 - .10*var(--grey,0)))}
 #fog{position:absolute;inset:0;opacity:var(--fog,0);transition:opacity 2.5s;background:linear-gradient(#dfe6eb00,#dfe6ebd9 calc(var(--gy,300px)*.75),#e3e9eddd calc(var(--gy,300px) + 60px),#e3e9ed80 calc(var(--gy,300px) + 330px),#e3e9ed40)}
 .dark #fog{filter:brightness(.42) saturate(1.6)}
-.wetOn #flies,.white #flies{display:none}
+.wetOn #flies,.white #flies{display:none!important}.white:not(.dark) .ground{color:#1d3a28;text-shadow:0 1px 3px #fff,0 0 2px #fff}
 .storm #veil2{background:linear-gradient(#3c4858,#5c6a7a calc(var(--gy,300px)*.7),#87929c calc(var(--gy,300px) + 20px))}.dark.storm #veil2{background:linear-gradient(#0a0f1d,#141c31 calc(var(--gy,300px)*.7),#222b44 calc(var(--gy,300px) + 20px))}
 .storm .land{filter:brightness(.68) saturate(.72)}.storm .house img{filter:brightness(.8) saturate(.86)}
 #bolt{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #cfdcff) drop-shadow(0 0 16px #a9bfff)}
 .greet:has(.umb){margin-top:46px}@media(max-width:640px){.greet:has(.umb){margin-inline-start:30px}.greet:has(.umb) .hello{font-size:15px;padding:7px 11px}}
 #trip{filter:brightness(calc(1 - .20*var(--grey,0))) saturate(calc(1 - .22*var(--grey,0)))}.storm #trip{filter:brightness(.70) saturate(.75)}
+.white .land{background-image:url(img/sl-hw.webp)}.white.dark .land{background-image:none}.white .land::after{background-image:url(img/sn-hw.webp)}@media(max-width:940px){.white .land{background-image:url(img/sl-ht.webp)}.white .land::after{background-image:url(img/sn-ht.webp)}}@media(orientation:landscape) and (max-height:520px){.white .land{background-image:url(img/sl-hw.webp)!important}.white .land::after{background-image:url(img/sn-hw.webp)!important}}
 #far,#near,#puddle{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#near{z-index:3}.trek #near,.trek #far,.trek #herd{opacity:0}
 #herd{position:absolute;inset:0;overflow:hidden;filter:brightness(calc(1 - .20*var(--grey,0))) saturate(calc(1 - .18*var(--grey,0)))}.beast{position:absolute;left:0;top:0;will-change:transform;background:radial-gradient(closest-side,#0a240880,#0a240800) 50% 91.5%/72% 9% no-repeat}.dark #herd{filter:brightness(.42) saturate(.8)}
 #salah{position:absolute;z-index:3;animation:come .9s ease both}#salah.go{opacity:0;transition:opacity .6s}@keyframes come{from{opacity:0}}#salah canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 4px #0b3d0b40)}.dark #salah canvas,.dark .mat{filter:brightness(.8)}
@@ -669,7 +670,7 @@ let worn='';
 function dress(){
   const R=document.documentElement, st=$('town').style, grey=Math.max(0,Math.min(1,(wx.cloud-.45)/.5))*(wx.rain||wx.snow?1:.72), sun=sunAt(skyTime()).alt;
   R.style.setProperty('--grey',grey.toFixed(2));st.setProperty('--grey',grey.toFixed(2));st.setProperty('--cb',(1-(wx.storm?.56:.36)*grey*(wx.rain?1:.6)).toFixed(2));st.setProperty('--cs',(1-.75*grey).toFixed(2));st.setProperty('--fog',wx.fog);st.setProperty('--white',wx.lying?1:0);
-  R.classList.toggle('storm',wx.storm);R.classList.toggle('rainbow',wx.after&&wx.cloud<.8&&sun>1&&sun<50);R.classList.toggle('wetOn',!STILL&&(wx.rain>0||wx.snow>0));
+  R.classList.toggle('storm',wx.storm);if(R.classList.contains('white')!==!!wx.lying){R.classList.toggle('white',!!wx.lying);document.querySelectorAll('.house').forEach((b)=>{b.querySelector('img').src=pic((dark?'n-':'h-')+b.dataset.g+snowed())})}R.classList.toggle('rainbow',wx.after&&wx.cloud<.8&&sun>1&&sun<50);R.classList.toggle('wetOn',!STILL&&(wx.rain>0||wx.snow>0));
   const n=wx.cloud<.08?0:wx.cloud<.3?2:wx.cloud<.55?4:wx.cloud<.8?8:13;
   if($('clouds').children.length!==n){
     const Q=(i)=>{const x=Math.sin(i*91.7+3)*43758.5;return x-Math.floor(x)}, gy=parseFloat(st.getPropertyValue('--gy'))||300;
@@ -739,7 +740,7 @@ function moveHome(where){home=where;store.set('home',where);HERE=home??PLACES[zo
 function setDark(next){
   if(next===dark)return;dark=next;
   document.documentElement.classList.toggle('dark',dark);
-  document.querySelectorAll('.house').forEach((b,i)=>{const go=()=>{b.querySelector('img').src=pic((dark?'n-':'h-')+b.dataset.g);b.classList.toggle('unlit',false)};b.classList.toggle('unlit',dark&&!STILL&&!trip);if(STILL||trip||!dark)go();else setTimeout(go,300+(i*37%6)*650+Math.random()*300)});
+  document.querySelectorAll('.house').forEach((b,i)=>{const go=()=>{b.querySelector('img').src=pic((dark?'n-':'h-')+b.dataset.g+snowed());b.classList.toggle('unlit',false)};b.classList.toggle('unlit',dark&&!STILL&&!trip);if(STILL||trip||!dark)go();else setTimeout(go,300+(i*37%6)*650+Math.random()*300)});
   dayNightButton();rouse();
 }
 function sunset(){
@@ -1087,7 +1088,7 @@ function town(speakUp=true){
   const here=[...SETS[level],...NIGHT], won=(k)=>!!stars[k+(NIGHT.includes(k)?0:level)], lit=here.map(won);
   $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
   $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
-  $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${pic((dark?'n-':'h-')+k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
+  $('street').innerHTML=here.map((k)=>`<button class="house" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${pic((dark?'n-':'h-')+k+snowed())}" alt="">${won(k)?`<img class="won" src="${pic('lan'+here.indexOf(k))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
   dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');warm();
   const full=lit.every(Boolean);$('lanterns').classList.toggle('full',full);
   if(full&&!mine.get('party'+level,0)){const r=run;setTimeout(()=>{if(r===run&&!$('town').hidden)party()},speakUp===false?5200:900)}
@@ -1110,7 +1111,8 @@ const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onloa
 const noises={}, NOISES=['step0','step1','step2','step3','door-open','door-close'];
 const noise=(n)=>noises[n]??=fetch(`audio/${n}.mp3`).then((x)=>x.ok?x.arrayBuffer():Promise.reject()).then((b)=>new Promise((ok,no)=>audio().decodeAudioData(b,ok,no))).catch(()=>{delete noises[n]});
 async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;o.connect(g).connect(x.destination);o.start()}catch{}}
-const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h,'path-'+h,`r-${h}-${k}`,`o-${h}-${k}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
+const snowed=()=>wx.lying?'s':'';
+const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h+snowed(),'path-'+h+snowed(),`r-${h}-${k}${snowed()}`,`o-${h}-${k}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
 /** Fetches the walking pictures quietly, once the town has settled. */
 function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
 const been={};
@@ -1176,7 +1178,7 @@ async function visit(b){
     // sky
     const gr=+($('town').style.getPropertyValue('--grey')||0), top=-V.y/V.s-5, left=-V.x/V.s-5, wide=vw/V.s+10, high=vh/V.s+10, sky=c.createLinearGradient(0,Math.min(-60,60-high*.45),0,60);
     if(night){sky.addColorStop(0,'#0b1238');sky.addColorStop(1,'#2c3c86')}else{sky.addColorStop(0,'#1f8ff0');sky.addColorStop(.6,'#6cc6fb');sky.addColorStop(1,'#d5f1ff')}
-    c.fillStyle=sky;c.fillRect(left,top,wide,high);if(gr){c.globalAlpha=gr*(night?.8:1);c.fillStyle=night?'#1b2540':'#93a2b2';c.fillRect(left,top,wide,high);c.globalAlpha=1}c.fillStyle=night?'#14532d':'#38b52b';c.fillRect(left,230,wide,2000);
+    c.fillStyle=sky;c.fillRect(left,top,wide,high);if(gr){c.globalAlpha=gr*(night?.8:1);c.fillStyle=night?'#1b2540':'#93a2b2';c.fillRect(left,top,wide,high);c.globalAlpha=1}c.fillStyle=wx.lying?(night?'#4a5578':'#cfd8dd'):night?'#14532d':'#38b52b';c.fillRect(left,230,wide,2000);
     if(night){c.fillStyle='#fff';for(let i=0;i<90;i++){c.globalAlpha=.5+.5*Math.abs(Math.sin(t_/900+i));const o=1.1+1.6*rnd(i+7);c.fillRect(-590+1700*rnd(i),40-560*rnd(i+50),o,o)}c.globalAlpha=1;c.drawImage(above,375,-120,92,92*above.height/above.width)}
     else for(const [x,y,w] of [[330,-105,190],[-20,-165,150],[760,-120,210],[-420,-90,220]])c.drawImage(above,x+t_*.004,y,w,w*above.height/above.width);
     if(gr){c.globalAlpha=.42*gr;c.fillStyle=night?'#1b2540':wx.storm?'#4b5867':'#8493a4';c.fillRect(left,top,wide,300-top);c.globalAlpha=1}
@@ -1242,7 +1244,7 @@ function open(k,calm=false){
   $('ask').textContent='';if(!calm)say(w(g.name),lang,true);
   const play={wudu,letters,deeds,memory,surah,quiz,shop,sky,sleep,dua}[k], r=run, sv=GAME_KEYS.includes(k)?mine.get('save-'+k+level,null):null;
   if(calm){
-    $('stage').innerHTML=`<div class="intro"><img src="${pic((dark?'n-':'h-')+k)}" alt=""><b>${w(g.name)}</b></div>`;let went=false;
+    $('stage').innerHTML=`<div class="intro"><img src="${pic((dark?'n-':'h-')+k+snowed())}" alt=""><b>${w(g.name)}</b></div>`;let went=false;
     const go=()=>{if(went||r!==run)return;went=true;$('stage').onclick=null;$('stage').innerHTML='';begin()};
     (async()=>{await nap(1300);if(r!==run||went)return;await Promise.race([say(w(g.name)),nap(6000)]);await nap(900);go()})();return;
   }
