@@ -153,12 +153,9 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 .street.seven{grid-template-columns:repeat(7,minmax(0,1fr));max-width:1400px}
 @media(max-width:940px){.street.seven{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.house.tent{grid-column:1/-1;justify-self:center;width:calc(33.33% + 30px)}}
 .gfield{border-radius:22px;touch-action:none;cursor:pointer;outline:0;background:#1b2a6b}.gfield canvas{width:100%;height:100%;display:block}
-.morn{width:100%;display:grid;gap:12px}.mview{position:relative;height:clamp(170px,30vh,300px);border-radius:22px;overflow:hidden;background:linear-gradient(#2a3a86,#ff9d6e 78%);isolation:isolate;box-shadow:0 10px 22px #0003}
-.mview::before{content:"";position:absolute;inset:0;background:linear-gradient(#2b93ee,#d9f2ff);opacity:calc(var(--u,0)*1.25);transition:opacity 1.6s;z-index:-3}
-.msun{position:absolute;left:18%;top:calc(66% - var(--u,0)*52%);width:52px;height:52px;border-radius:50%;background:radial-gradient(#fffbe0 40%,#ffd45a 62%,#ffb84a00 72%);box-shadow:0 0 50px 18px #ffcf6a88;transition:top 1.6s;z-index:-2}
-.mland{position:absolute;left:0;bottom:0;width:100%;height:52%;object-fit:cover;object-position:50% 12%;z-index:-1;filter:brightness(calc(.62 + var(--u,0)*.42)) saturate(.95);transition:filter 1.6s}
-.mhome,.mmosq{position:absolute;bottom:16%;height:58%;filter:brightness(calc(.7 + var(--u,0)*.35));transition:filter 1.6s}.mhome{left:1%}.mmosq{right:2%;height:70%}
-.mkid{position:absolute;bottom:4%;left:calc(var(--x,.1)*100%);height:44%;aspect-ratio:400/620;background-size:300% 100%;transition:left 1.3s ease-in-out;filter:drop-shadow(0 3px 3px #0005)}
+.morn{width:100%;display:grid;gap:12px}.mview{position:relative;height:clamp(210px,41vh,430px);border-radius:22px;overflow:hidden;background:#cfe6f5;isolation:isolate;box-shadow:0 10px 22px #0003;transition:height .7s ease-in-out}.mview.big{height:clamp(260px,56vh,600px)}.mview canvas{position:absolute;inset:0;width:100%;height:100%}
+.morn .cards{align-content:start}@media(max-width:699px){.morn .cards{min-height:200px!important}}.morn:has(.big) .cards{min-height:0!important}
+.mbub{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0c5c43;border-radius:99px;padding:8px 22px;font-size:clamp(20px,5.4vw,32px);box-shadow:0 6px 16px #0004;border:3px solid #ffb020}.mskip{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;background:#ffffffd9;font-size:22px;display:grid;place-items:center}.mskip[hidden]{display:none}
 .mrow{display:flex;justify-content:center;gap:5px;direction:ltr}.mrow i{width:34px;height:34px;border-radius:50%;background:#fff6;display:grid;place-items:center;font-style:normal;font-size:20px}.mrow i.on{background:#fff;box-shadow:0 0 0 3px #ffb020;animation:in .4s}
 .morn .cards{min-height:150px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.morn .card big{display:block;font-size:38px;line-height:1.15}
 .share{width:100%;max-width:900px;display:grid;gap:16px;justify-items:center}.basket{min-height:104px;min-width:min(100%,420px);max-width:640px;padding:10px 16px 12px;border-radius:20px 20px 34px 34px;background:repeating-linear-gradient(90deg,#c98d4a 0 14px,#b67a3a 14px 28px);box-shadow:inset 0 0 0 5px #8a5722,0 10px 20px #0004;text-align:center}
@@ -575,7 +572,7 @@ const GAMES={
  sleep:{name:['Sleepy House','نیند گھر','بيت النوم'],c:'#4a2fd0',bg:['#1a1060','#1a1060']},
  dua:{name:['Night Duas','رات کی دعائیں','أذكار الليل'],c:'#1a9e43',bg:['#1a1060','#1a1060']},
 };
-const FEST_TXT={"moon":["Find the Moon","چاند ڈھونڈو","ابحث عن الهلال"],"eidday":["Eid Morning","عید کی صبح","صباح العيد"],"share":["Share the Meat","گوشت بانٹو","وزّع اللحم"],"friday":["Off to Jumu’ah","چلو جمعہ پڑھنے","هيا إلى الجمعة"],"m_ask":["Find the new moon!","نیا چاند ڈھونڈو!","ابحث عن الهلال الجديد!"],"m_how":["Move the telescope. Tap when you see it!","دوربین گھماؤ۔ چاند نظر آئے تو دباؤ!","حرّك المنظار، واضغط عندما تراه!"],"m_yes":["We can see the moon! Ramadan Mubarak!","چاند نظر آ گیا! رمضان مبارک!","رأينا الهلال! رمضان مبارك!"],"m_no":["Not there. Look for a thin, curved line.","یہاں نہیں۔ پتلی سی گول لکیر ڈھونڈو۔","ليس هنا. ابحث عن قوس رفيع."],"m_star":["That is a star. Look for a thin, curved line.","یہ ستارہ ہے۔ پتلی سی گول لکیر ڈھونڈو۔","هذه نجمة. ابحث عن قوس رفيع."],"m_low":["Look low, near where the sun went down.","نیچے دیکھو، جہاں سورج ڈوبا تھا۔","انظر قريباً من مكان غروب الشمس."],"e_fajr":["Pray Fajr","فجر کی نماز پڑھنا","صلاة الفجر"],"e_dates":["Eat some dates","کھجوریں کھانا","أكل التمر"],"s_ask":["Share the meat equally!","گوشت برابر برابر بانٹو!","وزّع اللحم بالتساوي!"],"s_fam":["Family","گھر والے","الأهل"],"s_nei":["Neighbours","پڑوسی","الجيران"],"s_poor":["People in need","ضرورت مند لوگ","المحتاجون"],"s_yes":["Fair shares! Everyone is happy.","برابر حصے! سب خوش ہیں۔","حصص متساوية! الجميع سعداء."],"s_no":["Not equal yet. Tap a pile to take one back.","ابھی برابر نہیں۔ واپس لینے کے لیے ڈھیر کو دباؤ۔","ليست متساوية بعد. اضغط على كومة لتستعيد قطعة."],"f_ask":["Collect the good things on the way!","راستے میں اچھی چیزیں جمع کرو!","اجمع الأشياء الحسنة في الطريق!"],"f_how":["Tap left or right to change sides.","ایک طرف جانے کے لیے دائیں یا بائیں دباؤ۔","اضغط يميناً أو يساراً لتغيّر مكانك."],"f_yes":["You reached the mosque in time!","تم وقت پر مسجد پہنچ گئے!","وصلت إلى المسجد في الوقت!"],"f_no":["Not now. First, Jumu’ah!","ابھی نہیں، پہلے جمعہ!","ليس الآن، الجمعة أولاً!"],"bath":["Take a bath","غسل کرنا","الاغتسال"],"clean":["Wear clean clothes","صاف کپڑے پہننا","لبس ثياب نظيفة"],"fitrana":["Give Zakat al-Fitr","فطرانہ دینا","إخراج زكاة الفطر"],"takbir":["Say the takbir","تکبیر کہنا","قول التكبير"],"eidpray":["Go to Eid prayer","عید کی نماز پڑھنا","أداء صلاة العيد"],"khutbah":["Listen to the khutbah","خطبہ سننا","الاستماع إلى الخطبة"],"mubarak":["Say Eid Mubarak","عید مبارک کہنا","قول عيد مبارك"],"kahf":["Read Surah Al-Kahf","سورۃ الکہف پڑھنا","قراءة سورة الكهف"],"salawat":["Send blessings on the Prophet ﷺ","درود شریف پڑھنا","الصلاة على النبي ﷺ"],"early":["Go early to the mosque","مسجد جلدی جانا","التبكير إلى المسجد"],"dua":["Make dua","دعا کرنا","الدعاء"],"teeth":["Brush your teeth","دانت صاف کرنا","تنظيف الأسنان"],"perfume":["Perfume","خوشبو","عطر"]};
+const FEST_TXT={"moon":["Find the Moon","چاند ڈھونڈو","ابحث عن الهلال"],"eidday":["Eid Morning","عید کی صبح","صباح العيد"],"share":["Share the Meat","گوشت بانٹو","وزّع اللحم"],"friday":["Off to Jumu’ah","چلو جمعہ پڑھنے","هيا إلى الجمعة"],"m_ask":["Find the new moon!","نیا چاند ڈھونڈو!","ابحث عن الهلال الجديد!"],"m_how":["Move the telescope. Tap when you see it!","دوربین گھماؤ۔ چاند نظر آئے تو دباؤ!","حرّك المنظار، واضغط عندما تراه!"],"m_yes":["We can see the moon! Ramadan Mubarak!","چاند نظر آ گیا! رمضان مبارک!","رأينا الهلال! رمضان مبارك!"],"m_no":["Not there. Look for a thin, curved line.","یہاں نہیں۔ پتلی سی گول لکیر ڈھونڈو۔","ليس هنا. ابحث عن قوس رفيع."],"m_star":["That is a star. Look for a thin, curved line.","یہ ستارہ ہے۔ پتلی سی گول لکیر ڈھونڈو۔","هذه نجمة. ابحث عن قوس رفيع."],"m_low":["Look low, near where the sun went down.","نیچے دیکھو، جہاں سورج ڈوبا تھا۔","انظر قريباً من مكان غروب الشمس."],"e_fajr":["Pray Fajr","فجر کی نماز پڑھنا","صلاة الفجر"],"e_salah":["The Eid prayer: two rakats","عید کی نماز: دو رکعتیں","صلاة العيد: ركعتان"],"e_dates":["Eat some dates","کھجوریں کھانا","أكل التمر"],"s_ask":["Share the meat equally!","گوشت برابر برابر بانٹو!","وزّع اللحم بالتساوي!"],"s_fam":["Family","گھر والے","الأهل"],"s_nei":["Neighbours","پڑوسی","الجيران"],"s_poor":["People in need","ضرورت مند لوگ","المحتاجون"],"s_yes":["Fair shares! Everyone is happy.","برابر حصے! سب خوش ہیں۔","حصص متساوية! الجميع سعداء."],"s_no":["Not equal yet. Tap a pile to take one back.","ابھی برابر نہیں۔ واپس لینے کے لیے ڈھیر کو دباؤ۔","ليست متساوية بعد. اضغط على كومة لتستعيد قطعة."],"f_ask":["Collect the good things on the way!","راستے میں اچھی چیزیں جمع کرو!","اجمع الأشياء الحسنة في الطريق!"],"f_how":["Tap left or right to change sides.","ایک طرف جانے کے لیے دائیں یا بائیں دباؤ۔","اضغط يميناً أو يساراً لتغيّر مكانك."],"f_yes":["You reached the mosque in time!","تم وقت پر مسجد پہنچ گئے!","وصلت إلى المسجد في الوقت!"],"f_no":["Not now. First, Jumu’ah!","ابھی نہیں، پہلے جمعہ!","ليس الآن، الجمعة أولاً!"],"bath":["Take a bath","غسل کرنا","الاغتسال"],"clean":["Wear clean clothes","صاف کپڑے پہننا","لبس ثياب نظيفة"],"fitrana":["Give Zakat al-Fitr","فطرانہ دینا","إخراج زكاة الفطر"],"takbir":["Say the takbir","تکبیر کہنا","قول التكبير"],"eidpray":["Go to Eid prayer","عید کی نماز پڑھنا","أداء صلاة العيد"],"khutbah":["Listen to the khutbah","خطبہ سننا","الاستماع إلى الخطبة"],"mubarak":["Say Eid Mubarak","عید مبارک کہنا","قول عيد مبارك"],"kahf":["Read Surah Al-Kahf","سورۃ الکہف پڑھنا","قراءة سورة الكهف"],"salawat":["Send blessings on the Prophet ﷺ","درود شریف پڑھنا","الصلاة على النبي ﷺ"],"early":["Go early to the mosque","مسجد جلدی جانا","التبكير إلى المسجد"],"dua":["Make dua","دعا کرنا","الدعاء"],"teeth":["Brush your teeth","دانت صاف کرنا","تنظيف الأسنان"],"perfume":["Perfume","خوشبو","عطر"]};
 // One more game on each special day, in the festival tent
 Object.assign(GAMES,{moon:{name:FEST_TXT.moon,c:'#3a4fd0',bg:['#1b2a6b','#3b4b9c']},eidday:{name:FEST_TXT.eidday,c:'#ff7a1a',bg:['#ff9d5c','#ffd08a']},share:{name:FEST_TXT.share,c:'#c0392b',bg:['#2f9e74','#7ccf8f']},friday:{name:FEST_TXT.friday,c:'#12805a',bg:['#2b93ee','#8fd0fb']}});
 const TENT={ramadan:'moon',fitr:'eidday',adha:'share',jumuah:'friday'}, art=(k)=>Object.values(TENT).includes(k)?'tent':k, EMO='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
@@ -706,7 +703,7 @@ function housePic(k){
   return pic(base);
 }
 const paintHouses=(k)=>{for(const b of document.querySelectorAll('.house'))if(!k||b.dataset.g===k){const i=b.querySelector('img'), u=housePic(b.dataset.g);if(i.getAttribute('src')!==u)i.src=u}};
-const kidPic=(kind)=>{const o=outfit()||(kind==='wave'&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n');return `${kind}-${isGirl()?'girl':'boy'}-${o}-${dressDay()}`}; // a different colour of clothes every day
+const kidPic=(kind)=>{const o=outfit()||((kind==='wave'||kind==='go')&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n');return `${kind}-${isGirl()?'girl':'boy'}-${o}-${dressDay()}`}; // a different colour of clothes every day
 for(const [k,e] of Object.entries({"f_gift":"🎁","f_sweets":"🍬","f_dress":"👗","f_balloon":"🎈","f_sheep":"🐑","f_goat":"🐐","f_camel":"🐪","f_water":"💧","f_soup":"🥣","f_fruit":"🍉","f_soap":"🧼","f_shirt":"👕","f_perfume":"🧴"}))PIC[k]=`<text x="50" y="75" font-size="68" text-anchor="middle">${e}</text>`;
 /** One closed layer of cloud, as when it rains or snows, in place of single clouds. */
 const closed=()=>wx.rain>0||wx.snow>0||wx.storm||wx.cloud>=.8;let DECK=null;
@@ -2017,21 +2014,122 @@ function moon(r,sv){
   const begin=()=>{at=0;live=false;sc.start(round,deal)};begin();requestAnimationFrame(draw);
 }
 
-// Eid al-Fitr: the morning of Eid, one step after another, while the sun comes up and the child comes nearer to the Eid prayer.
+// Eid al-Fitr: the morning of Eid, one step after another. The child walks to the mosque with the others, prays inside with everyone, and hugs a friend three times.
 const EIDDAY=[['🌅','e_fajr',0],['🛁','bath',1],['👕','clean',2],['🌴','e_dates',3],['🌾','fitrana',3],['📣','takbir',4],['🕌','eidpray',5],['👂','khutbah',6],['🤗','mubarak',7]];
+/** The Eid prayer, posture by posture: two rakats, with three more takbirs in each. Only its end when it is not the first round. */
+function eidSteps(whole){const S=[], go=(a,b,ms)=>{const s=a<=b?1:-1;for(let i=a;;i+=s){S.push([i,ms]);if(i===b)break}}, hold=(ms)=>{S[S.length-1]=[S[S.length-1][0],ms]}, down=()=>{go(3,0,80);hold(650)}, up=()=>{go(1,4,80);hold(420)};
+  const rest=()=>{go(15,11,95);go(18,18,150);hold(800);go(19,28,95);hold(1700);go(29,35,95);hold(1000);go(34,29,95);go(28,28,120);hold(1700)};
+  if(whole){go(0,0,900);up();go(5,9,90);hold(1300);go(8,5,80);go(4,4,350);down();up();down();up();go(5,9,90);hold(2600);go(10,16,95);hold(1700);rest();go(27,18,95);go(9,9,150);hold(2600);go(8,5,80);go(4,4,350);down();up();down();up();down();up();down();go(11,16,95);hold(1700);rest()}
+  go(29,35,100);hold(whole?2600:1500);go(36,40,110);hold(1200);go(39,36,110);go(35,35,250);go(41,45,110);hold(1200);go(44,41,110);go(35,35,900);
+  const T=[0];for(const s of S)T.push(T[T.length-1]+s[1]);return {S,T,len:T[T.length-1],at:(ms)=>{if(ms<=0)return [S[0][0],0,1];if(ms>=T[S.length])return [35,0,1];let a=0,b=S.length-1;while(a<b){const m=(a+b+1)>>1;T[m]<=ms?a=m:b=m-1}const n=S[a][0], p=a?S[a-1][0]:n;return [n,p,nextTo(n,p)?1:Math.min(1,(ms-T[a])/170)]}}}
 function eidday(r,sv){
-  const SHOWN=level?[3,4,5]:[2,2,3], N=EIDDAY.length, all=N*3, sc=scoring(r,3,sv,()=>({clean}));let round=+sv?.round||0, at=0, clean=+sv?.clean||0, first=true, busy=true;
-  $('stage').innerHTML=`<div class="morn"><div class="mview"><img class="mland" src="${pic('hw')}" alt=""><i class="msun"></i><img class="mhome" src="${pic('h-deeds')}" alt=""><img class="mmosq" src="${pic('h-dua')}" alt=""><i class="mkid" style="background-image:url(${pic(kidPic('wave'))})"></i></div><div class="mrow">${EIDDAY.map(()=>'<i></i>').join('')}</div><div class="cards"></div></div>`;
-  const v=$('stage').querySelector('.mview'), box=$('stage').querySelector('.cards'), row=[...$('stage').querySelectorAll('.mrow i')], txt=(k)=>FEST_TXT[EIDDAY[k][1]][L()];progress(round/3);
-  const look=()=>{v.style.setProperty('--u',at/N);v.querySelector('.mkid').style.setProperty('--x',at<5?.10+at*.012:.16+(Math.min(at,7)-5+1)/3*.62)};
+  const SHOWN=level?[3,4,5]:[2,2,3], N=EIDDAY.length, all=N*3, sc=scoring(r,3,sv,()=>({clean})), girl=isGirl(), day=dressDay();let round=+sv?.round||0, at=0, clean=+sv?.clean||0, first=true, busy=true;
+  $('stage').innerHTML=`<div class="morn"><div class="mview"><canvas></canvas><b class="mbub" dir="auto" hidden></b><button class="mskip" hidden aria-label="${t('more')}">⏩</button></div><div class="mrow">${EIDDAY.map(()=>'<i></i>').join('')}</div><div class="cards"></div></div>`;
+  const v=$('stage').querySelector('.mview'), cv=v.querySelector('canvas'), bub=v.querySelector('.mbub'), skip=v.querySelector('.mskip'), c=cv.getContext('2d'), box=$('stage').querySelector('.cards'), row=[...$('stage').querySelectorAll('.mrow i')], txt=(k)=>FEST_TXT[EIDDAY[k][1]][L()];progress(round/3);
+  const ease=(u)=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}, lin=(a,b,u)=>a+(b-a)*u, D=DOOR.dua, PACE=520;
+  // ---- the pictures
+  const I={}, need=(n)=>fetchPic(n).then((q)=>{I[n]=q}).catch(()=>{}), go_=(g,d)=>`go-${g?'girl-n':'boy-k'}-${d}`, sa_=(g,d)=>`salah-${g==='m'?'man':g?'girl':'boy'}-n-${d}`, hg_=(g,d)=>`hug-${g==='m'?'man':g?'girl':'boy'}-n-${d}`, d_=(k)=>(day+k)%7, MEN=[1,3,4];
+  const outside=Promise.all(['lawn-h','path-h','r-h-dua','o-h-dua','fx-eid-dua','cloud','go-shade',go_(girl,day),go_(0,d_(2)),go_(1,d_(3)),go_(0,d_(4)),go_(1,d_(5))].map(need));
+  const inside=outside.then(()=>Promise.all(['mosque-in',sa_(girl,day),sa_('m',6),...MEN.map((d)=>sa_('m',d)),sa_(0,d_(3)),...(girl?[sa_(1,d_(2)),sa_(1,d_(4))]:[sa_(0,d_(5))]),hg_(girl,day),...(girl?[hg_(1,d_(3))]:[hg_('m',1),hg_('m',4)])].map(need)));
+  // ---- outside
+  const bend=(y)=>.30*Math.sin((y+1)*.95)*ease((-1.2-y)/2), KID=.76, STOP=-2.25, LEG=2, step_=STRIDE*KID, Y0=STOP-LEG*6*step_;
+  const fwd=(ph)=>{const n=Math.floor(ph),f=(ph-n)*48,i=Math.floor(f);return n+lin(ADV[i],ADV[Math.min(48,i+1)],f-i)};
+  const gait=(ms,turns)=>{const a=240, len=turns*PACE+a, x=Math.max(0,Math.min(len,ms)), q=x<a?x*x/(2*a):x>len-a?(len-a)-(len-x)*(len-x)/(2*a):x-a/2;return q/(len-a)*turns};
+  const INY=D.y+.62, IN_T=Math.round((INY-STOP)/step_*2)/2;
+  let mode='out', T0=0, foot=-1, base=0, legs=0, legAt=0, turned=0, now=performance.now(), sun=0, camP=0, fade=0, fadeTo=0;                    // base: turns walked before this leg
+  const crowd=[];const LOOK=()=>{const g=Math.random()<.42;return pick(g?[go_(1,d_(3)),go_(1,d_(5))]:[go_(0,d_(2)),go_(0,d_(4))])};
+  const come=(y)=>{const s=pick([1,1,.98,.8,.68]), side=Math.random()<.5?-1:1;crowd.push({n:LOOK(),s,x:side*rnd_(.78,1.55),e:rnd_(-.16,.16),y,y0:y,ph:Math.random()*.0,o:rnd_(0,1),v:rnd_(.88,1.05)/(s>.9?1.12:1)})};
+  const fill=()=>{crowd.length=0;for(const y of[-1.9,-3.1,-4.3,-5.6,-7.2])come(y+rnd_(-.3,.3))};
+  const lay=(y)=>{const g=ease((y+2.9)/1.75);return g};
+  let cell=document.createElement('canvas');cell.width=400;cell.height=560;const cc=cell.getContext('2d');
+  const arch=()=>{const w=D.r-D.l;c.beginPath();c.moveTo(D.l,D.b+1);c.lineTo(D.l,D.t+w*.62);c.bezierCurveTo(D.l,D.t+w*.22,D.l+w*.22,D.t+w*.03,D.l+w/2,D.t);c.bezierCurveTo(D.r-w*.22,D.t+w*.03,D.r,D.t+w*.22,D.r,D.t+w*.62);c.lineTo(D.r,D.b+1);c.closePath()};
+  function walkerAt(im,x,y,n,tall,soft){if(!im)return;const zz=.09*ease((y-D.y+.36)/.24), g=spotOn(x,y,zz), z=g.u*tall/6.45*5.2/400, FW=im.width/6, FH=im.height/6, within=y>D.y-.03;
+    c.save();if(within){arch();c.clip()}
+    const e=(within?.5:1), o=g.u*tall*.17, sh=I['go-shade'];c.save();c.translate(g.x,g.y-o*.06);c.scale(1,.36);const f=c.createRadialGradient(0,0,0,0,0,o);f.addColorStop(0,`rgba(8,26,8,${.5*e*soft})`);f.addColorStop(1,'rgba(8,26,8,0)');c.fillStyle=f;c.fillRect(-o,-o,2*o,2*o);c.restore();
+    if(sh&&!within){const q=g.u*tall/6.45*10/300;c.globalAlpha=soft*(1-ease((y-D.y+.55)/.45));c.drawImage(sh,n%6*300,Math.floor(n/6)*150,300,150,g.x-72*q,g.y-115.5*q,300*q,150*q)}
+    c.globalAlpha=soft;c.drawImage(im,n%6*FW,Math.floor(n/6)*FH,FW,FH,g.x-200*z,g.y-(560-45.4)*z,400*z,560*z);c.restore()}
+  function drawOut(W,H,dt){
+    // the child
+    let n,ph=0,mv=false,y,x;const ms=now-legAt;
+    if(mode==='enter'){ph=gait(ms,IN_T);y=lin(STOP,INY,Math.min(1,fwd(ph)/fwd(IN_T)));mv=ph<IN_T-.01}
+    else if(legs){ph=gait(ms,LEG);y=Y0+(base+fwd(ph))*step_;mv=ph<LEG-.01}else y=Y0;
+    if(!legs&&mode==='out')n=24;else n=mv?Math.floor((ph%1)*24)%24:30;
+    if(legs===1&&ms<0)n=24+Math.round(ease((ms+420)/420)*6);
+    x=lin(bend(y),D.x+D.w*.10,ease((y-D.y+1.1)/1.1));
+    if(mv&&ms>=0){const z=Math.floor(ph*2+.35);if(ph>.05&&z!==foot){foot=z;sfx('step'+(z%4),.5,.95+Math.random()*.1)}}
+    camP+=((mode==='enter'?1:Math.min(1,(legs)/6)*.72)-camP)*Math.min(1,dt*1.1);sun+=((mode==='enter'?1:Math.min(1,at/6))-sun)*Math.min(1,dt*.8);
+    const g=spotOn(x,Math.min(y,D.y-.4)), tall_=lin(800,330,camP), s=Math.max(H/tall_,W/1690*.52), hh=H/s, bot=Math.min(935,g.y+lin(48,44,camP)), top=bot-hh, wide=W/s, left=lin(260,g.x*.5+130,.8)-wide/2;
+    c.save();c.scale(s,s);c.translate(-left,-top);
+    const u=ease(sun), mix=(a,b)=>{const p=(h,i)=>parseInt(h.slice(i,i+2),16);return `rgb(${[1,3,5].map((i)=>Math.round(lin(p(a,i),p(b,i),u))).join()})`}, sky=c.createLinearGradient(0,-170,0,250);
+    sky.addColorStop(0,mix('#26327c','#1f8ff0'));sky.addColorStop(.62,mix('#b8658f','#6cc6fb'));sky.addColorStop(1,mix('#ffb27a','#d5f1ff'));c.fillStyle=sky;c.fillRect(left-2,top-2,wide+4,hh+4);
+    {const X=lin(45,-10,u), Y=lin(268,-20,u), q=c.createRadialGradient(X,Y,0,X,Y,150);q.addColorStop(0,'rgba(255,250,225,1)');q.addColorStop(.17,'rgba(255,240,190,1)');q.addColorStop(.22,'rgba(255,214,130,.55)');q.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=q;c.fillRect(X-150,Y-150,300,300)}
+    if(I.cloud)for(const [X,Y,w] of [[330,-40,190],[-60,60,150],[760,20,210],[-420,10,220]]){c.globalAlpha=lin(.45,1,u);c.drawImage(I.cloud,X+(now*.003)%400,Y,w,w*I.cloud.height/I.cloud.width)}c.globalAlpha=1;
+    const lawn=I['lawn-h'];if(lawn){c.drawImage(lawn,-590,-110,1700,1060);for(const X of [-590,1110]){if(X<0?left>X:left+wide<X)continue;c.save();c.translate(X,0);c.scale(-1,1);c.drawImage(lawn,X<0?0:-1700,-110,1700,1060);c.restore()}}
+    if(I['path-h'])c.drawImage(I['path-h'],-110,470,740,480);
+    const [qa,qb,qc,qd]=D.q, qw=qc-qa, qh=qd-qb, open_=I['o-h-dua'];
+    if(I['r-h-dua']){c.save();if(open_){c.beginPath();c.rect(-5,-5,530,610);c.rect(qa/1.6+.8,qb/1.6+.8,qw/1.6-1.6,qh/1.6-1.6);c.clip('evenodd')}c.drawImage(I['r-h-dua'],0,0,520,600);c.restore();if(open_)c.drawImage(open_,3*qw,qh,qw,qh,qa/1.6,qb/1.6,qw/1.6,qh/1.6)}
+    if(I['fx-eid-dua'])c.drawImage(I['fx-eid-dua'],0,0,520,600);
+    if(I['path-h']){c.save();c.beginPath();c.moveTo(123.6,525.5);c.lineTo(138,557);c.quadraticCurveTo(139.5,570,130,580);c.lineTo(117,580);c.quadraticCurveTo(107.5,570,109,557);c.closePath();c.clip();c.drawImage(I['path-h'],-110,470,740,480);c.restore()}
+    // everyone who is on the way, the farthest first
+    const L_=[{y,f:()=>walkerAt(I[go_(girl,day)],x,y,n,KID,1-ease((y-D.y-.2)/.4))}];
+    for(const p of crowd){p.ph+=dt*1000/PACE*p.v;p.y=p.y0+fwd(p.ph)*STRIDE*p.s;const q=ease((p.y+3.0)/1.7), X=lin(bend(p.y)+p.x,D.x+p.e,q);L_.push({y:p.y,f:()=>walkerAt(I[p.n],X,p.y,Math.floor((p.ph%1)*24)%24,p.s,1-ease((p.y-D.y-.2)/.4))})}
+    for(let i=crowd.length-1;i>=0;i--)if(crowd[i].y>D.y+.62){crowd.splice(i,1)}
+    while(crowd.length<5)come(Math.min(-7.6,...crowd.map((p)=>p.y-1.0)));
+    L_.sort((a,b)=>b.y-a.y).forEach((q)=>q.f());c.restore();
+    if(u<.98){c.save();c.globalCompositeOperation='multiply';c.fillStyle=mix('#8783bd','#ffffff');c.fillRect(0,0,W,H);c.restore()}
+  }
+  // ---- inside: q is towards the qibla, p along the row. The hall and the people were seen by the same camera, so places can be worked out exactly.
+  const X_=(q,p)=>.8290*q+.5592*p, U_=(q,p)=>.24192*(-.5592*q+.8290*p), far=(q,p)=>-.5592*q+.8290*p, BIG=1.3, RP=2.9, RQ=6.4;
+  const people=[], who=(n,q,p,s,lag=rnd_(.16,.46))=>people.push({n,q,p,s,lag});
+  who(sa_('m',6),RQ,.35,BIG,0);
+  if(girl){[['m',1],[0,d_(3)],['m',4],['m',3],[0,d_(3)]].forEach(([g,d],i)=>who(sa_(g,d),0,-5.45+i*RP,g==='m'?BIG:i===4?.9:1));who(sa_(1,day),-RQ,-5.45,1,.3);[[d_(2),BIG],[d_(4),1],[d_(2),.9],[d_(4),BIG]].forEach(([d,s],i)=>who(sa_(1,d),-RQ,-2.55+i*RP,s))}
+  else{who(sa_(0,day),0,-5.45,1,.3);[['m',4],[0,d_(3)],['m',1],['m',3]].forEach(([g,d],i)=>who(sa_(g,d),0,-2.55+i*RP,g==='m'?BIG:.92));[['m',3],[0,d_(5)],['m',1],[0,d_(3)],['m',4]].forEach(([g,d],i)=>who(sa_(g,d),-RQ,-5.45+i*RP,g==='m'?BIG:i===1?1:.86))}
+  const me_={q:girl?-RQ:0,p:-5.45};let prayer=eidSteps(true), cam={x:0,u:5,h:15}, camT={...cam}, talk=0;
+  const PAIRS=girl?[[hg_(1,d_(3)),-3.6,5.3,BIG,.55],[hg_(1,d_(3)),4.4,4.6,1,.2]]:[[hg_('m',1),-4.6,4.6,BIG,.5],[hg_('m',4),4.6,5.2,BIG,.15],[hg_('m',4),-.2,8.8,BIG,.8]];
+  function hall(W,H,dt){const k=Math.min(1,dt*2.2);for(const i in cam)cam[i]+=(camT[i]-cam[i])*k;const h=Math.min(Math.max(cam.h,(mode==='hug'?7.6:mode==='sit'?17.5:12.6)*H/W),32*H/W,19.2), s=H/h, w=W/s, x=Math.max(-16+w/2,Math.min(16-w/2,cam.x)), u=Math.max(-3+h/2,Math.min(16.2-h/2,cam.u)), im=I['mosque-in'];
+    c.fillStyle='#e9dcc2';c.fillRect(0,0,W,H);if(im)c.drawImage(im,(-16-x)*s+W/2,H/2-(16.2-u)*s,32*s,19.2*s);return {s,X:(a)=>(a-x)*s+W/2,Y:(b)=>H/2-(b-u)*s}}
+  const shade=(x,y,rx,ry,a)=>{c.save();c.translate(x,y);c.scale(1,ry/rx);const f=c.createRadialGradient(0,0,0,0,0,rx);f.addColorStop(0,`rgba(40,4,10,${a})`);f.addColorStop(.6,`rgba(40,4,10,${a*.6})`);f.addColorStop(1,'rgba(40,4,10,0)');c.fillStyle=f;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()};
+  function drawIn(W,H,dt){
+    const V=hall(W,H,dt), ms=mode==='pray'?now-T0:1e9;
+    for(const o of [...people].sort((a,b)=>far(b.q,b.p)-far(a.q,a.p))){const im=I[o.n];if(!im)continue;let q=o.q,p=o.p,lift=0,[n,pr,al]=prayer.at(ms-900-o.lag*1000);
+      const up=o===people[0]&&mode!=='pray';if(up){q=12.6;p=2.2;lift=2.6;n=talk?pick_(now):0;pr=n;al=1}
+      const k=V.s*o.s, w=8.06*k, h=7.28*k, x=V.X(X_(q,p)), y=V.Y(U_(q,p)+lift*.970), fw=im.width/8, fh=im.height/6, low=n>=22&&n<=47;
+      if(!up)shade(x+(low?.45:.15)*k,y-(low?.12:.05)*k,(low?2.1:1.15)*k,(low?.62:.36)*k,.5);
+      const put=(i,a)=>{c.globalAlpha=a;if(up){c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(im,i%8*fw,Math.floor(i/8)*fh,fw,fh,-3.28*k,y-6.59*k,w,h);c.restore()}else c.drawImage(im,i%8*fw,Math.floor(i/8)*fh,fw,fh,x-3.28*k,y-6.59*k,w,h);c.globalAlpha=1};
+      if(al<1)put(pr,1);put(n,al)}
+  }
+  const pick_=(z)=>[0,0,1,2,2,1,0,0][Math.floor(z/420)%8];      // the imam lifts his hands a little while he speaks
+  // three hugs: the heads go to the right, to the left and to the right again
+  const HUG=[];{const add=(a,b,ms)=>{const s=a<=b?1:-1;for(let i=a;;i+=s){HUG.push([i,ms]);if(i===b)break}}, hold=(ms)=>{HUG[HUG.length-1][1]=ms};add(0,0,500);add(1,4,130);hold(1500);add(5,8,130);hold(1500);add(7,4,130);hold(1500);add(3,0,130);hold(900)}
+  const HT=[0];for(const q of HUG)HT.push(HT[HT.length-1]+q[1]);const HOLD=HUG.map((q,i)=>q[1]===1500?HT[i]:-1).filter((q)=>q>=0), hugAt=(ms)=>{let i=0;while(i<HUG.length-1&&HT[i+1]<=ms)i++;return HUG[i][0]};let said=0;
+  function drawHug(W,H,dt){const V=hall(W,H,dt), ms=now-T0-500, mine_=[hg_(girl,day),.2,-3.4,1.0,0];
+    for(const [n,x,dz,s_,lag] of [...PAIRS,mine_].sort((a,b)=>b[2]-a[2])){const im=I[n];if(!im)continue;const k=V.s*s_, fw=im.width/3, fh=im.height/3, i=hugAt(n===mine_[0]&&lag===0?ms:(ms+lag*2600+9e4)%(HT[HUG.length]+900)), X=V.X(x), Y=V.Y(dz*.24192);shade(X,Y-.05*k,2.6*k,.55*k,.5);c.drawImage(im,i%3*fw,Math.floor(i/3)*fh,fw,fh,X-4.94*k,Y-6.59*k,9.88*k,7.28*k)}
+    if(said<3&&ms>=HOLD[said]-140){said++;const w_=w(EM);bub.textContent=w_+'!';bub.hidden=false;bub.getAnimations().forEach((a)=>a.cancel());bub.animate([{opacity:0,transform:'translateX(-50%) scale(.6)'},{opacity:1,transform:'translateX(-50%) scale(1)',offset:.15},{opacity:1,transform:'translateX(-50%) scale(1)',offset:.85},{opacity:0,transform:'translateX(-50%) scale(.95)'}],{duration:1650,fill:'forwards'});say(w_);for(const [f,o] of [[523,0],[659,.1],[784,.2]])tone(f*(1+said*.06),o,.16,'sine')}
+  }
+  const EM=['Eid Mubarak','عید مبارک','عيد مبارك'];
+  let last=0;const draw=(q)=>{if(r!==run||!v.isConnected)return;requestAnimationFrame(draw);now=performance.now();const dt=Math.min(.05,(now-(last||now))/1000);last=now;const d=Math.min(2.5,devicePixelRatio||1), W=v.clientWidth, H=v.clientHeight;if(!W||!H)return;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}c.setTransform(d,0,0,d,0,0);
+    if(mode==='out'||mode==='enter')drawOut(W,H,dt);else if(mode==='hug')drawHug(W,H,dt);else drawIn(W,H,dt);
+    fade+=Math.sign(fadeTo-fade)*Math.min(Math.abs(fadeTo-fade),dt*2.8);if(fade>0){c.globalAlpha=fade;c.fillStyle='#fff6e2';c.fillRect(0,0,W,H);c.globalAlpha=1}};
+  const alive=()=>r===run&&v.isConnected, wait=(ms)=>new Promise((ok)=>{let id=0;const end=()=>{clearInterval(id);ok()}, t0=performance.now();id=setInterval(()=>{if(performance.now()-t0>=ms||!alive()||hurry)end()},60)});let hurry=false;skip.onclick=()=>{hurry=true};
+  const change=async(fn)=>{fadeTo=1;await nap(430);if(!alive())return;fn();await nap(60);fadeTo=0};
+  const near_=(q,p,h,dx=0,du=0)=>({x:X_(q,p)+dx,u:U_(q,p)+du+2.8,h});
+  /** What is seen after each right answer. */
+  async function scene(k){
+    if(k<6){legs++;base=(legs-1)*LEG;foot=-1;legAt=performance.now()+(legs===1?420:0);await wait(LEG*PACE+300+(legs===1?420:0));return}
+    if(k===6){v.classList.add('big');mode='enter';foot=-1;legAt=performance.now();await wait(IN_T*PACE+100);if(!alive())return;await Promise.race([inside,nap(6000)]);
+      await change(()=>{mode='pray';prayer=eidSteps(!round);T0=performance.now();cam={...near_(me_.q,me_.p,15,4,2.4)};camT=near_(me_.q,me_.p,12,girl?5.4:3.0,1.1)});if(!alive())return;
+      $('ask').textContent=FX('e_salah');say(FX('e_salah'));hurry=false;skip.hidden=!!round;await wait(prayer.len+1500);skip.hidden=true;hurry=false;if(!alive())return;mode='sit';camT={x:5.2,u:5.4,h:13};v.classList.remove('big');return}
+    if(k===7){talk=1;camT={x:5.6,u:5.6,h:12.5};await wait(4200);talk=0;return}
+    v.classList.add('big');await change(()=>{mode='hug';said=0;T0=performance.now();cam={x:.2,u:4.6,h:13};camT={x:.2,u:4.1,h:11.6}});await wait(HT[HUG.length]+700);if(!alive())return;bub.hidden=true}
+  // ---- the questions
   const q=()=>ask(t(at?'next':'first'));
-  const deal=()=>{const me=EIDDAY[at], far=EIDDAY.map((_,i)=>i).filter((i)=>EIDDAY[i][2]>me[2]+(at>4?0:1));let o=[at,...shuffle(far).slice(0,SHOWN[round]-1)];if(at===N-1){const done=shuffle([0,1,2,3,4,5,6]).slice(0,SHOWN[round]-1);o=[at,...done]}
+  const deal=()=>{const me=EIDDAY[at], later=EIDDAY.map((_,i)=>i).filter((i)=>EIDDAY[i][2]>me[2]+(at>4?0:1));let o=[at,...shuffle(later).slice(0,SHOWN[round]-1)];if(at===N-1){const done=shuffle([0,1,2,3,4,5,6]).slice(0,SHOWN[round]-1);o=[at,...done]}
     box.innerHTML=shuffle(o).map((i)=>`<button class="card" data-i="${i}" style="--c:${PAINT[i%7]}"><big aria-hidden="true">${EIDDAY[i][0]}</big>${txt(i)}</button>`).join('');first=true;busy=false;q()};
-  box.onclick=(e)=>{const b=e.target.closest('.card');if(!b||busy||r!==run)return;if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
-    busy=true;if(first){clean++;sc.good(b)}good();say(txt(at));clearTimeout(askTimer);$('ask').textContent=txt(at);row[at].textContent=EIDDAY[at][0];row[at].classList.add('on');at++;look();progress((round*N+at)/all);box.innerHTML='';
-    if(at===6)[0,.5,1].forEach((d)=>tone(392,d,.3,'sine'));
-    afterVoice(level?600:900,()=>{if(r!==run)return;if(at<N)return deal();if(++round<3)begin();else sc.end(clean/all)})};
-  const begin=()=>{at=0;box.innerHTML='';row.forEach((e)=>{e.textContent='';e.classList.remove('on')});look();sc.start(round,deal)};begin();
+  box.onclick=async(e)=>{const b=e.target.closest('.card');if(!b||busy||r!==run)return;if(+b.dataset.i!==at){shake(b);sc.miss(b);first=false;return hint(t('notyet'),q)}
+    busy=true;waitId++;if(first){clean++;sc.good(b)}good();say(txt(at));clearTimeout(askTimer);$('ask').textContent=txt(at);row[at].textContent=EIDDAY[at][0];row[at].classList.add('on');const k=at++;progress((round*N+at)/all);box.innerHTML='';
+    await scene(k);if(!alive())return;
+    afterVoice(level?100:250,()=>{if(r!==run)return;if(at<N)return deal();v.classList.remove('big');if(++round<3)change(begin);else sc.end(clean/all)})};
+  const begin=()=>{at=0;mode='out';legs=0;base=0;sun=0;camP=0;fill();box.innerHTML='';row.forEach((e)=>{e.textContent='';e.classList.remove('on')});sc.start(round,deal)};fill();outside.then(()=>{if(alive()){begin();requestAnimationFrame(draw)}});
 }
 
 // Eid al-Adha: share the meat out equally between the family, the neighbours and people in need.
