@@ -152,11 +152,12 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 #owl{position:absolute;opacity:0;transition:opacity 3s;background:url(img/owl.webp?v=3) calc(var(--f,0)*33.333%) 0/400% 100%;-webkit-mask:linear-gradient(#000 74%,#0000 81%);mask:linear-gradient(#000 74%,#0000 81%);filter:brightness(.62) saturate(.9)}#owl.on{opacity:1}
 #fest{position:absolute;left:0;right:0;top:calc(var(--gy,300px)*.60);z-index:1;pointer-events:none}#fest svg{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 2px #0003)}#fest i{position:absolute;background:url(img/orn.webp) calc(var(--i)*20%) 0/600% auto no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0004)}.dark #fest i{filter:brightness(.85) drop-shadow(0 0 7px #ffd76a90)}
 .street.seven{grid-template-columns:repeat(7,minmax(0,1fr));max-width:1400px}
-@media(max-width:940px){.street.seven{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.house.tent{grid-column:1/-1;justify-self:center;width:calc(33.33% + 30px)}}
+@media(max-width:940px){.street.seven{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.seven .house.home{grid-column:1/-1;justify-self:center;width:calc(33.33% + 24px)}.street.eight{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(116px,1fr))}.eight .house{grid-column:span 2}.eight .home,.eight .tent{grid-column:span 3;justify-self:center;width:calc(66.6% + 20px)}}@media(min-width:941px){.street.eight{grid-template-columns:repeat(8,minmax(0,1fr));max-width:1500px}}
 .gfield{border-radius:22px;touch-action:none;cursor:pointer;outline:0;background:#1b2a6b}.gfield canvas{width:100%;height:100%;display:block}
 .morn{width:100%;display:grid;gap:12px}.mview{position:relative;height:clamp(210px,41vh,430px);border-radius:22px;overflow:hidden;background:#cfe6f5;isolation:isolate;box-shadow:0 10px 22px #0003;transition:height .7s ease-in-out}.mview.big{height:clamp(260px,56vh,600px)}.mview canvas{position:absolute;inset:0;width:100%;height:100%}
 .morn .cards{align-content:start}@media(max-width:699px){.morn .cards{min-height:200px!important}}.morn:has(.big) .cards{min-height:0!important}
-.mbub{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0c5c43;border-radius:99px;padding:8px 22px;font-size:clamp(20px,5.4vw,32px);box-shadow:0 6px 16px #0004;border:3px solid #ffb020}.mskip{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;background:#ffffffd9;font-size:22px;display:grid;place-items:center}.mskip[hidden]{display:none}
+.mbub{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0c5c43;border-radius:99px;padding:8px 22px;font-size:clamp(20px,5.4vw,32px);box-shadow:0 6px 16px #0004;border:3px solid #ffb020}.mbub.meal{position:fixed;z-index:61;top:max(18px,env(safe-area-inset-top));pointer-events:none}.mbub.dua{font-family:Quran,'Noto Naskh Arabic',serif;font-size:clamp(28px,8vw,46px);padding:8px 30px 14px;line-height:1.6}
+.mskip{position:absolute;right:10px;bottom:10px;width:48px;height:48px;border-radius:50%;background:#ffffffd9;font-size:22px;display:grid;place-items:center}.mskip[hidden]{display:none}
 .mrow{display:flex;justify-content:center;gap:5px;direction:ltr}.mrow i{width:34px;height:34px;border-radius:50%;background:#fff6;display:grid;place-items:center;font-style:normal;font-size:20px}.mrow i.on{background:#fff;box-shadow:0 0 0 3px #ffb020;animation:in .4s}
 .morn .cards{min-height:150px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.morn .card big{display:block;font-size:38px;line-height:1.15}
 .share{width:100%;max-width:900px;display:grid;gap:16px;justify-items:center}.basket{min-height:104px;min-width:min(100%,420px);max-width:640px;padding:10px 16px 12px;border-radius:20px 20px 34px 34px;background:repeating-linear-gradient(90deg,#c98d4a 0 14px,#b67a3a 14px 28px);box-shadow:inset 0 0 0 5px #8a5722,0 10px 20px #0004;text-align:center}
@@ -562,6 +563,7 @@ const FESTS={"fitr":{"good":[["🕌","Go to Eid prayer","عید کی نماز پ
 const occasion=()=>{const f=feast();return f==='eid'?(TEST.adha??hijri().month===12?'adha':'fitr'):f};
 const FEST=()=>FESTS[occasion()]??null;
 const GAMES={
+ home:{name:['Home','گھر','البيت'],c:'#b4472c',bg:['#c25636','#e08a5a']},
  wudu:{name:['Wudu Splash','آؤ وضو کریں','هيا نتوضأ'],c:'#ff8a00',bg:['#00b8b0','#13c9c0']},
  letters:{name:['Letter Pop','حروف کے غبارے','بالونات الحروف'],c:'#7a2ff2',bg:['#27a9f7','#46bbff']},
  deeds:{name:['Good Deed Catch','نیکیاں پکڑو','اجمع الحسنات'],c:'#e0263c',bg:['#ff9d1c','#ffb03d']},
@@ -714,11 +716,11 @@ const need=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
 let has=null, planned=0;const outfit=()=>has??need();
 function plan(ms=1500){if(planned)return;planned=setTimeout(()=>{planned=0;if(need()===has)return;
   if($('town').hidden||document.hidden){has=null;worn='';return dress()}
-  if($('town').classList.contains('trek')||moving||$('party')||trip||!$('tsheet').hidden||document.querySelector('#pray,.sheet'))return plan(1200);errand(need())},ms)}
+  if(eating||$('town').classList.contains('trek')||moving||$('party')||trip||!$('tsheet').hidden||document.querySelector('#pray,.sheet'))return plan(1200);errand(need())},ms)}
 const DRESSED={};
 /** The picture of a house. On special days it wears lights and bunting, put together once and kept. */
 function housePic(k){
-  const f=art(k)==='tent'?null:feast(), base=(dark?'n-':'h-')+art(k)+snowed();if(!f)return pic(base);const key=base+f;if(DRESSED[key]?.u)return DRESSED[key].u;
+  const f=art(k)==='tent'||k==='home'?null:feast(), base=(dark?'n-':'h-')+art(k)+snowed();if(!f)return pic(base);const key=base+f;if(DRESSED[key]?.u)return DRESSED[key].u;
   if(!DRESSED[key]){DRESSED[key]={};Promise.all([fetchPic(base),fetchPic(`fx-${f}-${k}${dark?'-n':''}`)]).then(([a,b])=>{const q=document.createElement('canvas');q.width=a.naturalWidth;q.height=a.naturalHeight;const x=q.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,0,0,q.width,q.height);q.toBlob((o)=>{if(!o)return;DRESSED[key].u=URL.createObjectURL(o);paintHouses(k)})}).catch(()=>{delete DRESSED[key]})}
   return pic(base);
 }
@@ -1465,6 +1467,7 @@ const GROUPS=[
  ['Time of day',[['time:morning','Morning'],['time:noon','Midday'],['time:sunset','Sunset'],['time:night','Night']]],
  ['Moon',[['moon:.09','Crescent'],['moon:.25','Half moon'],['moon:.5','Full moon']]],
  ['Special days',[['feast:ramadan','Ramadan'],['feast:eid','Eid al-Fitr'],['feast:adha','Eid al-Adha'],['show:balloons','Eid balloons'],['feast:jumuah','Friday'],['feast:','Ordinary day']]],
+ ['Meals at home',[['meal:breakfast','Breakfast'],['meal:lunch','Lunch'],['meal:dinner','Dinner'],['meal:iftar','Iftar']],'For a meal in the rain, choose rain first and let the child fetch the umbrella.'],
  ['Clothes',[['who:boy','Boy'],['who:girl','Girl'],...['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((d,i)=>['day:'+i,d])],'Jackets and umbrellas come with cold and rain.']];
 const picked=()=>new Set([TEST.sky&&'sky:'+TEST.sky,TEST.time&&'time:'+TEST.time,TEST.moon&&'moon:'+TEST.moon,TEST.feast!==undefined&&'feast:'+(TEST.feast==='eid'&&TEST.adha?'adha':TEST.feast??''),'who:'+(isGirl()?'girl':'boy'),'day:'+dressDay()].filter(Boolean));
 function openTest(){
@@ -1487,6 +1490,7 @@ $('tsheet').onclick=async(e)=>{
   if(a==='who'){TEST.who=v;worn='';dress()}
   if(a==='day'){TEST.day=+v;worn='';dress()}
   if(a==='party')return party();
+  if(a==='meal'){if($('town').hidden)town(false);setTimeout(()=>meal(v,true),500);return}
   if(a==='full')return testPray(v,true);if(a==='pray')return testPray(v,false);
   if(a==='say'){if(!sound){testNote='The sound is off. Turn it on with the speaker button first.';return testBar()}testSound=true;testNote=v==='adhan'?'The adhan from Madinah, about 3 minutes.':'Fajr adhan by Ahmed Khalaf, about 1 minute 40. It plays at Fajr time.';const q=callAdhan(`audio/${v}.mp3`);testBar();const done=await q;testSound=false;testNote='';if(!done&&0)testNote='';return testBar()}
   testBar();
@@ -1515,7 +1519,7 @@ function town(speakUp=true){
   const here=[...SETS[level],...NIGHT], won=(k)=>!!stars[k+(NIGHT.includes(k)?0:level)], lit=here.map(won);
   $('lanterns').innerHTML=lit.map((on,i)=>lantern(on,PAINT[i%7])).join('');
   $('lanterns').setAttribute('aria-label',t('lit',lit.filter(Boolean).length));
-  const tent=TENT[occasion()];$('street').classList.toggle('seven',!!tent);$('street').innerHTML=(tent?WIDE()?[...here.slice(0,3),tent,...here.slice(3)]:[tent,...here]:here).map((k)=>`<button class="house${k===tent?' tent':''}" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${housePic(k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+Math.max(0,here.indexOf(k)))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
+  const tent=TENT[occasion()], extra=tent?['home',tent]:['home'];$('street').classList.toggle('seven',!tent);$('street').classList.toggle('eight',!!tent);$('street').innerHTML=(WIDE()?[...here.slice(0,3),...extra,...here.slice(3)]:[...extra,...here]).map((k)=>`<button class="house${k===tent?' tent':k==='home'?' home':''}" data-g="${k}" style="--c:${GAMES[k].c}"><img src="${housePic(k)}" alt="">${won(k)?`<img class="won" src="${pic('lan'+Math.max(0,here.indexOf(k)))}" alt="">`:''}<span class="sign">${w(GAMES[k].name)}</span></button>`).join('');place();
   dayNightButton();scrollTo(0,0);loadClips(lang);loadClips('ar');warm();
   const full=lit.every(Boolean);$('lanterns').classList.toggle('full',full);
   if(full&&!mine.get('party'+level,0)){const r=run;setTimeout(()=>{if(r===run&&!$('town').hidden)party()},speakUp===false?5200:900)}
@@ -1526,12 +1530,12 @@ $('levels').onclick=(e)=>{const v=e.target.dataset.v;if(v){level=+v;mine.set('le
 $('mute').onclick=()=>{sound=!sound;store.set('sound',sound);town();good()};
 $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('sure');return}mine.wipe();mine.set('lang',lang);mine.set('level',level);stars={};town()};
 $('lanterns').onclick=()=>{if($('lanterns').classList.contains('full'))party()};
-$('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();visit(b)}};
+$('street').onclick=(e)=>{const b=e.target.closest('.house');if(b){good();if(b.dataset.g==='home')tapHome(b);else visit(b)}};
 
 // ---- Walking to a house
 // The lawn, the path, the houses and the child were all made with one 3D camera, so a place on the lawn can be worked out exactly.
 // x is across, y is away from us and z is up. DOOR holds each door: its picture edges on the 520 by 600 house picture, then where it stands.
-const DOOR={"tent":{"l":218.5,"r":301.5,"t":395.0,"b":522.0,"q":[176,610,605,957],"x":0.0,"y":-1.27,"w":0.72,"h":1.22},"letters":{"l":225.3,"r":294.7,"t":395.6,"b":507.9,"q":[211,611,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.005},"wudu":{"l":215.3,"r":304.7,"t":362.4,"b":507.9,"q":[152,557,616,957],"x":0.0,"y":-0.869,"w":0.8,"h":1.302},"deeds":{"l":227.6,"r":292.4,"t":397.9,"b":507.9,"q":[224,614,562,957],"x":0.0,"y":-0.869,"w":0.58,"h":0.984},"memory":{"l":226.6,"r":293.4,"t":391.0,"b":506.2,"q":[218,603,566,957],"x":0.0,"y":-0.819,"w":0.6,"h":1.034},"surah":{"l":226.6,"r":293.4,"t":421.0,"b":506.6,"q":[218,651,566,957],"x":0.0,"y":-0.831,"w":0.599,"h":0.768},"quiz":{"l":219.6,"r":300.4,"t":400.7,"b":497.6,"q":[178,619,597,957],"x":0.0,"y":-0.56,"w":0.74,"h":0.887},"shop":{"l":229.9,"r":312.4,"t":307.8,"b":506.6,"q":[190,470,619,957],"x":0.1,"y":-0.831,"w":0.74,"h":1.784},"sky":{"l":228.4,"r":291.6,"t":417.4,"b":511.7,"q":[229,645,557,957],"x":0.0,"y":-0.979,"w":0.561,"h":0.837},"sleep":{"l":225.3,"r":294.7,"t":422.1,"b":507.9,"q":[211,653,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":0.768},"dua":{"l":223.1,"r":296.9,"t":386.8,"b":507.9,"q":[197,597,581,957],"x":0.0,"y":-0.869,"w":0.66,"h":1.083}}, ADV=[0.0,0.0281,0.0557,0.0824,0.1021,0.1178,0.1402,0.1608,0.1796,0.1965,0.2116,0.2268,0.2426,0.2558,0.2693,0.2847,0.3021,0.3216,0.3429,0.366,0.3907,0.4168,0.4439,0.4718,0.5,0.5281,0.5557,0.5824,0.6021,0.6178,0.6402,0.6608,0.6796,0.6965,0.7116,0.7268,0.7426,0.7558,0.7693,0.7847,0.8021,0.8216,0.8429,0.866,0.8907,0.9168,0.9439,0.9718,1.0], STRIDE=0.4074;
+const DOOR={"home":{"l":225.3,"r":294.7,"t":394.5,"b":507.9,"q":[176,610,605,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.014},"tent":{"l":218.5,"r":301.5,"t":395.0,"b":522.0,"q":[176,610,605,957],"x":0.0,"y":-1.27,"w":0.72,"h":1.22},"letters":{"l":225.3,"r":294.7,"t":395.6,"b":507.9,"q":[211,611,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":1.005},"wudu":{"l":215.3,"r":304.7,"t":362.4,"b":507.9,"q":[152,557,616,957],"x":0.0,"y":-0.869,"w":0.8,"h":1.302},"deeds":{"l":227.6,"r":292.4,"t":397.9,"b":507.9,"q":[224,614,562,957],"x":0.0,"y":-0.869,"w":0.58,"h":0.984},"memory":{"l":226.6,"r":293.4,"t":391.0,"b":506.2,"q":[218,603,566,957],"x":0.0,"y":-0.819,"w":0.6,"h":1.034},"surah":{"l":226.6,"r":293.4,"t":421.0,"b":506.6,"q":[218,651,566,957],"x":0.0,"y":-0.831,"w":0.599,"h":0.768},"quiz":{"l":219.6,"r":300.4,"t":400.7,"b":497.6,"q":[178,619,597,957],"x":0.0,"y":-0.56,"w":0.74,"h":0.887},"shop":{"l":229.9,"r":312.4,"t":307.8,"b":506.6,"q":[190,470,619,957],"x":0.1,"y":-0.831,"w":0.74,"h":1.784},"sky":{"l":228.4,"r":291.6,"t":417.4,"b":511.7,"q":[229,645,557,957],"x":0.0,"y":-0.979,"w":0.561,"h":0.837},"sleep":{"l":225.3,"r":294.7,"t":422.1,"b":507.9,"q":[211,653,571,957],"x":0.0,"y":-0.869,"w":0.621,"h":0.768},"dua":{"l":223.1,"r":296.9,"t":386.8,"b":507.9,"q":[197,597,581,957],"x":0.0,"y":-0.869,"w":0.66,"h":1.083}}, ADV=[0.0,0.0281,0.0557,0.0824,0.1021,0.1178,0.1402,0.1608,0.1796,0.1965,0.2116,0.2268,0.2426,0.2558,0.2693,0.2847,0.3021,0.3216,0.3429,0.366,0.3907,0.4168,0.4439,0.4718,0.5,0.5281,0.5557,0.5824,0.6021,0.6178,0.6402,0.6608,0.6796,0.6965,0.7116,0.7268,0.7426,0.7558,0.7693,0.7847,0.8021,0.8216,0.8429,0.866,0.8907,0.9168,0.9439,0.9718,1.0], STRIDE=0.4074;
 const spotOn=(x,y,z=0)=>{const a=y+13.5,b=z-4.1,d=a*0.986156-b*0.165820;return {x:260+1466.667*x/d,y:300-1466.667*(a*0.165820+b*0.986156)/d,u:1466.667/d}};
 const ready={};
 const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=()=>{delete ready[n];no()};i.src=pic(n)});
@@ -1541,7 +1545,7 @@ async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b
 const snowed=()=>wx.lying?'s':'';
 const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h+snowed(),'path-'+h+snowed(),`r-${h}-${art(k)}${snowed()}`,`o-${h}-${art(k)}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
 /** Fetches the walking pictures quietly, once the town has settled. */
-function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
+function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){if(b.dataset.g==='home')continue;for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
 const been={};
 /** A soft rush of cloth, when the umbrella opens or closes. */
 function cloth(up){if(!sound)return;try{const x=audio(), n=Math.floor(x.sampleRate*.34), b=x.createBuffer(1,n,x.sampleRate), q=b.getChannelData(0);for(let i=0;i<n;i++){const u=i/n;q[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,u*1.05))**2*(up?u**.6:(1-u)**.6)}const o=x.createBufferSource(), f=x.createBiquadFilter(), g=x.createGain();o.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(up?420:900,x.currentTime);f.frequency.exponentialRampToValueAtTime(up?1200:380,x.currentTime+.3);g.gain.value=.34;o.connect(f).connect(g).connect(x.destination);o.start();if(up)tone(190,.24,.06,'triangle')}catch{}}
@@ -1550,7 +1554,7 @@ const erPic=(kind,o)=>`er-${isGirl()?'girl':'boy'}-${o.includes('j')?'j':kind===
 const JER=false;        // are the winter pictures ready?
 /** The weather has changed: the child walks to the nearest house, and comes back dressed for it. */
 async function errand(to){
-  const h=$('hero').getBoundingClientRect(), x=h.left+h.width/2, y=h.bottom, all=[...$('street').querySelectorAll('.house:not(.tent)')].filter((b)=>b.dataset.g!=='shop').map((b)=>{const q=b.getBoundingClientRect();return {b,d:Math.hypot(q.left+q.width/2-x,q.bottom-y),seen:q.top>-40&&q.bottom<innerHeight+60}}).sort((a,b)=>b.seen-a.seen||a.d-b.d);
+  const h=$('hero').getBoundingClientRect(), x=h.left+h.width/2, y=h.bottom, all=[...$('street').querySelectorAll('.house.home')].map((b)=>{const q=b.getBoundingClientRect();return {b,d:Math.hypot(q.left+q.width/2-x,q.bottom-y),seen:q.top>-40&&q.bottom<innerHeight+60}}).sort((a,b)=>b.seen-a.seen||a.d-b.d);
   const end=()=>{has=to;worn='';dress()};if(!all.length||!JER&&(has+to).includes('j'))return end();try{await visit(all[0].b,to)}catch(e){console.warn(e);end()}
 }
 async function visit(b,to){
@@ -1678,6 +1682,114 @@ async function visit(b,to){
     if(t_>=t9-330)veil.style.opacity=1;
     if(t_>=t9){done();return open(k,true)}
     raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+}
+
+// ---- Meals at home: breakfast, lunch and dinner on the dastarkhwan
+const MEALS={breakfast:[480,['Breakfast time!','ناشتے کا وقت!','وقت الفطور!']],lunch:[750,['Lunch time!','دوپہر کے کھانے کا وقت!','وقت الغداء!']],dinner:[1140,['Dinner time!','رات کے کھانے کا وقت!','وقت العشاء!']],iftar:[0,['Time for iftar!','افطار کا وقت!','وقت الإفطار!']]};
+const FASTING=['We are fasting. We will eat at iftar.','ہمارا روزہ ہے۔ ہم افطار پر کھائیں گے۔','نحن صائمون. سنأكل عند الإفطار.'];
+const INDOORS=['It is cold today. We are eating inside.','آج سردی ہے۔ ہم گھر کے اندر کھا رہے ہیں۔','الجو بارد اليوم. نأكل داخل البيت.'];
+let eating=false;
+/** Which meal is due. Each waits up to 25 minutes for the child, and is eaten once a day. In Ramadan there is only iftar, at Maghrib. */
+function mealNow(){const d=new Date(), m=d.getHours()*60+d.getMinutes(), had=store.get('meals',[]), fresh=(k)=>!had.includes(d.toDateString()+k+kid?.id);
+  if(feast()==='ramadan'){prayNow();const at=prayT?.maghrib;return at&&d>=at&&d<+at+25*6e4&&fresh('iftar')?'iftar':null}
+  return ['breakfast','lunch','dinner'].find((k)=>m>=MEALS[k][0]&&m<MEALS[k][0]+25&&fresh(k))??null}
+setInterval(()=>{if(eating||planned||praying||!lang||!kid?.who||STILL||$('town').hidden||document.hidden||$('trip')||trip||moving||$('party')||!$('tsheet').hidden||document.querySelector('#pray')||need()!==has||cold()||wx.snow>0)return;const k=mealNow();if(k)meal(k)},5000);
+/** A tap on the house: the meal that fits the hour, or a word about the fast. */
+function tapHome(b){if(cold()||wx.snow>0){$('hello').textContent=w(INDOORS);return say(w(INDOORS))}const h=skyTime().getHours()+skyTime().getMinutes()/60;if(feast()==='ramadan'&&TEST.feast===undefined&&!(prayT&&Date.now()>=prayT.maghrib)){$('hello').textContent=w(FASTING);return say(w(FASTING))}meal(feast()==='ramadan'?'iftar':h<11?'breakfast':h<16.5?'lunch':'dinner',true)}
+async function meal(kind,asked){
+  const b=document.querySelector('.house[data-g=home]'), D=DOOR.home, town_=$('town');if(!b||eating||town_.classList.contains('trek'))return;if(cold()||wx.snow>0){$('hello').textContent=w(INDOORS);return say(w(INDOORS))}eating=true;
+  if(!asked||mealNow()===kind)store.set('meals',[new Date().toDateString()+kind+kid?.id,...store.get('meals',[])].slice(0,12));
+  const r=run, day=dressDay(), me=isGirl()?'g':'b', J=outfit().includes('j')?'j':'n', rain=outfit().startsWith('u'), h_=dark?'n':'h', sn=snowed(), P=`meal-${me}-${J}`, end=()=>{eating=false};
+  const names=[`${P}-a-${day}`,`${P}-e-${day}`,`${P}-w-${day}`,'go-shade','lawn-'+h_+sn,'path-'+h_+sn,`r-${h_}-home${sn}`,`o-${h_}-home`,dark?'fullmoon':'cloud',`go-${me==='g'?'girl':'boy'}-${J}-${day}`,...(rain?[`${P}-p-${day}`,`${P}-r-${day}`,`${P}-q-${day}`,'parasol',erPic('u',outfit()),erPic('b',outfit())]:[])];
+  const got=await Promise.race([Promise.all(names.map(fetchPic)).catch(()=>null),nap(12000).then(()=>null)]);if(!got||r!==run||town_.hidden||town_.classList.contains('trek'))return end();
+  const [A_,E_,W_,shade,lawn,path,house,doors,above,go,P_,R_,G_,para,mineU,mineB]=got, night=dark;for(const n of NOISES)noise(n);
+  const ease=(u)=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}, lin=(a,q,u)=>a+(q-a)*u, part=(t_,a,q)=>Math.max(0,Math.min(1,(t_-a)/(q-a)));
+  const T=town_.getBoundingClientRect(), q=b.querySelector('img').getBoundingClientRect(), vw=innerWidth, vh=innerHeight, w_=Math.min(q.width,q.height*520/600), p=w_/520, A={s:p,x:q.left+(q.width-w_)/2,y:q.bottom-600*p};
+  const S=Math.min(vw/490,vh/760), low=745+.15*(vh/S-760), B={s:S,x:vw/2-260*S,y:vh-low*S};
+  const cv=document.createElement('canvas');cv.id='trip';const dpr=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);const c=cv.getContext('2d');
+  const skip=document.createElement('button');skip.id='skip';skip.setAttribute('aria-label',t('more'));const bub=document.createElement('b');bub.className='mbub meal';bub.dir='auto';bub.hidden=true;document.body.append(cv,skip,bub);town_.classList.add('trek');document.documentElement.style.overflow='hidden';
+  const speakUp=(text,big)=>{bub.textContent=text;bub.lang=big?'ar':lang;bub.classList.toggle('dua',!!big);bub.hidden=false;bub.animate([{opacity:0,transform:'translateX(-50%) scale(.8)'},{opacity:1,transform:'translateX(-50%) scale(1)'}],{duration:260,easing:'ease-out'})}, hushUp=()=>{bub.hidden=true};
+  // The blessing is Mishary Alafasy's own voice, from the Fatihah. It is never spoken by a computer voice.
+  let voice=null;const bless=(n)=>{if(!sound)return;try{voice?.pause();voice=new Audio(`audio/00100${n}.mp3`);voice.play().catch(()=>{})}catch{}};
+  // where everything stands: the cloth on the grass beside the path, the one who eats on the left
+  const tall=.98, U=tall/6.45, C={x:-1.75,y:-3.5}, ME={x:C.x-1.90*U,y:C.y}, HER={x:C.x+1.90*U,y:C.y}, stride=STRIDE*tall, PACE=600;
+  const inside=[];for(let i=0;i<=30;i++){const u=i/30,y=lin(D.y+.60,D.y-.40,u);inside.push({x:lin(D.x+D.w*.5,D.x+.02,ease(u*1.6)),y,z:.09*ease(part(y,D.y-.36,D.y-.12))})}
+  const walk=[...inside];for(let i=1;i<=70;i++){const u=i/70,y=lin(D.y-.40,HER.y,u);walk.push({x:lin(D.x+.02,HER.x,ease(u)),y,z:0})}
+  const route=(Q)=>{const L=[0];for(let i=1;i<Q.length;i++)L.push(L[i-1]+Math.hypot(Q[i].x-Q[i-1].x,Q[i].y-Q[i-1].y));const all=L[L.length-1],turns=Math.max(.5,Math.round(all/stride*2)/2);return {turns,at:(u)=>{const d=Math.max(0,Math.min(1,u))*all;let i=1;while(i<L.length-1&&L[i]<d)i++;const v=(d-L[i-1])/((L[i]-L[i-1])||1),a=Q[i-1],e=Q[i];return {x:lin(a.x,e.x,v),y:lin(a.y,e.y,v),z:lin(a.z,e.z,v)}}}}, OUTW=route(walk), INW=route([...walk].reverse());
+  // In the rain she carries the big umbrella closed through the door, and opens it only when she is well clear of the house.
+  const clear=walk.findIndex((o)=>o.y<=D.y-.85), OUT0=route(walk.slice(0,clear+1)), OUT1=route(walk.slice(clear)), IN1=route([...walk.slice(clear)].reverse()), IN0=route(walk.slice(0,clear+1).reverse()), PORCH=walk[clear], legOf=(R)=>R.turns*PACE+260, opMS=[240,230,250,150,170,260];
+  const ground_=(ph)=>{const n=Math.floor(ph),f=(ph-n)*48,i=Math.floor(f);return n+lin(ADV[i],ADV[Math.min(48,i+1)],f-i)}, gait=(ms,turns)=>{const len=turns*PACE+260,a=260,x=Math.max(0,Math.min(len,ms)),v=x<a?x*x/(2*a):x>len-a?(len-a)-(len-x)*(len-x)/(2*a):x-a/2;return v/(len-a)*turns}, LEG=OUTW.turns*PACE+260;
+  // ---- what happens, one thing after another: [name, milliseconds]
+  const aMS=[620,170,170,190,520,240,240,320,240,340], sMS=[240,210,360,210,210,240,220,200,200,220,300,520], oMS=[320,380,620,760,560,700], eMS=[190,150,150,460,900,150,150,210], pMS=[420,300,300,320,420,260];
+  const plan_=[];const add=(k,ms,x)=>plan_.push({k,ms,...x}), film=(k,MS,rev)=>{const I=MS.map((_,i)=>i);if(rev)I.reverse();I.forEach((i)=>add(k,MS[i],{i}))};
+  if(rain){add('come',legOf(OUT0),{R:OUT0,shut:1});film('up',opMS);add('come',legOf(OUT1),{R:OUT1})}else add('come',LEG,{R:OUTW});add('turn',420,{i0:0,i1:3});if(rain){add('fold',950,{});add('face',420,{});film('p',pMS)}
+  film('a',aMS);film('s',sMS);film('o',oMS);add('bismillah',3900,{});for(let n=0;n<6;n++)film('e',eMS);add('e',260,{i:0});add('thanks',4600,{});film('o',oMS,true);film('s',sMS,true);film('a',aMS,true);
+  if(rain){film('p',pMS,true);add('unface',420,{});add('open',900,{})}add('turn',480,{i0:3,i1:6});if(rain){add('go',legOf(IN1),{R:IN1});film('down',opMS,true);add('go',legOf(IN0),{R:IN0,shut:1})}else add('go',LEG,{R:INW});
+  const t1=950, t2=t1+250;let at=t2+750;for(const s of plan_){s.t=at;at+=s.ms}const go_=plan_[plan_.length-1], home_=plan_.find((s)=>s.k==='go'), turn_=plan_.find((s)=>s.k==='turn'), shutAt=go_.t+go_.ms-60, t8=at+650, t9=t8+t1;
+  let t0=performance.now(),over=false,raf=0,foot=-1,said={},now_=0;const cell=document.createElement('canvas'), cc=cell.getContext('2d');
+  const done=()=>{if(over)return;over=true;cancelAnimationFrame(raf);voice?.pause();walking=null;cv.style.transition='opacity .35s';cv.style.opacity=0;setTimeout(()=>cv.remove(),380);skip.remove();bub.remove();town_.classList.remove('trek');town_.style.transform='';document.documentElement.style.overflow='';end();dress();nextAct=performance.now()+9e3};skip.onclick=done;
+  /** Draws one picture of a sheet: cols and rows, then its own size in dots, and where its foot is. */
+  const put=(im,cols,rows,n,g,k,W,H,fx,fy,lit,soft=1)=>{const FW=im.width/cols,FH=im.height/rows,z=g.u*U/78*k;let src=im,sx=n%cols*FW,sy=Math.floor(n/cols)*FH;if(lit<1){const w1=Math.round(FW),h1=Math.round(FH);if(cell.width!==w1||cell.height!==h1){cell.width=w1;cell.height=h1}cc.globalCompositeOperation='source-over';cc.clearRect(0,0,w1,h1);cc.drawImage(im,sx,sy,FW,FH,0,0,w1,h1);cc.globalCompositeOperation='source-atop';cc.fillStyle=`rgba(12,22,66,${(1-lit).toFixed(3)})`;cc.fillRect(0,0,w1,h1);src=cell;sx=sy=0}
+    c.globalAlpha=soft;c.drawImage(src,sx,sy,FW,FH,g.x-fx*z,g.y-fy*z,W*z,H*z);c.globalAlpha=1};
+  const solo=(im,n,pos,big,rows,lit)=>{const g=spotOn(pos.x,pos.y,pos.z||0);put(im,6,rows,n,g,1.0,big?620:400,big?740:560,big?310:200,big?694.6:514.6,lit)};       // the child by himself, as on every other walk
+  const under=(x0,x1,top,g)=>{const M=c.getTransform(),d=M.a/dpr,m=g.u*U*d,X=M.e/dpr+g.x*d,Y=M.f/dpr+g.y*d;walking={l:X+x0*m,r:X+x1*m,y:Y-top*m,h:top*m,w:1.6*m,t:performance.now()}};
+  const spot=(pos,a=.5)=>{const g=spotOn(pos.x,pos.y,pos.z||0),o=g.u*tall*.17;c.save();c.translate(g.x,g.y-o*.06);c.scale(1,.36);const f=c.createRadialGradient(0,0,0,0,0,o);f.addColorStop(0,`rgba(8,26,8,${a})`);f.addColorStop(1,'rgba(8,26,8,0)');c.fillStyle=f;c.fillRect(-o,-o,2*o,2*o);c.restore()};
+  const arch=()=>{const w=D.r-D.l;c.beginPath();c.moveTo(D.l,D.b+1);c.lineTo(D.l,D.t+w*.62);c.bezierCurveTo(D.l,D.t+w*.22,D.l+w*.22,D.t+w*.03,D.l+w/2,D.t);c.bezierCurveTo(D.r-w*.22,D.t+w*.03,D.r,D.t+w*.22,D.r,D.t+w*.62);c.lineTo(D.r,D.b+1);c.closePath()};
+  const server=(n,pos,lit,soft=1,shut=null)=>{const g=spotOn(pos.x,pos.y,pos.z||0), within=pos.y>D.y-.03;c.save();if(within){arch();c.clip()}if(shut!==null)put(G_,6,6,shut,g,1,860,980,414,907,lit,soft);else if(rain)put(R_,6,6,n,g,1,860,980,414,907,lit,soft);else put(W_,6,6,n,g,1,470,560,192,518,lit,soft);c.restore()};
+  const together=(im,cols,rows,n,lit,soft,big)=>{const g=spotOn(C.x,C.y);big?put(im,cols,rows,n,g,1,1010,980,427,907,lit,soft):put(im,cols,rows,n,g,1,790,600,317,538,lit,soft)};
+  // She passes behind the first lamp beside the path, so that lamp is drawn once more in front of her.
+  const lamp=(pos)=>{if(pos.x>-.45||pos.x<-1.5||pos.y<-3.4)return;c.save();c.translate(-110,470);c.scale(740/1036,480/672);c.beginPath();c.moveTo(325,76);c.lineTo(304,114);c.quadraticCurveTo(326,122,348,116);c.closePath();c.moveTo(348,131);c.ellipse(327,131,21,26,0,0,7);c.rect(321,150,12,66);c.moveTo(348,220);c.ellipse(327,220,21,9,0,0,7);c.clip();c.drawImage(path,0,0,1036,672);c.restore()};
+  let last=null;
+  function frame(){
+    if(r!==run)return done();const t_=now_=performance.now()-t0;let ix=plan_.findIndex((s)=>t_<s.t+s.ms);if(ix<0)ix=plan_.length;const s=t_<plan_[0].t?null:plan_[ix]??null;
+    const a=ease(part(t_,0,t1))*(1-ease(part(t_,t8,t9))), s1=A.s*Math.pow(B.s/A.s,a), m=B.s===A.s?a:(s1-A.s)/(B.s-A.s), near=ease(part(t_,turn_.t,turn_.t+1600))*(1-ease(part(t_,home_.t-500,home_.t+900)));
+    const Z=vw<vh?(rain?1.5:1.85):rain?1.7:2.1, g0=spotOn(C.x,C.y), E={s:S*Z,x:vw/2-(g0.x+16)*S*Z,y:vh*(rain?.74:.68)-g0.y*S*Z}, V={s:lin(s1,E.s,near),x:lin(lin(A.x,B.x,m),E.x,near),y:lin(lin(A.y,B.y,m),E.y,near)};
+    if(t_<t1+60||t_>t8){const z=V.s/p;town_.style.transform=`translate(${V.x-(A.x-T.left)*z-T.left}px,${V.y-(A.y-T.top)*z-T.top}px) scale(${z})`;cv.style.opacity=t_>t8?1-ease(part(t_,t8+t1*.38,t8+t1*.9)):ease(part(t_,t1*.12,t1*.62))}else cv.style.opacity=1;
+    c.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.x,dpr*V.y);
+    const gr=+($('town').style.getPropertyValue('--grey')||0), top=-V.y/V.s-5, left=-V.x/V.s-5, wide=vw/V.s+10, high=vh/V.s+10, sky=c.createLinearGradient(0,Math.min(-60,60-high*.45),0,60);
+    if(night){sky.addColorStop(0,'#0b1238');sky.addColorStop(1,'#2c3c86')}else{sky.addColorStop(0,'#1f8ff0');sky.addColorStop(.6,'#6cc6fb');sky.addColorStop(1,'#d5f1ff')}c.fillStyle=sky;c.fillRect(left,top,wide,high);if(gr){c.globalAlpha=gr*(night?.8:1);c.fillStyle=night?'#1b2540':'#93a2b2';c.fillRect(left,top,wide,high);c.globalAlpha=1}c.fillStyle=wx.lying?(night?'#4a5578':'#cfd8dd'):night?'#14532d':'#38b52b';c.fillRect(left,230,wide,2000);
+    if(closed()&&DECK){const hh=300-top, ww=hh*2.9;for(let X=left-((left-t_*.004)%ww+ww)%ww;X<left+wide;X+=ww)c.drawImage(DECK,X,top,ww+.5,hh);c.globalAlpha=night?.66:wx.storm?.42:.12;c.fillStyle=night?'#0d1428':'#36424f';c.fillRect(left,top,wide,300-top);c.globalAlpha=1}
+    else if(night){c.fillStyle='#fff';for(let i=0;i<90;i++){const h=(j)=>{const x=Math.sin(j*127.1)*43758.5453;return x-Math.floor(x)};c.globalAlpha=.5+.5*Math.abs(Math.sin(t_/900+i));const o=1.1+1.6*h(i+7);c.fillRect(-590+1700*h(i),40-560*h(i+50),o,o)}c.globalAlpha=1;c.drawImage(above,375,-120,92,92*above.height/above.width)}
+    else for(const [x,y,w] of [[330,-105,190],[-20,-165,150],[760,-120,210],[-420,-90,220]])c.drawImage(above,x+t_*.004,y,w,w*above.height/above.width);
+    c.drawImage(lawn,-590,-110,1700,1060);for(const x of [-590,1110]){if(x<0?left>x:left+wide<x)continue;c.save();c.translate(x,0);c.scale(-1,1);c.drawImage(lawn,x<0?0:-1700,-110,1700,1060);c.restore()}
+    if(top+high>948){c.save();c.translate(0,949);c.scale(1,-1);c.drawImage(lawn,0,lawn.height*.72,lawn.width,lawn.height*.28,-590,-1060*.28,1700,1060*.28);c.restore()}
+    c.drawImage(path,-110,470,740,480);
+    // the house and its door
+    const [qa,qb,qc,qd]=D.q, qw=qc-qa, qh=qd-qb, goIn=go_.t+go_.ms-1500, swing=Math.max(ease(part(t_,t2,t2+720))*(1-ease(part(t_,plan_[0].t+1900,plan_[0].t+2500))),ease(part(t_,goIn-700,goIn))*(1-ease(part(t_,shutAt+60,shutAt+600)))), f=Math.round(swing*8);
+    if(!f)c.drawImage(house,0,0,520,600);else{c.save();c.beginPath();c.rect(-5,-5,530,610);c.rect(qa/1.6+.8,qb/1.6+.8,qw/1.6-1.6,qh/1.6-1.6);c.clip('evenodd');c.drawImage(house,0,0,520,600);c.restore();c.drawImage(doors,(f-1)%4*qw,f>4?qh:0,qw,qh,qa/1.6,qb/1.6,qw/1.6,qh/1.6)}
+    const lit=night?.74:1, gm=spotOn(ME.x,ME.y), gc=spotOn(C.x,C.y), once=(k,fn)=>{if(!said[k]){said[k]=1;fn()}};walking=null;
+    if(swing>0)once('d1',()=>sfx('door-open',.8));if(t_>plan_[0].t+2300)once('d2',()=>sfx('door-close',.7));if(t_>goIn-660)once('d3',()=>sfx('door-open',.7));if(t_>shutAt+380)once('d4',()=>sfx('door-close',.85));
+    // the big umbrella, once it stands by itself
+    const planted=rain&&plan_.some((q)=>q.k==='a'&&t_>=q.t)&&t_<(plan_.filter((q)=>q.k==='p').slice(-pMS.length)[0]?.t??0);
+    const canopy=(i)=>{const im=para,FW=im.width/2,z=gc.u*U/78;c.drawImage(im,i*FW,0,FW,im.height,gc.x-427*z,gc.y-907*z,1010*z,980*z)};
+    const steps=(ph,vol)=>{const z=Math.floor(ph*2+.35);if(ph>.05&&z!==foot){foot=z;sfx('step'+(z%4),vol,.95+Math.random()*.1)}};
+    const alone=(n)=>{spot(ME);c.globalAlpha=night?.45:1;const z=gm.u*tall/6.45*10/300;c.drawImage(shade,(n>=24?n:24)%6*300,Math.floor((n>=24?n:24)/6)*150,300,150,gm.x-72*z,gm.y-115.5*z,300*z,150*z);c.globalAlpha=1;solo(go,n,ME,false,6,lit)};
+    const wet=(n)=>{spot(ME);solo(mineU,n,ME,true,6,lit);if(n<26)under(-1.45,3.3,5.4,gm)}, lying=()=>{const g=spotOn(ME.x-.36,ME.y-.10),z=gm.u*U/78;c.save();c.translate(g.x,g.y);c.rotate(-1.35);const FW=mineB.width/6,FH=mineB.height/8;c.beginPath();c.rect(-26*z,-150*z,64*z,170*z);c.clip();c.drawImage(mineB,0,0,1,1,0,0,.01,.01);c.restore()};
+    if(!s&&t_<plan_[0].t||s?.k==='come'){
+      if(rain)wet(24);else alone(24);
+      if(s){const ph=gait(t_-s.t,s.R.turns),pos=s.R.at(ground_(ph)/s.R.turns),n=Math.floor((ph%1)*12)%12;if(s.t===plan_[0].t||s.shut)foot=ph<.05?-1:foot;steps(ph,.42);spot(pos,.4);server(n,pos,lit,s===plan_[0]?part(t_,s.t,s.t+200):1,s.shut?n:null);lamp(pos)}
+    }else if(s?.k==='up'||s?.k==='down'){
+      wet(24);if(s.i===3)once(s.k,()=>cloth(s.k==='up'));spot(PORCH,.4);server(0,PORCH,lit,1,(s.k==='up'?24:30)+s.i);if(s.i>3)under(-3.9,4.2,5.7,spotOn(PORCH.x,PORCH.y));lamp(PORCH)
+    }else if(s?.k==='turn'){const u=ease(part(t_,s.t,s.t+s.ms)),i=Math.round(lin(s.i0,s.i1,u)),first=s.i0===0;
+      if(rain)wet(24);else alone(first?24+Math.round(u*2):26-Math.round(u*2));spot(HER,.4);server(24+i,HER,lit)
+    }else if(s?.k==='fold'||s?.k==='open'){const u=part(t_,s.t+60,s.t+s.ms-60),i=Math.min(8,Math.floor((s.k==='fold'?u:1-u)*8.999));once(s.k,()=>cloth(s.k==='open'));wet(24+i);spot(HER,.4);server(27,HER,lit);if(i>1)under(-4.1+3.96+.5,4.1+3.96+.5-4.4,5.7,gm)
+    }else if(s?.k==='face'||s?.k==='unface'){const u=ease(part(t_,s.t,s.t+s.ms));alone(s.k==='face'?24+Math.round(u*2):26-Math.round(u*2));spot(HER,.4);server(27,HER,lit)
+    }else if(s?.k==='go'||!s){
+      if(rain)wet(24);else alone(24);
+      if(s){const ph=gait(t_-s.t,s.R.turns),pos=s.R.at(ground_(ph)/s.R.turns),n=12+Math.floor((ph%1)*12)%12;steps(ph,.42);spot(pos,.4*(1-part(pos.y,D.y-.5,D.y)));server(n,pos,lit,s===go_?1-part(t_,s.t+s.ms-260,s.t+s.ms-40):1,s.shut?n:null);lamp(pos)}
+    }else{
+      const sheetOf={a:[A_,5,5,0],s:[A_,5,5,10],o:[E_,5,3,0],e:[E_,5,3,6],p:[P_,3,2,0]}, cur=s.k==='bismillah'||s.k==='thanks'?{k:'o',i:5}:s, prev=plan_[ix-1], pv=prev&&(prev.k==='bismillah'||prev.k==='thanks'?{k:'o',i:5}:prev);
+      if(planted){canopy(0);under(-4.0,4.1,5.7,gc)}
+      const [im,cols,rows,o]=sheetOf[cur.k], blend=Math.min(140,s.ms*.45), u=pv&&sheetOf[pv.k]&&(pv.k!=='p')===(cur.k!=='p')?ease((t_-s.t)/blend):1;
+      if(u<1){const q=sheetOf[pv.k];together(q[0],q[1],q[2],q[3]+pv.i,lit,1,pv.k==='p')}together(im,cols,rows,o+cur.i,lit,u,cur.k==='p');if(cur.k==='p')under(-3.6,4.6,5.7,gc);
+      if(planted)canopy(1);
+      if(s.k==='bismillah')once('b1',()=>{speakUp('بِسْمِ ٱللَّٰهِ',true);bless(1)});if(s.k==='e')once('b2',hushUp);if(s.k==='thanks')once('b3',()=>{speakUp('ٱلْحَمْدُ لِلَّٰهِ',true);bless(2)});if(s.k==='o'&&said.b3)once('b4',hushUp);
+      if(s.k==='s'&&s.i===4)once('c'+(said.b3?2:1),()=>cloth(!said.b3));
+    }
+    if(t_>t1)once('hi',()=>{speakUp(w(MEALS[kind][1]));say(w(MEALS[kind][1]))});if(s?.k==='a'||s?.k==='fold')once('hi2',hushUp);
+    if(t_>=t9)return done();raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);
 }
