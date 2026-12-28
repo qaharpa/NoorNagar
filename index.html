@@ -1551,7 +1551,7 @@ const been={};
 function cloth(up){if(!sound)return;try{const x=audio(), n=Math.floor(x.sampleRate*.34), b=x.createBuffer(1,n,x.sampleRate), q=b.getChannelData(0);for(let i=0;i<n;i++){const u=i/n;q[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,u*1.05))**2*(up?u**.6:(1-u)**.6)}const o=x.createBufferSource(), f=x.createBiquadFilter(), g=x.createGain();o.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(up?420:900,x.currentTime);f.frequency.exponentialRampToValueAtTime(up?1200:380,x.currentTime+.3);g.gain.value=.34;o.connect(f).connect(g).connect(x.destination);o.start();if(up)tone(190,.24,.06,'triangle')}catch{}}
 /** The pictures with the umbrella. u: coming with it open, and folding it. b: with it folded. f: coming without it. */
 const erPic=(kind,o)=>`er-${isGirl()?'girl':'boy'}-${o.includes('j')?'j':kind==='f'&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n'}-${kind}-${dressDay()}`;
-const JER=false;        // are the winter pictures ready?
+const JER=true;         // the winter pictures are ready
 /** The weather has changed: the child walks to the nearest house, and comes back dressed for it. */
 async function errand(to){
   const h=$('hero').getBoundingClientRect(), x=h.left+h.width/2, y=h.bottom, all=[...$('street').querySelectorAll('.house.home')].map((b)=>{const q=b.getBoundingClientRect();return {b,d:Math.hypot(q.left+q.width/2-x,q.bottom-y),seen:q.top>-40&&q.bottom<innerHeight+60}}).sort((a,b)=>b.seen-a.seen||a.d-b.d);
