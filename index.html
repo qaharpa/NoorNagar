@@ -685,6 +685,16 @@ function readSky(j){
 /** The town waits a moment for the first weather, so that it never opens in the sun when it is raining. */
 let skyKnown=false, tellSky;const skyReady=new Promise((ok)=>{tellSky=()=>{skyKnown=true;ok()}});
 async function askSky(){try{await askSky_()}finally{tellSky()}}
+/** One forecast alone often misses clouds, so ask several and follow the two cloudiest. A closed grey sky needs most of them to agree. */
+const CLOUDY=['icon_seamless','jma_seamless','ukmo_seamless','meteofrance_seamless','gfs_seamless','ecmwf_ifs025'];
+function readClouds(h,now=Date.now()){
+  const f=Math.max(0,Math.min(1,(now-Date.parse(h.time[0]+'Z'))/36e5));
+  const v=CLOUDY.map((m)=>h['cloud_cover_'+m]).filter((q)=>q&&q[0]!==null&&q[0]!==undefined).map((q)=>(q[0]+((q[1]??q[0])-q[0])*f)/100).sort((a,b)=>b-a);
+  if(v.length<3)return null;const mid=v[v.length>>1], top=(v[0]+v[1])/2;return mid>=.8?mid:Math.min(.78,top);
+}
+async function askClouds(){try{
+  const x=await fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),hourly:'cloud_cover',forecast_hours:2,models:CLOUDY.join()}),{credentials:'omit',signal:AbortSignal.timeout?.(6000)});
+  return x.ok?readClouds((await x.json()).hourly):null}catch{return null}}
 async function askSky_(){
   if(TEST.wx){wx=TEST.wx;dress();return}
   if(!KNOWN())return;const key=HERE.map((v)=>v.toFixed(1)).join(), old=store.get('wx',null);
@@ -692,7 +702,8 @@ async function askSky_(){
   if(old&&old.key===key&&Date.now()-old.w.at<72e5){wx=old.w;dress()}
   try{
     const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),current:'weather_code,cloud_cover,wind_speed_10m,apparent_temperature,snow_depth',hourly:'precipitation',past_hours:3,forecast_hours:1});
-    const x=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout?.(8000)});if(!x.ok)throw 0;wx=readSky(await x.json());store.set('wx',{key,w:wx});
+    const more=askClouds();
+    const x=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout?.(8000)});if(!x.ok)throw 0;const w=readSky(await x.json()), c=await more;if(c!==null&&!w.rain&&!w.snow&&!w.fog)w.cloud=c;wx=w;store.set('wx',{key,w});
   }catch{if(!(old&&old.key===key&&Date.now()-old.w.at<72e5))wx=FAIR}
   if(TEST.wx)wx=TEST.wx;dress();
 }
@@ -721,7 +732,7 @@ function dress(){
   const R=document.documentElement, st=$('town').style, grey=Math.max(0,Math.min(1,(wx.cloud-.45)/.5))*(wx.rain||wx.snow?1:.72), sun=sunAt(skyTime()).alt;
   R.style.setProperty('--grey',grey.toFixed(2));st.setProperty('--grey',grey.toFixed(2));st.setProperty('--cb',(1-(wx.storm?.56:.36)*grey*(wx.rain?1:.6)).toFixed(2));st.setProperty('--cs',(1-.75*grey).toFixed(2));st.setProperty('--fog',Math.max(wx.fog,wx.rain*.34,wx.snow*.42).toFixed(2));R.classList.toggle('closed',closed());st.setProperty('--db',(wx.storm?.60:wx.rain?.98-.26*wx.rain:wx.snow?1.22:1.12).toFixed(2));st.setProperty('--dd',SOUTH?'normal':'reverse');st.setProperty('--dw',Math.round(((parseFloat(st.getPropertyValue('--gy'))||300)+46)*2.9)+'px');if(closed())fetchPic('deck').then((q)=>{DECK=q}).catch(()=>{});st.setProperty('--white',wx.lying?1:0);
   R.classList.toggle('storm',wx.storm);if(R.classList.contains('white')!==!!wx.lying){R.classList.toggle('white',!!wx.lying);paintHouses()}R.classList.toggle('rainbow',wx.after&&wx.cloud<.8&&sun>1&&sun<50);R.classList.toggle('wetOn',!STILL&&(wx.rain>0||wx.snow>0));
-  const n=closed()||wx.cloud<.08?0:wx.cloud<.3?2:wx.cloud<.55?4:wx.cloud<.8?8:13;
+  const n=closed()||wx.cloud<.08?0:wx.cloud<.25?2:wx.cloud<.45?4:wx.cloud<.8?8:13;
   if($('clouds').children.length!==n){
     const Q=(i)=>{const x=Math.sin(i*91.7+3)*43758.5;return x-Math.floor(x)}, gy=parseFloat(st.getPropertyValue('--gy'))||300;
     $('clouds').innerHTML=Array.from({length:n},(_,i)=>{const w=(n>8?210:130)+Q(i)*(n>8?250:170), d=(230-w*.28)*(1.1-.05*Math.min(8,wx.wind/6));return `<img class="cloud" src="${pic('cloud')}" alt="" style="top:${Math.round(-30+(.06+.80*Q(i+40))*gy*.82)}px;width:${Math.round(w*(innerWidth<641?.72:1))}px;animation-duration:${Math.max(45,d).toFixed(0)}s;animation-delay:-${(((i+.5*Q(i+9))/n)*Math.max(45,d)).toFixed(1)}s">`}).join('');
