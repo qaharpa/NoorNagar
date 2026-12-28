@@ -698,7 +698,12 @@ async function askSky_(){
 }
 /** Winter by the calendar, away from the tropics, or simply a cold day anywhere. Never on a hot one. */
 const cold=()=>{const m=new Date().getMonth(), w=SOUTH?m>=5&&m<=7:m===11||m<=1, T=wx.temp;return T!==null&&T<13||T!==null&&T<22&&wx.rain>=.9||w&&Math.abs(HERE[0])>18&&(T===null||T<22)};
-const outfit=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
+const need=()=>(wx.rain>0||wx.snow>.3?'u':'')+(cold()?'j':'');
+/** What the child has on now. It changes only indoors: he walks to a house to fetch his umbrella, and brings it back when the rain is over. */
+let has=null, planned=0;const outfit=()=>has??need();
+function plan(ms=1500){if(planned)return;planned=setTimeout(()=>{planned=0;if(need()===has)return;
+  if($('town').hidden||document.hidden){has=null;worn='';return dress()}
+  if($('town').classList.contains('trek')||moving||$('party')||trip||!$('tsheet').hidden||document.querySelector('#pray,.sheet'))return plan(1200);errand(need())},ms)}
 const DRESSED={};
 /** The picture of a house. On special days it wears lights and bunting, put together once and kept. */
 function housePic(k){
@@ -721,6 +726,7 @@ function dress(){
     const Q=(i)=>{const x=Math.sin(i*91.7+3)*43758.5;return x-Math.floor(x)}, gy=parseFloat(st.getPropertyValue('--gy'))||300;
     $('clouds').innerHTML=Array.from({length:n},(_,i)=>{const w=(n>8?210:130)+Q(i)*(n>8?250:170), d=(230-w*.28)*(1.1-.05*Math.min(8,wx.wind/6));return `<img class="cloud" src="${pic('cloud')}" alt="" style="top:${Math.round(-30+(.06+.80*Q(i+40))*gy*.82)}px;width:${Math.round(w*(innerWidth<641?.72:1))}px;animation-duration:${Math.max(45,d).toFixed(0)}s;animation-delay:-${(((i+.5*Q(i+9))/n)*Math.max(45,d)).toFixed(1)}s">`}).join('');
   }
+  if(has===null||STILL||!kid?.who||!skyKnown||$('town').hidden||document.hidden)has=need();else if(need()!==has)plan();
   if(kid?.who){const o=outfit()+isGirl()+dressDay();if(o!==worn){worn=o;const im=new Image(), q=kidPic('wave');im.onload=()=>{if(kidPic('wave')!==q)return;$('hero').style.setProperty('--p',`url(${pic(q)})`);$('hero').classList.toggle('umb',outfit().startsWith('u'));place()};im.onerror=()=>{if(!q.includes('-n-'))$('hero').style.setProperty('--p',`url(${pic(q.replace(/-(k|j)-/,'-n-'))})`)};im.src=pic(q)}}
   if($('wx').isConnected&&lang){$('wx').textContent=t(home?'wxHome':KNOWN()?'wxCity':'wxNone');$('home2').textContent=t(home?'endHome':'useHome');showPrayer()}
   pour();
@@ -777,7 +783,7 @@ function fall(now){
 /** Where the umbrella keeps the rain off, on the screen: from its edge down to the feet. */
 let walking=null;
 function shelter(){
-  if(!outfit().startsWith('u'))return null;if(walking)return performance.now()-walking.t<120?walking:null;
+  if(walking){if(performance.now()-walking.t<120)return walking;walking=null}if(!outfit().startsWith('u'))return null;
   const h=$('hero');if(!h.classList.contains('umb')||document.querySelector('.trek'))return null;const b=h.getBoundingClientRect(), m=b.left+b.width/2, f=document.documentElement.dir==='rtl'?-1:1, l=m-.80*b.width*f, r=m+.33*b.width*f;return {l:Math.min(l,r),r:Math.max(l,r),y:b.bottom-1.05*b.height,h:1.05*b.height,w:b.width};
 }
 /** A storm far away. The bolt and its glow rise and fade slowly, because sharp flashes are bad for small children, and the thunder comes a few seconds later. */
@@ -1526,12 +1532,24 @@ const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-
 /** Fetches the walking pictures quietly, once the town has settled. */
 function warm(){const r=run;setTimeout(async()=>{for(const b of [...$('street').children]){for(const n of tripPics(b.dataset.g)){if(r!==run)return;await fetchPic(n).catch(()=>{})}}for(const n of NOISES)ac&&noise(n)},900)}
 const been={};
-async function visit(b){
-  const k=b.dataset.g, D=DOOR[art(k)], town_=$('town');
-  if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return open(k,true);
-  const r=++run;say('');quiet();
-  const got=await Promise.race([Promise.all(tripPics(k).map(fetchPic)).catch(()=>null),nap(2500).then(()=>null)]);
-  if(r!==run)return;if(!got)return open(k,true);
+/** A soft rush of cloth, when the umbrella opens or closes. */
+function cloth(up){if(!sound)return;try{const x=audio(), n=Math.floor(x.sampleRate*.34), b=x.createBuffer(1,n,x.sampleRate), q=b.getChannelData(0);for(let i=0;i<n;i++){const u=i/n;q[i]=(Math.random()*2-1)*Math.sin(Math.PI*Math.min(1,u*1.05))**2*(up?u**.6:(1-u)**.6)}const o=x.createBufferSource(), f=x.createBiquadFilter(), g=x.createGain();o.buffer=b;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(up?420:900,x.currentTime);f.frequency.exponentialRampToValueAtTime(up?1200:380,x.currentTime+.3);g.gain.value=.34;o.connect(f).connect(g).connect(x.destination);o.start();if(up)tone(190,.24,.06,'triangle')}catch{}}
+/** The pictures with the umbrella. u: coming with it open, and folding it. b: with it folded. f: coming without it. */
+const erPic=(kind,o)=>`er-${isGirl()?'girl':'boy'}-${o.includes('j')?'j':kind==='f'&&!isGirl()&&(feast()==='jumuah'||feast()==='eid')?'k':'n'}-${kind}-${dressDay()}`;
+const JER=false;        // are the winter pictures ready?
+/** The weather has changed: the child walks to the nearest house, and comes back dressed for it. */
+async function errand(to){
+  const h=$('hero').getBoundingClientRect(), x=h.left+h.width/2, y=h.bottom, all=[...$('street').querySelectorAll('.house:not(.tent)')].filter((b)=>b.dataset.g!=='shop').map((b)=>{const q=b.getBoundingClientRect();return {b,d:Math.hypot(q.left+q.width/2-x,q.bottom-y),seen:q.top>-40&&q.bottom<innerHeight+60}}).sort((a,b)=>b.seen-a.seen||a.d-b.d);
+  const end=()=>{has=to;worn='';dress()};if(!all.length||!JER&&(has+to).includes('j'))return end();try{await visit(all[0].b,to)}catch(e){console.warn(e);end()}
+}
+async function visit(b,to){
+  const k=b.dataset.g, D=DOOR[art(k)], town_=$('town'), chore=to!==undefined, U_=outfit().startsWith('u'), U0=U_&&(JER||!outfit().includes('j')), U1=chore&&to.startsWith('u'), dressed=()=>{has=to;worn='';dress()};
+  if(!D||town_.classList.contains('trek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return chore?dressed():open(k,true);
+  if(!chore){++run;say('');quiet()}const r=run;
+  const extra=[...(U0?[erPic('u',outfit()),erPic('b',outfit())]:[]),...(U1?[erPic('u',to),erPic('b',to)]:chore?[erPic('f',to)]:[])], tp_=tripPics(k);
+  const got=await Promise.race([Promise.all([...tp_,...extra].map(fetchPic)).catch(()=>null),nap(chore?9000:4000).then(()=>null)]);
+  if(r!==run||chore&&(town_.hidden||town_.classList.contains('trek')))return chore?dressed():undefined;if(!got)return chore?dressed():open(k,true);
+  const IN=U0?{u:got[tp_.length],b:got[tp_.length+1]}:{}, OUT_=got.slice(tp_.length+(U0?2:0)), OUT=U1?{u:OUT_[0],b:OUT_[1]}:{f:OUT_[0]};
   for(const n of NOISES)noise(n);
   let lights=null;if(feast()&&art(k)===k)fetchPic(`fx-${feast()}-${k}${dark?'-n':''}`).then((q)=>{lights=q}).catch(()=>{});
   const [walker,shade,lawn,path,house,doors,above,counter]=got, night=dark, shop=k==='shop';
@@ -1544,33 +1562,40 @@ async function visit(b){
   const veil=document.createElement('div');veil.id='veil';const skip=document.createElement('button');skip.id='skip';skip.setAttribute('aria-label',t('more'));
   document.body.append(cv,veil,skip);town_.classList.add('trek');document.documentElement.style.overflow='hidden';
   let raf=0,over=false;
-  const done=()=>{if(over)return;over=true;cancelAnimationFrame(raf);cv.remove();skip.remove();town_.classList.remove('trek');town_.style.transform='';document.documentElement.style.overflow='';veil.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.style.opacity=0;setTimeout(()=>veil.remove(),400)}))};
-  skip.onclick=()=>{if(r!==run)return done();done();open(k,true)};
+  const done=()=>{if(over)return;over=true;if(chore){cancelAnimationFrame(raf);if(has!==to)dressed();cv.style.transition='opacity .35s';cv.style.opacity=0;setTimeout(()=>cv.remove(),380);skip.remove();veil.remove();town_.classList.remove('trek');town_.style.transform='';document.documentElement.style.overflow='';return}cancelAnimationFrame(raf);cv.remove();skip.remove();town_.classList.remove('trek');town_.style.transform='';document.documentElement.style.overflow='';veil.style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.style.opacity=0;setTimeout(()=>veil.remove(),400)}))};
+  skip.onclick=()=>{if(r!==run||chore)return done();done();open(k,true)};
   // The child: tall enough for the door, and walking up the middle of the path to the side where the handle is.
   const tall=Math.min(.98,D.h*.93), stride=STRIDE*tall, bend=(y)=>.30*Math.sin((y+1)*.95)*ease(Math.max(0,Math.min(1,(-1.2-y)/2)));
-  const stand={x:D.x+D.w*.36+.05,y:D.y-.46}, from=Math.max(-4.1,stand.y-stride*(been[k]?3.5:6));been[k]=1;
+  const stand={x:D.x+D.w*.36+.05,y:D.y-.46}, from=Math.max(-4.1,stand.y-stride*(chore?4:been[k]?3.5:6));if(!chore)been[k]=1;
   const way=[];for(let i=0;i<=80;i++){const y=lin(from,stand.y,i/80);way.push({x:lin(bend(y),stand.x,ease(part(y,stand.y-1.1,stand.y))),y,z:0})}
   const inside=[];for(let i=0;i<=40;i++){const u=i/40,y=lin(stand.y,D.y+(shop?.36:.60),u);inside.push({x:shop?lin(stand.x,D.x,ease(Math.min(1,u*1.8))):lin(lin(stand.x,D.x+.02,ease(Math.min(1,u*2.2))),D.x+D.w*.62,ease(part(u,.55,1))),y,z:shop?0:.09*ease(part(y,D.y-.36,D.y-.12))})}
   const route=(P)=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y));const all=L[L.length-1], turns=Math.max(.5,Math.round(all/stride*2)/2);
     return {turns,at:(u)=>{const d=Math.max(0,Math.min(1,u))*all;let i=1;while(i<L.length-1&&L[i]<d)i++;const v=(d-L[i-1])/((L[i]-L[i-1])||1),a=P[i-1],e=P[i];return {x:lin(a.x,e.x,v),y:lin(a.y,e.y,v),z:lin(a.z,e.z,v)}}}};
-  const R1=route(way), R2=route(inside), PACE=570;
+  const R1=route(way), R2=route(inside), PACE=chore&&U1&&!U0?480:570, R3=route([...inside].reverse()), R4=route([...way].reverse());
   const SH=[258,100,415];
   /** Turns of the walk made after some time: a soft start and a soft stop. */
   const gait=(ms,turns)=>{const len=turns*PACE+260, a=260, x=Math.max(0,Math.min(len,ms));const v=x<a?x*x/(2*a):x>len-a?(len-a)-(len-x)*(len-x)/(2*a):x-a/2;return v/(len-a)*turns};
   const ground_=(ph)=>{const n=Math.floor(ph),f=(ph-n)*48,i=Math.floor(f);return n+lin(ADV[i],ADV[Math.min(48,i+1)],f-i)};
   // When each thing happens, in milliseconds.
-  const t1=950,tp=750,tq=tp+850,tr=1300,t2=tr+560,t3=t2+R1.turns*PACE+260,t4=t3+400,t5=t4+720,t6=t5+R2.turns*PACE+260,t7=t6+(shop?120:0),t8=t7+560,t9=t8+(shop?1100:650);
-  const cell=document.createElement('canvas');const UMB=outfit().startsWith('u'), CW=UMB?620:400, CH=UMB?740:560, FW=walker.width/6, FH=walker.height/6;cell.width=CW;cell.height=CH;const cc=cell.getContext('2d',{willReadFrequently:false});
+  const F0=chore&&U0?1100:0, F1=!chore&&U0?950:0;        // folding it: before he sets off, or at the door
+  const t1=950,tp=750,tq=tp+850,tr=1300+F0,t2=tr+560,t3=t2+R1.turns*PACE+260,tf=t3+F1,t4=tf+400,t5=t4+720,t6=t5+R2.turns*PACE+260,t7=t6+(shop?120:0),t8=t7+560,t9=t8+(shop?1100:650);
+  // The way back: out of the door, one step away from it to open the umbrella, and home.
+  const e1=t6+1500, e2=e1+R3.turns*PACE+260, STEP=U1?1:0, e3=e2+(STEP?STEP*PACE+260:0), e4=e3+(U1?1050:0), e5=e4+(R4.turns-STEP)*PACE+260, e6=e5+250, e7=e6+t1;
+  const cell=document.createElement('canvas'), cc=cell.getContext('2d',{willReadFrequently:false});
+  /** The sheets: how many rows, whether there is room for an umbrella, and which shadow goes with each picture. */
+  const GO={im:walker,rows:6,big:U_,open:()=>U_?1:0,shade:(n)=>n}, near_=(n)=>(n+12)%24;
+  const sheetU=(im)=>({im,rows:6,big:true,front:true,open:(n)=>n<24?1:Math.max(0,1-(n-24)*.34),shade:(n)=>n<24?near_(n):24}), sheetB=(im)=>({im,rows:8,big:true,open:(n)=>n<34?0:Math.max(0,1-(n-34)*.34),shade:(n)=>n<12?near_(n*2):n<24?(n-12)*2:n<34?n:30}), sheetF=(im)=>({im,rows:4,big:false,front:true,open:()=>0,shade:near_});
+  const INb=IN.b&&sheetB(IN.b), INu=IN.u&&sheetU(IN.u), OUTu=OUT.u&&sheetU(OUT.u), OUTb=OUT.b&&sheetB(OUT.b), OUTf=OUT.f&&sheetF(OUT.f);
   const trail=document.createElement('canvas');trail.width=path.width;trail.height=path.height;const tc=trail.getContext('2d');
   const PX=-110,PY=470,PW=740,PH=480;                     // where the path picture lies
   const rnd=(i)=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
   const arch=()=>{const w=D.r-D.l;c.beginPath();if(shop)c.rect(D.l,D.t,w,D.b-D.t);else{c.moveTo(D.l,D.b+1);c.lineTo(D.l,D.t+w*.62);c.bezierCurveTo(D.l,D.t+w*.22,D.l+w*.22,D.t+w*.03,D.l+w/2,D.t);c.bezierCurveTo(D.r-w*.22,D.t+w*.03,D.r,D.t+w*.22,D.r,D.t+w*.62);c.lineTo(D.r,D.b+1);c.closePath()}};
-  let t0=performance.now(),foot=-1,opened=false,shut=false;
-  function child(pos,n,lit,lift=0,soft=1){
-    const g=spotOn(pos.x,pos.y,pos.z), m=g.u*tall/6.45;                 // how large one unit of the child is here
-    cc.globalCompositeOperation='source-over';cc.clearRect(0,0,CW,CH);cc.drawImage(walker,n%6*FW,Math.floor(n/6)*FH,FW,FH,0,0,CW,CH);
+  let t0=performance.now(),foot=-1,opened=false,shut=false,rush=0;
+  function child(pos,n,lit,lift=0,soft=1,sh=GO){
+    const g=spotOn(pos.x,pos.y,pos.z), m=g.u*tall/6.45, CW=sh.big?620:400, CH=sh.big?740:560, FW=sh.im.width/6, FH=sh.im.height/sh.rows;                 // how large one unit of the child is here
+    if(cell.width!==CW||cell.height!==CH){cell.width=CW;cell.height=CH}cc.globalCompositeOperation='source-over';cc.clearRect(0,0,CW,CH);cc.drawImage(sh.im,n%6*FW,Math.floor(n/6)*FH,FW,FH,0,0,CW,CH);
     if(lit<1){cc.globalCompositeOperation='source-atop';cc.fillStyle=`rgba(12,22,66,${(1-lit).toFixed(3)})`;cc.fillRect(0,0,CW,CH)}
-    const z=m*5.2/400;c.globalAlpha=soft;if(UMB){const M=c.getTransform(),d=M.a/dpr,X=M.e/dpr+g.x*d,Y=M.f/dpr+g.y*d,q=z*d;walking={l:X-SH[0]*q,r:X+SH[1]*q,y:Y-SH[2]*q,h:SH[2]*q,w:280*q,t:performance.now()}}
+    const z=m*5.2/400, wide=sh.open(n);c.globalAlpha=soft;if(wide>.3){const M=c.getTransform(),d=M.a/dpr,X=M.e/dpr+g.x*d,Y=M.f/dpr+g.y*d,q=z*d,[a,b_]=sh.front?[SH[1],SH[0]]:SH, mid=(b_-a)/2, half=(a+b_)/2*wide;walking={l:X+(mid-half)*q,r:X+(mid+half)*q,y:Y-SH[2]*q,h:SH[2]*q,w:280*q,t:performance.now()}}else walking=null;
     c.drawImage(cell,g.x-CW/2*z,g.y-(CH-45.4)*z-lift,CW*z,CH*z);c.globalAlpha=1;
   }
   function shadow(pos,n,a){
@@ -1582,9 +1607,9 @@ async function visit(b){
     if(r!==run)return done();
     const t_=performance.now()-t0;
     // camera
-    const a=ease(part(t_,0,t1)), s1=A.s*Math.pow(B.s/A.s,a), m=B.s===A.s?a:(s1-A.s)/(B.s-A.s), n2=ease(part(t_,t2,t4+200));
+    const back=chore?ease(part(t_,e6,e7)):0, a=ease(part(t_,0,t1))*(1-back), s1=A.s*Math.pow(B.s/A.s,a), m=B.s===A.s?a:(s1-A.s)/(B.s-A.s), n2=ease(part(t_,t2,t4+200))*(chore?1-ease(part(t_,e2-300,e5-200)):1);
     const V={s:lin(s1,E.s,n2),x:lin(lin(A.x,B.x,m),E.x,n2),y:lin(lin(A.y,B.y,m),E.y,n2)};
-    if(t_<t1+60){const z=V.s/p;town_.style.transform=`translate(${V.x-(A.x-T.left)*z-T.left}px,${V.y-(A.y-T.top)*z-T.top}px) scale(${z})`;cv.style.opacity=ease(part(t_,t1*.12,t1*.62))}else cv.style.opacity=1;
+    if(t_<t1+60){const z=V.s/p;town_.style.transform=`translate(${V.x-(A.x-T.left)*z-T.left}px,${V.y-(A.y-T.top)*z-T.top}px) scale(${z})`;cv.style.opacity=ease(part(t_,t1*.12,t1*.62))}else if(back){const z=V.s/p;if(has!==to)dressed();town_.style.transform=`translate(${V.x-(A.x-T.left)*z-T.left}px,${V.y-(A.y-T.top)*z-T.top}px) scale(${z})`;cv.style.opacity=1-ease(part(t_,e6+t1*.38,e6+t1*.9))}else cv.style.opacity=1;
     c.setTransform(dpr*V.s,0,0,dpr*V.s,dpr*V.x,dpr*V.y);
     // sky
     const gr=+($('town').style.getPropertyValue('--grey')||0), top=-V.y/V.s-5, left=-V.x/V.s-5, wide=vw/V.s+10, high=vh/V.s+10, sky=c.createLinearGradient(0,Math.min(-60,60-high*.45),0,60);
@@ -1603,29 +1628,42 @@ async function visit(b){
     else if(u>0){const e=1-ease(u)*1.12, H=trail.height;tc.globalCompositeOperation='source-over';tc.clearRect(0,0,trail.width,H);tc.drawImage(path,0,0);tc.globalCompositeOperation='destination-in';const f=tc.createLinearGradient(0,(e-.02)*H,0,(e+.10)*H);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'#000');tc.fillStyle=f;tc.fillRect(0,0,trail.width,H);c.drawImage(trail,PX,PY,PW,PH);
       c.fillStyle='#fff6c0';for(let i=0;i<16;i++){const l=(t_/420+rnd(i))%1, y=PY+PH*(e+.05)-l*26, z=(1-l)*(2.2+2.4*rnd(i+3))*(.6+(y-480)/420);if(y>500){c.globalAlpha=1-l;c.beginPath();c.arc(260+(rnd(i+9)-.5)*150*(.6+(y-480)/300),y,Math.max(.3,z),0,7);c.fill()}}c.globalAlpha=1}
     // the house and its door
-    const swing=t_<t4?0:t_<t5?ease(part(t_,t4,t5)):t_<t7?1:1-ease(part(t_,t7,t8)), f=Math.round(swing*8), [qa,qb,qc,qd]=D.q, qw=qc-qa, qh=qd-qb;
+    const c7=chore?e2+(U1?250:60):t7, swing=t_<t4?0:t_<t5?ease(part(t_,t4,t5)):t_<c7?1:1-ease(part(t_,c7,c7+560)), f=Math.round(swing*8), [qa,qb,qc,qd]=D.q, qw=qc-qa, qh=qd-qb;
     if(!f)c.drawImage(house,0,0,520,600);
     else{c.save();c.beginPath();c.rect(-5,-5,530,610);c.rect(qa/1.6+.8,qb/1.6+.8,qw/1.6-1.6,qh/1.6-1.6);c.clip('evenodd');c.drawImage(house,0,0,520,600);c.restore();c.drawImage(doors,(f-1)%4*qw,f>4?qh:0,qw,qh,qa/1.6,qb/1.6,qw/1.6,qh/1.6)}
     if(lights)c.drawImage(lights,0,0,520,600);
     if(u>=1&&(k==='wudu'||k==='dua')){c.save();c.beginPath();c.moveTo(123.6,525.5);c.lineTo(138,557);c.quadraticCurveTo(139.5,570,130,580);c.lineTo(117,580);c.quadraticCurveTo(107.5,570,109,557);c.closePath();c.clip();c.drawImage(path,PX,PY,PW,PH);c.restore()}   // the near lamp stands in front of the fountain and the book
     // the child
-    let pos,n,ph=0,lift=0,walking=false;
-    if(t_<t2){pos=R1.at(0);n=24+Math.round(ease(part(t_,tr,t2))*6)}
-    else if(t_<t3){ph=gait(t_-t2,R1.turns);pos=R1.at(ground_(ph)/R1.turns);walking=true}
-    else if(t_<t5){pos=R1.at(1);const e=t_<t4?part(t_,t3+60,t3+330):1-part(t_,t4+260,t5-120);n=e<.15?30:31+Math.min(2,Math.floor(e*2.99))}
-    else if(t_<t6){ph=gait(t_-t5,R2.turns);pos=R2.at(ground_(ph)/R2.turns);walking=true}
-    else{pos=R2.at(1);n=shop?24+Math.round((1-ease(part(t_,t6,t6+520)))*6):30}
-    if(walking){n=Math.floor((ph%1)*24)%24;const z=Math.floor(ph*2+.35);if(ph>.05&&z!==foot){foot=z;sfx('step'+(z%4),t_>=t5?.5:.62,.95+Math.random()*.1)}}
+    let pos,n,ph=0,lift=0,steps=false,sh=GO,gone=false;const folding=(t0_,ms,rev)=>{const u=part(t_,t0_,t0_+ms), i=Math.min(8,Math.floor((rev?1-u:u)*8.999));return i};
+    if(chore&&t_>=t6){                       // inside, and then out again
+      if(t_<e1){pos=R3.at(0);n=0;gone=true}
+      else if(t_<e2){ph=gait(t_-e1,R3.turns);pos=R3.at(ground_(ph)/R3.turns);sh=U1?OUTb:OUTf;n=U1?Math.floor((ph%1)*12)%12:Math.floor((ph%1)*24)%24;steps=true}
+      else if(t_<e3){ph=gait(t_-e2,STEP);pos=R4.at(ground_(ph)/R4.turns);sh=OUTb;n=Math.floor((ph%1)*12)%12;steps=true}
+      else if(t_<e4){pos=R4.at(ground_(STEP)/R4.turns);sh=OUTu;n=24+folding(e3+150,700,true)}
+      else if(t_<e5){ph=STEP+gait(t_-e4,R4.turns-STEP);pos=R4.at(ground_(ph)/R4.turns);sh=U1?OUTu:OUTf;n=Math.floor((ph%1)*24)%24;steps=true}
+      else{pos=R4.at(1);sh=U1?OUTu:OUTf;n=U1?24:0}
+    }
+    else if(t_<tr-60&&F0){pos=R1.at(0);sh=INu;n=24+folding(tr-F0-60,800,false)}
+    else if(t_<t2){pos=R1.at(0);const i=Math.round(ease(part(t_,tr,t2))*6);n=24+i;if(F0)sh=INb}
+    else if(t_<t3){ph=gait(t_-t2,R1.turns);pos=R1.at(ground_(ph)/R1.turns);steps=true;if(F0)sh=INb}
+    else if(t_<tf){pos=R1.at(1);sh=INb;n=34+folding(t3+90,760,false)}
+    else if(t_<t5){pos=R1.at(1);const e=t_<t4?part(t_,tf+60,tf+330):1-part(t_,t4+260,t5-120);n=e<.15?30:31+Math.min(2,Math.floor(e*2.99));if(U0)sh=INb}
+    else if(t_<t6){ph=gait(t_-t5,R2.turns);pos=R2.at(ground_(ph)/R2.turns);steps=true;if(U0)sh=INb}
+    else{pos=R2.at(1);n=shop?24+Math.round((1-ease(part(t_,t6,t6+520)))*6):30;if(U0)sh=INb}
+    if(steps){if(sh===GO)n=Math.floor((ph%1)*24)%24;else if(sh===INb)n=12+Math.floor((ph%1)*12)%12;const z=Math.floor(ph*2+.35);if(ph>.05&&z!==foot){foot=z;sfx('step'+(z%4),t_>=t5?.5:.62,.95+Math.random()*.1)}}
     const within=pos.y>D.y-.03, lit=night?lin(.72,.96,within?1:part(t_,t4+150,t5)*.75):1;
-    if(!within){const e=part(pos.y,D.y-.55,D.y-.1);shadow(pos,n,1-e*.8);child(pos,n,lit)}
+    if(!within){const e=part(pos.y,D.y-.55,D.y-.1);shadow(pos,sh.shade(n),1-e*.8);child(pos,n,lit,0,1,sh)}
     else if(shop){
       if(t_>=t8-60)lift=spotOn(pos.x,pos.y).u*.62*ease(part(t_,t8-60,t8+460));
-      if(t_<t7+300)shadow(pos,n,.5);child(pos,n,lit,lift);
+      if(t_<t7+300)shadow(pos,sh.shade(n),.5);child(pos,n,lit,lift,1,sh);
       if(t_>=t6){c.save();if(swing>.45){c.beginPath();c.rect(-5,-5,530,610);c.rect(D.l,360,D.r-D.l,240);c.clip('evenodd')}c.drawImage(counter,0,0,520,600);c.restore()}
     }
-    else if(t_<t6){c.save();arch();c.clip();shadow(pos,n,.45);child(pos,n,lit,0,1-part(t_,t6-200,t6));c.restore()}
+    else if(!gone&&(t_<t6||chore)){c.save();arch();c.clip();shadow(pos,sh.shade(n),.45);child(pos,n,lit,0,t_<t6?1-part(t_,t6-200,t6):part(t_,e1,e1+200),sh);c.restore()}
+    if(gone)walking=null;
     if(!opened&&t_>=t4-60){opened=true;sfx('door-open',.85)}
-    if(!shut&&t_>=t7){shut=true;sfx('door-close',.95)}
+    if(!shut&&t_>=c7+(chore?200:0)){shut=true;sfx('door-close',chore?.6:.95)}
+    if(F0+F1&&!rush&&t_>=(F0?tr-F0:t3+120)){rush=1;cloth(false)}if(U1&&rush<2&&t_>=e3+180){rush=2;cloth(true)}
+    if(chore){if(t_>=e7)return done();raf=requestAnimationFrame(frame);return}
     if(t_>=t9-330)veil.style.opacity=1;
     if(t_>=t9){done();return open(k,true)}
     raf=requestAnimationFrame(frame);
