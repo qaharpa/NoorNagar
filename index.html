@@ -121,6 +121,7 @@ h1{font-size:clamp(40px,8vw,64px);color:#fff;-webkit-text-stroke:9px var(--viole
 /* Only after rain, when the sun is out again. */
 .bow{transition:opacity 2.5s;opacity:0}.rainbow:not(.dark) .bow{opacity:.5}
 .dark .cloud{opacity:calc(.4 + .35*var(--grey,0));filter:brightness(calc(.5*var(--cb,1))) saturate(calc(1.5*var(--cs,1)))}
+#start.wait{animation:startWait 1s ease-in-out infinite alternate}@keyframes startWait{to{transform:scale(.96);opacity:.8}}
 /* ---- Weather. --grey, --cb, --cs and --fog are set by dress() from the real weather. */
 #veil2{position:absolute;inset:0;opacity:var(--grey,0);transition:opacity 2.5s;background:linear-gradient(#6d7d90,#93a2b2 calc(var(--gy,300px)*.7),#b9c4cd calc(var(--gy,300px) + 20px))}
 .dark #veil2{background:linear-gradient(#10172a,#1b2540 calc(var(--gy,300px)*.7),#2b3655 calc(var(--gy,300px) + 20px));opacity:calc(var(--grey,0)*.95)}
@@ -681,7 +682,10 @@ function readSky(j){
   const past=(j.hourly?.precipitation??[]).slice(0,-1).some((v)=>v>=.2);
   return {cloud:Math.max(c.cloud_cover/100,wet||white?.72:0),rain:wet,snow:white,fog:k===45||k===48?1:0,storm:k>=95,after:!wet&&!white&&past,wind:c.wind_speed_10m??8,temp:c.apparent_temperature??c.temperature_2m??null,lying:(c.snow_depth??0)>.02||white>0,at:Date.now()};
 }
-async function askSky(){
+/** The town waits a moment for the first weather, so that it never opens in the sun when it is raining. */
+let skyKnown=false, tellSky;const skyReady=new Promise((ok)=>{tellSky=()=>{skyKnown=true;ok()}});
+async function askSky(){try{await askSky_()}finally{tellSky()}}
+async function askSky_(){
   if(TEST.wx){wx=TEST.wx;dress();return}
   if(!KNOWN())return;const key=HERE.map((v)=>v.toFixed(1)).join(), old=store.get('wx',null);
   if(old&&old.key===key&&Date.now()-old.w.at<6e5*1.5){wx=old.w;dress();return}
@@ -822,7 +826,7 @@ function dayNightButton(){
   $('dayNight').setAttribute('aria-label',t(dark?'toDay':'toNight'));
   $('dayNight').innerHTML=dark?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ff9a00"/><path d="M12 1.5v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="#ff9a00" stroke-width="2.400" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11z" fill="#3b2aa8"/></svg>';
 }
-setInterval(sunset,3e4);setInterval(askSky,3e5);addEventListener('visibilitychange',()=>{if(!document.hidden){sunset();rouse();askSky();pour()}});
+setInterval(sunset,3e4);setInterval(askSky,3e5);queueMicrotask(askSky);addEventListener('visibilitychange',()=>{if(!document.hidden){sunset();rouse();askSky();pour()}});
 
 /** The moon is a real lunar map lit from tonight's true direction, so the crescent grows and shrinks through the Islamic month. */
 let moonPaint=()=>{}, moonTurn=()=>{};addEventListener('noor-place',()=>moonTurn());
@@ -2485,7 +2489,7 @@ function dua(r){
   loadClips(lang);const hi=()=>say(t('startSay'));
   // Some browsers allow sound at once. Others wait for a touch, so touching anywhere but the button says it too.
   try{const x=audio();setTimeout(()=>{if(x.state==='running'&&$('start'))hi()},500)}catch{}
-  p.onclick=(e)=>{if(!e.target.closest('#start'))return hi();p.onclick=null;good();if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
+  p.onclick=async(e)=>{if(!e.target.closest('#start'))return hi();p.onclick=null;good();if(!skyKnown){p.querySelector('#start').classList.add('wait');await Promise.race([skyReady,nap(3000)])}if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
 }
 }
 </script>
