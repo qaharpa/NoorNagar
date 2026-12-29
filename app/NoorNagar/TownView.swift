@@ -43,6 +43,24 @@ final class TownController: UIViewController, WKNavigationDelegate, WKUIDelegate
         web.load(URLRequest(url: Self.start))
     }
 
+    /// The page draws under the camera and the home line, but keeps its words and buttons away from them.
+    private var told = UIEdgeInsets(top: -1, left: 0, bottom: 0, right: 0)
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        tellEdges()
+    }
+    private func tellEdges(again: Bool = false) {
+        let edges = view.window?.safeAreaInsets ?? view.safeAreaInsets
+        guard again || edges != told else { return }
+        told = edges
+        web.evaluateJavaScript("""
+        for (const [k, v] of [['--st', \(edges.top)], ['--sr', \(edges.right)], ['--sb', \(edges.bottom)], ['--sl', \(edges.left)]]) document.documentElement.style.setProperty(k, v + 'px');
+        dispatchEvent(new Event('resize'));
+        """)
+    }
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { tellEdges(again: true) }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellEdges(again: true) }
+
     override var prefersHomeIndicatorAutoHidden: Bool { true }
 
     // MARK: Links that leave the app are for grown-ups
