@@ -411,6 +411,7 @@ const T={
   people:['People who have visited Noor Nagar','نور نگر آنے والے افراد','عدد زوّار نور نگر'],
   counting:['Visits are counted by a service called GoatCounter, without cookies. It isn’t told your child’s name, scores or recordings.','وزٹس کی گنتی GoatCounter نامی سروس کوکیز کے بغیر کرتی ہے۔ اسے بچے کا نام، اسکور یا ریکارڈنگ نہیں بتائی جاتی۔','تُحسب الزيارات عبر خدمة GoatCounter دون ملفات تعريف الارتباط، ولا يُرسل إليها اسم طفلك ولا نتائجه ولا تسجيلاته.'],
   p2:['There are no ads or accounts. Names, lanterns and scores are saved only on this device. The speaking voices are computer voices, which can sometimes say a word slightly wrong. They never read the Quran or duas. The Quran is recited by Mishary Alafasy, from EveryAyah.com, for personal and educational use.','اس میں نہ اشتہار ہیں نہ اکاؤنٹ۔ نام، لالٹینیں اور اسکور صرف اسی ڈیوائس پر محفوظ رہتے ہیں۔ بولنے والی آوازیں کمپیوٹر کی ہیں، اس لیے کبھی کوئی لفظ تھوڑا غلط ہو سکتا ہے۔ یہ قرآن یا دعائیں کبھی نہیں پڑھتیں۔ قرآن کی تلاوت مشاری العفاسی کی ہے (EveryAyah.com)، ذاتی اور تعلیمی استعمال کے لیے۔','لا إعلانات ولا حسابات. تُحفظ الأسماء والفوانيس والنتائج على هذا الجهاز فقط. الأصوات المتحدثة حاسوبية وقد تخطئ أحياناً في نطق كلمة، وهي لا تقرأ القرآن أو الأذكار أبداً. التلاوة بصوت مشاري العفاسي من EveryAyah.com للاستخدام الشخصي والتعليمي.'],
+  privacy:['Privacy policy','رازداری پالیسی','سياسة الخصوصية'],help:['Help and contact','مدد اور رابطہ','المساعدة والتواصل'],
   reset:['Clear this child’s lanterns and scores','اس بچے کی لالٹینیں اور اسکور صاف کریں','امسح فوانيس هذا الطفل ونتائجه'],
   home:['Back to town','واپس نگر','العودة إلى المدينة'],hear:['Hear it again','دوبارہ سنیں','اسمع مرة أخرى'],
   soundOn:['Turn sound on','آواز کھولیں','شغّل الصوت'],soundOff:['Turn sound off','آواز بند کریں','أوقف الصوت'],
@@ -1555,7 +1556,7 @@ function town(speakUp=true){
   wakeLife();game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
   if(kid&&!kid.who)return pickWho();
-  $('p3').innerHTML=CREDITS;{const f=$('codef');f.children[0].textContent=t('codeL');f.children[2].textContent=t('codeB');f.children[3].textContent=''}testBar();$('pv').textContent=t('counting');showPeople();worn='';$('fest').dataset.k='';garland();dress();
+  $('p3').innerHTML=`${link('https://qaharpa.github.io/NoorNagar/privacy.html#'+lang,t('privacy'))} · ${link('https://qaharpa.github.io/NoorNagar/support.html#'+lang,t('help'))}<br>`+CREDITS;{const f=$('codef');f.children[0].textContent=t('codeL');f.children[2].textContent=t('codeB');f.children[3].textContent=''}testBar();$('pv').textContent=t('counting');showPeople();worn='';$('fest').dataset.k='';garland();dress();
   delete $('reset').dataset.sure;$('who').hidden=true;$('me').innerHTML=`${face(kid)}<bdi>${esc(kid?.name??'')}</bdi>`;$('me').setAttribute('aria-label',`${kid?.name??''}. ${t('who')}`);
   for(const k of ['name','hello','by','pt','p1','p2','reset'])$(k).textContent=t(k);$('fest').dataset.k='';garland();
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.v===lang);
