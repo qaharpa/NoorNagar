@@ -626,6 +626,8 @@ const link=(u,x)=>`<a href="${u}" target="_blank" rel="noopener" style="color:in
 // ---- How many people have visited. The same counter as Halal Hai?, under its own name. Only on the live site, and nothing about the child is sent.
 /** The iPhone and iPad app carries this same page inside it. */
 const APP=location.protocol==='noor:';if(APP)document.documentElement.classList.add('app');
+/** In the app, the microphone and the place are asked for only after a sum that a grown-up can do. */
+const grownUp=async()=>{if(!APP)return true;try{return await webkit.messageHandlers.grownUp.postMessage(lang)}catch{return true}};
 const COUNTER='https://halalhai.goatcounter.com', LIVE=location.hostname==='qaharpa.github.io'&&!navigator.webdriver;
 const record=(q)=>fetch(`${COUNTER}/count?${new URLSearchParams({...q,rnd:Math.random().toString(36).slice(2)})}`,{credentials:'omit',cache:'no-store',keepalive:true}).then((x)=>x.ok,()=>false);
 let peopleNow=null;
@@ -1508,7 +1510,7 @@ function showPrayer(){
   $('ptimes').innerHTML=prayT?`<b>${t('todayTimes',home?t('yourArea'):cityHere()?.[0]??'')}</b><br>${FIVE.map((k)=>`${PN[k][LANGS.indexOf(lang)]} <bdi>${f(prayT[k])}</bdi>`).join(' · ')}<br>${t('masjidFirst')}`:t('noTimes');
   $('adh').textContent=t(adhanOn()?'adhanOff':'adhanOn');$('asr').textContent=t(asrShadow()===2?'asrStd':'asrHan');$('adh').hidden=$('asr').hidden=!prayT;
 }
-$('home2').onclick=()=>{if(home){moveHome(null);return}const b=$('home2');b.disabled=true;const end=(m)=>{b.disabled=false;if(m)$('wx').textContent=t(m)};if(!navigator.geolocation)return end('noHome');navigator.geolocation.getCurrentPosition((q)=>{end();moveHome([+q.coords.latitude.toFixed(1),+q.coords.longitude.toFixed(1)])},()=>end('noHome'),{maximumAge:36e5,timeout:12000})};
+$('home2').onclick=async()=>{if(home){moveHome(null);return}if(!await grownUp())return;const b=$('home2');b.disabled=true;const end=(m)=>{b.disabled=false;if(m)$('wx').textContent=t(m)};if(!navigator.geolocation)return end('noHome');navigator.geolocation.getCurrentPosition((q)=>{end();moveHome([+q.coords.latitude.toFixed(1),+q.coords.longitude.toFixed(1)])},()=>end('noHome'),{maximumAge:36e5,timeout:12000})};
 function town(speakUp=true){
   wakeLife();game=null;run++;say('');quiet();$('play').hidden=true;$('town').hidden=false;hang($('heavens'));
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
@@ -2467,6 +2469,7 @@ function deck(r,{title,show,list,end,help,all,own=()=>false,removed=()=>{},text}
     if($('del'))$('del').onclick=async()=>{await dropTape(s[0]);removed(s);list()};
     $('rec').onclick=async()=>{
       if(recorder){recorder.stop();return}
+      if(!await grownUp())return;
       try{
         hush();
         session('play-and-record');

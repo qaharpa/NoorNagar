@@ -7,13 +7,14 @@ struct TownView: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: TownController, context: Context) {}
 }
 
-final class TownController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+final class TownController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandlerWithReply {
     static let start = URL(string: "noor://town/index.html")!
     private var web: WKWebView!
 
     override func loadView() {
         let setup = WKWebViewConfiguration()
         setup.setURLSchemeHandler(BundleFiles(), forURLScheme: "noor")
+        setup.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "grownUp")
         setup.allowsInlineMediaPlayback = true
         setup.mediaTypesRequiringUserActionForPlayback = []
         #if DEBUG
@@ -58,19 +59,29 @@ final class TownController: UIViewController, WKNavigationDelegate, WKUIDelegate
     }
 
     private func askGrownUp(thenOpen url: URL) {
-        guard presentedViewController == nil else { return }
         web.evaluateJavaScript("document.documentElement.lang") { [weak self] language, _ in
-            guard let self else { return }
             let words = GateWords.of(language as? String)
-            let a = Int.random(in: 6...9), b = Int.random(in: 11...19)
-            let ask = UIAlertController(title: words.title, message: String(format: words.question, "\(a) × \(b)"), preferredStyle: .alert)
-            ask.addTextField { $0.keyboardType = .asciiCapableNumberPad }
-            ask.addAction(UIAlertAction(title: words.cancel, style: .cancel))
-            ask.addAction(UIAlertAction(title: words.open, style: .default) { _ in
-                if Int(ask.textFields?.first?.text?.trimmingCharacters(in: .whitespaces) ?? "") == a * b { UIApplication.shared.open(url) }
-            })
-            self.present(ask, animated: true)
+            self?.askGrownUp(words, words.leaving) { if $0 { UIApplication.shared.open(url) } }
         }
+    }
+
+    /// A sum that a small child can't do yet. It comes before anything that is meant for parents.
+    private func askGrownUp(_ words: GateWords, _ question: String, then done: @escaping (Bool) -> Void) {
+        guard presentedViewController == nil else { return done(false) }
+        let a = Int.random(in: 6...9), b = Int.random(in: 11...19)
+        let ask = UIAlertController(title: words.title, message: question + "\n\n\u{2066}\(a) × \(b)\u{2069}", preferredStyle: .alert)
+        ask.addTextField { $0.keyboardType = .asciiCapableNumberPad }
+        ask.addAction(UIAlertAction(title: words.cancel, style: .cancel) { _ in done(false) })
+        ask.addAction(UIAlertAction(title: words.go, style: .default) { _ in
+            done(Int(ask.textFields?.first?.text?.trimmingCharacters(in: .whitespaces) ?? "") == a * b)
+        })
+        present(ask, animated: true)
+    }
+
+    /// The page asks this before it uses the microphone or the place.
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor (Any?, String?) -> Void) {
+        let words = GateWords.of(message.body as? String)
+        askGrownUp(words, words.parents) { replyHandler($0, nil) }
     }
 
     // MARK: The microphone, for a family's own recordings. iOS asks for permission by itself.
@@ -85,13 +96,13 @@ final class TownController: UIViewController, WKNavigationDelegate, WKUIDelegate
 
 /// What the question for grown-ups says.
 struct GateWords {
-    var title, question, cancel, open: String
+    var title, leaving, parents, cancel, go: String
 
     static func of(_ language: String?) -> GateWords {
         switch language {
-        case "ur": return GateWords(title: "بڑوں کے لیے", question: "یہ لنک ایپ سے باہر کھلے گا۔ آگے جانے کے لیے جواب لکھیں: %@", cancel: "واپس", open: "کھولیں")
-        case "ar": return GateWords(title: "للكبار", question: "سيُفتح هذا الرابط خارج التطبيق. للمتابعة اكتب الجواب: %@", cancel: "رجوع", open: "فتح")
-        default: return GateWords(title: "For grown-ups", question: "This link opens outside the app. To go on, type the answer: %@", cancel: "Go back", open: "Open")
+        case "ur": return GateWords(title: "بڑوں کے لیے", leaving: "یہ لنک ایپ سے باہر کھلے گا۔ آگے جانے کے لیے جواب لکھیں۔", parents: "یہ والدین کے لیے ہے۔ آگے جانے کے لیے جواب لکھیں۔", cancel: "واپس", go: "آگے")
+        case "ar": return GateWords(title: "للكبار", leaving: "سيُفتح هذا الرابط خارج التطبيق. اكتب الجواب للمتابعة.", parents: "هذا للوالدين. اكتب الجواب للمتابعة.", cancel: "رجوع", go: "متابعة")
+        default: return GateWords(title: "For grown-ups", leaving: "This link opens outside the app. Type the answer to go on.", parents: "This is for parents. Type the answer to go on.", cancel: "Go back", go: "Continue")
         }
     }
 }
