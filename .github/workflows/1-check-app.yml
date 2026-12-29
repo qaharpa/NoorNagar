@@ -26,10 +26,6 @@ jobs:
           ls build/Build/Products/Debug-iphonesimulator/NoorNagar.app build/Build/Products/Debug-iphonesimulator/NoorNagar.app/web
       - name: Take pictures
         timeout-minutes: 22
+        env:
+          PUSH_TO: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: bash app/pictures.sh ${{ matrix.device }}
-      - name: Keep them on their own branch
-        if: always()
-        run: |
-          mkdir -p pics && cd pics && git init -q -b app-pictures-${{ matrix.device }} && git add .
-          git -c user.name="Noor Nagar" -c user.email="noreply@github.com" commit -qm "Pictures of the app" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-pictures-${{ matrix.device }}
