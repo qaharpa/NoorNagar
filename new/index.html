@@ -64,7 +64,7 @@ html.d3,html.d3 body{overflow:hidden;height:100%;background:#bcd6ea}
 #t3load{position:fixed;inset:0;z-index:1;display:none;place-content:center;gap:14px;text-align:center;font-weight:800;font-size:20px;color:#2b1055;background:#bcd6ea}.d3 #t3load{display:grid}.t3on #t3load{display:none}#t3load i{display:block;width:220px;height:10px;border-radius:9px;background:#fff8;overflow:hidden;margin:auto}#t3-bar{display:block;height:100%;width:4%;background:#7b2ff2;border-radius:9px;transition:width .4s}
 #m3{position:fixed;inset:0;z-index:40;background:#0b1a3a88;display:none;place-items:center;padding:14px;pointer-events:auto}.m3 #m3{display:grid}#m3>div{background:#f4f0ff;color:#2b1055;border-radius:26px;padding:18px;max-width:560px;width:100%;max-height:calc(100% - 20px);overflow:auto;box-sizing:border-box;display:grid;gap:14px;justify-items:center}#m3 .seg{box-shadow:0 2px 8px #0002}#m3 .ground{display:block!important;color:#2b1055!important;text-shadow:none!important;padding:0;width:100%}#m3 .ground details[open]{background:#fff}#m3 .x3{justify-self:stretch;min-height:48px;border-radius:99px;background:#7b2ff2;color:#fff;font-weight:800;font-size:18px}#m3 .round{background:#fff}#m3 .rows{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #meal3{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:30;background:#bcd6ea}#meal3x{position:fixed;z-index:31;top:calc(12px + env(safe-area-inset-top));inset-inline-end:12px}
-.d3 #play{background:none!important}.d3 .kid{background:radial-gradient(ellipse 34% 3.2% at 50% 97.5%,#0007,#0000)}.d3 #gname{-webkit-text-stroke:7px #4a12ad;paint-order:stroke fill;filter:none}.d3 #play #stage>*>h3,.d3 #play h3,.d3 #play h4{text-shadow:0 1px 6px #000a,0 0 3px #000a}.d3 #play::before,.d3 #play #heaven{display:none!important}.d3 #play,.d3 #who{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:4;min-height:0}
+.d3 #play{background:none!important}.d3 #play svg.kid>image{opacity:0}.d3 #gname{-webkit-text-stroke:7px #4a12ad;paint-order:stroke fill;filter:none}.d3 #play #stage>*>h3,.d3 #play h3,.d3 #play h4{text-shadow:0 1px 6px #000a,0 0 3px #000a}.d3 #play::before,.d3 #play #heaven{display:none!important}.d3 #play,.d3 #who{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:4;min-height:0}
 </style></head>
 <body>
 
@@ -1930,7 +1930,7 @@ function ask(text,{letter='',arabic=''}={}){
 const hint=(text,then)=>{bad();const again=speak;$('ask').textContent=text;say(text);const r=run;afterVoice(1300,()=>r===run&&then(again))};
 const shake=(el)=>{el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong')};
 function open(k,calm=false){
-  if(D3&&window.T3)T3.room(art(k),k==='wudu');
+  if(D3&&window.T3)T3.room(art(k),k==='wudu'?'#play svg.kid':'');
   game=k;run++;quiet();document.querySelectorAll('.bit').forEach((b)=>b.remove());const g=GAMES[k];$('play').classList.toggle('night',NIGHT.includes(k));hang($(NIGHT.includes(k)?'play':'heavens'));light();$('town').hidden=true;$('play').hidden=false;$('win').hidden=true;
   $('play').style.setProperty('--bg1',g.bg[0]);$('play').style.setProperty('--bg2',g.bg[1]);
   $('gname').textContent=w(g.name);$('home').setAttribute('aria-label',t('home'));$('again').setAttribute('aria-label',t('hear'));
