@@ -4,8 +4,14 @@
 <dict>
 	<key>NSPrivacyTracking</key><false/>
 	<key>NSPrivacyTrackingDomains</key><array/>
-	<!-- Names, points and recordings never leave the device. -->
-	<key>NSPrivacyCollectedDataTypes</key><array/>
+	<!-- Names, points and recordings never leave the device. A rough place goes to the weather service, which keeps its logs for up to 90 days. -->
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array><dict>
+		<key>NSPrivacyCollectedDataType</key><string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+		<key>NSPrivacyCollectedDataTypeLinked</key><false/>
+		<key>NSPrivacyCollectedDataTypeTracking</key><false/>
+		<key>NSPrivacyCollectedDataTypePurposes</key><array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
+	</dict></array>
 	<key>NSPrivacyAccessedAPITypes</key><array/>
 </dict>
 </plist>
