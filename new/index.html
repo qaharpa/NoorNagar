@@ -1455,7 +1455,7 @@ const adhanOn=()=>store.get('adhan',true);
 function prayNow(){const d=new Date().toDateString()+HERE+asrShadow();if(d!==prayDay){prayDay=d;prayT=prayerTimes()}if(!prayT)return null;const n=Date.now(), p=FIVE.find((k)=>n>=prayT[k]&&n<prayT[k]+4*6e4);return p&&!store.get('prayed',[]).includes(new Date().toDateString()+p)?p:null}
 /** Looked at every few seconds. It waits while a child is in the middle of a game or a walk. */
 function watchPrayer(){
-  if(D3&&(!window.T3||T3.busy)||SOON.includes('prayer')||praying||!adhanOn()||!lang||!kid?.who||$('town').hidden||document.hidden||$('trip')||trip)return;const p=prayNow();if(!p)return;
+  if(D3&&(!window.T3||T3.busy||eating)||SOON.includes('prayer')||praying||!adhanOn()||!lang||!kid?.who||$('town').hidden||document.hidden||$('trip')||trip)return;const p=prayNow();if(!p)return;
   store.set('prayed',[new Date().toDateString()+p,...store.get('prayed',[])].slice(0,8));pray(p);
 }
 // the fard rakats of each prayer; after every second rakah the child sits, and gets up again if more are left
@@ -1499,7 +1499,7 @@ async function pray(p,o={}){
   box.querySelector('b').textContent=t('accept');const s=box.querySelector('small');if(s)s.remove();await wait(3200);await leave();
 }
 // taps do nothing while the adhan or the prayer goes on, except on the sound button
-for(const e of ['click','pointerdown','keydown'])addEventListener(e,(v)=>{if(praying&&!v.target.closest?.('#mute,#tbar')){v.stopPropagation();v.preventDefault()}},true);
+for(const e of ['click','pointerdown','keydown'])addEventListener(e,(v)=>{if(praying&&!v.target.closest?.('#mute,#tbar,#t3-pbar')){v.stopPropagation();v.preventDefault()}},true);
 setInterval(watchPrayer,4000);
 // ---- The testing menu. A secret word in the parents' part opens it, so nothing has to be waited for. It changes nothing for anyone else, and a fresh page is normal again.
 const secret=(s)=>{let a=2166136261;for(const c of s.trim().toUpperCase())a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;return a===3901995264};
@@ -1911,14 +1911,14 @@ window.NN=D3?{base:'new/t3/',voice:VOICE,houses:houses3,name:(k)=>w(GAMES[key3(k
 const back3=()=>{if(T3.inside)T3.leave();else T3.home()};
 async function town3(){if(!window.T3)return;$('t3-back').textContent=w(M3.street);await T3.houses();T3.lang(lang);T3.pause(false);T3.feast(feast()||'');await T3.kid(isGirl()?'girl':'boy',dressDay());sky3();$('menu3').setAttribute('aria-label',w(M3.menu));$('m3x').textContent=w(M3.done)}
 async function pray3(p,o){
-  const jum=o.test?o.jum:p==='dhuhr'&&new Date().getDay()===5, which=jum?'jumuah':p;if(!window.T3||T3.busy)return;praying={p};hush();quiet();if(peek!==null&&!o.test){peek=null;skew=0;sunset()}wakeLock3(true);
+  const jum=o.test?o.jum:p==='dhuhr'&&new Date().getDay()===5, which=jum?'jumuah':p;if(!window.T3||T3.busy||eating)return;praying={p};hush();quiet();if(peek!==null&&!o.test){peek=null;skew=0;sunset()}wakeLock3(true);
   testBar();T3.pray(which,{sound:sound&&!o.quiet,quiet:o.quiet,real:true});
 }
 let lock3=null;async function wakeLock3(on){try{if(on)lock3=await navigator.wakeLock?.request('screen');else{await lock3?.release();lock3=null}}catch{}}
 function meal3(kind,asked){if(eating||!window.T3||T3.busy)return;if(wx.rain>0){$('hello').textContent=w(RAINY);return say(w(RAINY))}if(cold()||wx.snow>0){$('hello').textContent=w(INDOORS);return say(w(INDOORS))}eating=true;hush();quiet();
   if(!asked||mealNow()===kind)store.set('meals',[new Date().toDateString()+kind+kid?.id,...store.get('meals',[])].slice(0,12));$('hello').textContent=w(MEALS[kind][1]);say(w(MEALS[kind][1]));const r=run;
   setTimeout(()=>{if(r!==run){eating=false;return}T3.pause(true);const f=document.createElement('iframe'), x=document.createElement('button');f.id='meal3';f.title=w(MEALS[kind][1]);f.src=`new/t3/meal/index.html?in=1&m=${kind}&l=${lang}&day=${dressDay()}${dark||hour3()>17?'&e=1':''}`;x.id='meal3x';x.className='round';x.setAttribute('aria-label',w(M3.skip));x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2b1055" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';let v=null;
-    const end=()=>{removeEventListener('message',got);v?.pause();f.remove();x.remove();eating=false;T3.pause(false);$('hello').textContent=t('hello');sky3()}, got=(e)=>{if(e.source!==f.contentWindow)return;if(e.data==='meal-end')end();else if((e.data==='meal-b'||e.data==='meal-h')&&sound){try{v?.pause();v=new Audio();ayah(v,'00100'+(e.data==='meal-b'?1:2))}catch{}}};
+    const end=()=>{removeEventListener('message',got);v?.pause();f.remove();x.remove();eating=false;T3.pause(false);$('hello').textContent=t('hello');sky3()}, got=(e)=>{if(e.source!==f.contentWindow)return;if(e.data==='meal-fail'){if(f.again)return end();f.again=1;f.src+='&again=1';return}if(e.data==='meal-end')end();else if((e.data==='meal-b'||e.data==='meal-h')&&sound){try{v?.pause();v=new Audio();ayah(v,'00100'+(e.data==='meal-b'?1:2))}catch{}}};
     addEventListener('message',got);x.onclick=end;document.body.append(f,x)},asked?900:1800);
 }
 if(D3){let ht=0;const ho=()=>{const e=$('hello');e.classList.add('show');clearTimeout(ht);ht=setTimeout(()=>e.classList.remove('show'),6500)};new MutationObserver(ho).observe($('hello'),{childList:true,characterData:true,subtree:true});ho();const h=document.querySelector('header'), b=document.createElement('div');b.className='tools3';b.append($('mute'));const m=document.createElement('button');m.id='menu3';m.className='round';m.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2b1055" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';b.append(m);h.append(b);
