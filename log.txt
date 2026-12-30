@@ -1,3 +1,4 @@
 13:49:01 memory 7 GB, 3 cores
 iPhone Duo
 13:49:04 Duo is 02705C03-0C87-48E3-9E18-DA670F27CAE9
+13:53:02 installed
