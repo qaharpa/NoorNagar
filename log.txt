@@ -4,3 +4,4 @@ iPhone 17
 10:28:50 installed
 10:28:57 0-start
 10:31:44 0-start done
+10:31:48 1-town
