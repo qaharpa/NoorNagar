@@ -12,7 +12,7 @@ Names, scores and recordings are saved only in the browser of the device being u
 
 This game must stay free and without ads, because some of the parts below may not be used commercially.
 
-- **Quran recitation** (`audio/`): Mishary Alafasy, from EveryAyah.com, for personal and educational use. The reciter keeps the copyright.
+- **Quran recitation**: Mishary Alafasy, provided by Quran Foundation and played straight from its servers (EveryAyah.com, verses.quran.foundation). It is not part of this project and no copies are kept here.
 - **Quran text**: IndoPak text of the King Fahd Quran Printing Complex, through github.com/fawazahmed0/quran-api.
 - **Word timings** (in `index.html`): quran-align by Collin Fair, CC BY 4.0. Changed: only the ayahs in the game, start times only.
 - **Quran font** (`fonts/quran.woff2`): Digital Khatt IndoPak by Amine Anane and Tarteel, SIL Open Font License 1.1 (licence text in `fonts/OFL.txt`). Changed only to a web format.
