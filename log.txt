@@ -7,3 +7,5 @@ iPad mini (A17 Pro)
 10:22:58 1-town
 10:24:45 1-town done
 10:24:47 5-facts
+10:26:42 5-facts done
+10:26:42 2-game-arabic
