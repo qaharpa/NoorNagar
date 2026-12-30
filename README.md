@@ -17,8 +17,9 @@ This game must stay free and without ads, because some of the parts below may no
 - **Word timings** (in `index.html`): quran-align by Collin Fair, CC BY 4.0. Changed: only the ayahs in the game, start times only.
 - **Quran font** (`fonts/quran.woff2`): Digital Khatt IndoPak by Amine Anane and Tarteel, SIL Open Font License 1.1 (licence text in `fonts/OFL.txt`). Changed only to a web format.
 - **Arabic voice** (`voice-ar.json`): "Dii" by OpenVoiceOS and TigreGotico, CC BY-NC-SA 4.0. The clips are shared under the same licence.
-- **Animals and birds** (`img/an-*.webp`, `img/birds.webp`): made from models by Wildfire Games for 0 A.D. (https://www.wildfiregames.com/), CC BY-SA 3.0, with new fur, colours and lighting. These pictures are shared under the same licence, https://creativecommons.org/licenses/by-sa/3.0/.
+- **Animals and birds** (`img/an-*.webp`, `img/birds.webp`, and the live ones, `new/t3/an-*`): made from models by Wildfire Games for 0 A.D. (https://www.wildfiregames.com/), CC BY-SA 3.0, with new fur, colours and lighting. The pictures and the changed models are shared under the same licence, https://creativecommons.org/licenses/by-sa/3.0/.
 - **Animal voices** (`audio/a-*.mp3`): sheep by HerbertBoland and hen by pillonoise, CC BY; goat by Erokia, cow by felix.blume and camel by craigsmith, CC0; all from Freesound.
+- **Live 3D drawing**: three.js, MIT licence; meshoptimizer, MIT licence.
 - **Weather**: Open-Meteo.com, CC BY 4.0.
 - **English voice** (`voice-en.json`): Kokoro, Apache 2.0.
 - **Urdu voice** (`voice-ur.json`): Kokoro, Apache 2.0.

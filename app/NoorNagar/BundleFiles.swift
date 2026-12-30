@@ -5,7 +5,7 @@ import WebKit
 final class BundleFiles: NSObject, WKURLSchemeHandler {
     private let root = Bundle.main.resourceURL!.appendingPathComponent("web", isDirectory: true).standardizedFileURL
     private static let kinds = [
-        "html": "text/html; charset=utf-8", "json": "application/json; charset=utf-8", "webmanifest": "application/manifest+json",
+        "html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8", "json": "application/json; charset=utf-8", "webmanifest": "application/manifest+json",
         "webp": "image/webp", "png": "image/png", "jpg": "image/jpeg", "svg": "image/svg+xml",
         "mp3": "audio/mpeg", "m4a": "audio/mp4", "ogg": "audio/ogg", "wav": "audio/wav", "woff2": "font/woff2", "txt": "text/plain; charset=utf-8"
     ]
@@ -17,7 +17,7 @@ final class BundleFiles: NSObject, WKURLSchemeHandler {
         guard file.path.hasPrefix(root.path + "/"), let data = try? Data(contentsOf: file, options: .mappedIfSafe) else {
             return answer(task, url, 404, ["Content-Length": "0"], Data())
         }
-        var headers = ["Content-Type": Self.kinds[file.pathExtension.lowercased()] ?? "application/octet-stream", "Accept-Ranges": "bytes", "Cache-Control": "no-cache"]
+        var headers = ["Content-Type": Self.kinds[file.pathExtension.lowercased()] ?? "application/octet-stream", "Accept-Ranges": "bytes", "Cache-Control": "no-cache", "Access-Control-Allow-Origin": "*"]
         if let range = Self.range(task.request.value(forHTTPHeaderField: "Range"), size: data.count) {
             headers["Content-Range"] = "bytes \(range.lowerBound)-\(range.upperBound - 1)/\(data.count)"
             headers["Content-Length"] = "\(range.count)"
