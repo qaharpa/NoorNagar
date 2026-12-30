@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   check:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 40
     strategy:
       fail-fast: false
