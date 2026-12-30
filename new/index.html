@@ -545,6 +545,7 @@ async function playData(c,live){
     const n=x.createBufferSource();n.buffer=buf;n.connect(x.destination);talking=n;await Promise.race([new Promise((ok)=>{n.onended=ok;n.start()}),nap(buf.duration*1000+400)]);if(talking===n)talking=null;return true;
   }catch{return false}
 }
+let greet3=false;function greet(){if(D3&&!window.T3){greet3=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch{}return}welcome();say(t('hello'))}
 function welcome(){
   hush();if(!sound||!kid)return;const g=gen, live=()=>g===gen, l=lang, n=plain(kid.name);
   const job=(async()=>{
@@ -621,7 +622,7 @@ const page=(html)=>{run++;game=null;quiet();$('town').hidden=$('play').hidden=tr
 function who(){
   if(!kids.length)return addKid();
   const p=page(`<h2>${t('who')}</h2><div class="kids">${kids.map((k,i)=>`<div class="kidc${k===kid?' on':''}"><button data-k="${i}">${face(k)}<bdi>${esc(k.name)}</bdi></button><button class="soft" data-h="${i}" aria-label="${t('scores')}: ${esc(k.name)}">${t('scores')}</button></div>`).join('')}<div class="kidc"><button data-add><span class="face" style="--c:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16v68M16 50h68" stroke="#1a9e43" stroke-width="15" stroke-linecap="round"/></svg></span>${t('newKid')}</button></div></div>`);
-  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town(false);if(kid.who){welcome();say(t('hello'))}}};
+  p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town(false);if(kid.who){greet()}}};
   say(t('who'));
 }
 function addKid(greet=false){
@@ -632,7 +633,7 @@ function addKid(greet=false){
   say(t(greet===true?'enterName':'kidName'));
   p.querySelector('form').onsubmit=(e)=>{
     e.preventDefault();const name=$('kn').value.trim();if(!name){shake($('kn'));$('kn').focus();return}if(!hero){shake(p.querySelector('.heroes'));p.querySelector('.heroes').scrollIntoView({block:'center'});return}
-    const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town(false);welcome();say(t('hello'));
+    const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town(false);greet();
   };
 }
 function scoresOf(k){
@@ -1897,7 +1898,7 @@ const away3=(on)=>document.documentElement.classList.toggle('away',on);
 window.NN=D3?{base:'new/t3/',voice:VOICE,houses:houses3,name:(k)=>w(GAMES[key3(k)].name),won:(k)=>{const g=key3(k);return k!=='home'&&stars[g+(NIGHT.includes(g)?0:level)]?pic('lan'+Math.max(0,[...SETS[level],...NIGHT].indexOf(g))):null},
   lang:()=>lang,who:()=>isGirl()?'girl':'boy',day:dressDay,feast:()=>feast()||'',sfx:(n,v,r)=>{if(!talking||!n.startsWith('a-'))sfx(n,v,r)},thunder:()=>thunder(),
   step(n){last3=performance.now();if(n<100)$('wait3').textContent=w(WAIT3)},fail(){flat3()},
-  boot({W,go}){const q=sky_();Object.assign(W,q);Object.assign(go,q)},ready(){town3();setInterval(()=>{if(T3.busy||T3.sal.ready||!prayT||!adhanOn())return;const n=Date.now();if(FIVE.some((k)=>prayT[k]-n>0&&prayT[k]-n<3*6e4))T3.sal.load()},15e3)},prayed(){praying=null;TEST.cut=null;wakeLock3(false);sky3();testBar()},
+  boot({W,go}){const q=sky_();Object.assign(W,q);Object.assign(go,q)},ready(){town3();if(greet3){greet3=false;setTimeout(()=>{if(!$('town').hidden)greet()},900)}setInterval(()=>{if(T3.busy||T3.sal.ready||!prayT||!adhanOn())return;const n=Date.now();if(FIVE.some((k)=>prayT[k]-n>0&&prayT[k]-n<3*6e4))T3.sal.load()},15e3)},prayed(){praying=null;TEST.cut=null;wakeLock3(false);sky3();testBar()},
   tap(k){good();if(k==='home')return tapHome();if(T3.busy)return;++run;say('');quiet();for(const n of NOISES)noise(n);T3.visit(k)},
   enter(k){if(k==='home')return;open(key3(k),true)},
   idle(on,p){const o=on&&!$('town').hidden;if(on!==at3){at3=on;away3(!on)}if(o){const g=document.querySelector('.greet');g.style.transform=`translate(${(p[0]*innerWidth).toFixed(1)}px,${(p[1]*innerHeight).toFixed(1)}px)`}}}:undefined;
@@ -2776,7 +2777,7 @@ function dua(r){
   loadClips(lang);const hi=()=>say(t('startSay'));
   // Some browsers allow sound at once. Others wait for a touch, so touching anywhere but the button says it too.
   try{const x=audio();setTimeout(()=>{if(x.state==='running'&&$('start'))hi()},500)}catch{}
-  p.onclick=async(e)=>{if(!e.target.closest('#start'))return hi();p.onclick=null;good();if(!skyKnown){p.querySelector('#start').classList.add('wait');await Promise.race([skyReady,nap(3000)])}if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){welcome();say(t('hello'))}}};
+  p.onclick=async(e)=>{if(!e.target.closest('#start'))return hi();p.onclick=null;good();if(!skyKnown){p.querySelector('#start').classList.add('wait');await Promise.race([skyReady,nap(3000)])}if(!kids.length)addKid(true);else if(kids.length>1)who();else{town(false);if(kid.who){greet()}}};
 }
 }
 </script>
