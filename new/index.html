@@ -1905,6 +1905,7 @@ window.NN=D3?{base:'new/t3/',voice:VOICE,houses:houses3,name:(k)=>w(GAMES[key3(k
   step(n){last3=performance.now();if(n<100)$('wait3').textContent=w(WAIT3)},fail(){flat3()},
   boot({W,go}){const q=sky_();Object.assign(W,q);Object.assign(go,q)},ready(){town3();if(greet3){greet3=false;setTimeout(()=>{if(!$('town').hidden)greet()},900)}setInterval(()=>{if(T3.busy||T3.sal.ready||!prayT||!adhanOn())return;const n=Date.now();if(FIVE.some((k)=>prayT[k]-n>0&&prayT[k]-n<3*6e4))T3.sal.load()},15e3)},prayed(){praying=null;TEST.cut=null;wakeLock3(false);sky3();testBar()},
   tap(k){good();if(k==='home')return tapHome();if(T3.busy)return;++run;say('');quiet();for(const n of NOISES)noise(n);T3.visit(k)},
+  art(k){return art(key3(k))},
   enter(k){if(k==='home')return;open(key3(k),true)},
   idle(on,p){const o=on&&!$('town').hidden;if(on!==at3){at3=on;away3(!on)}if(o){const g=document.querySelector('.greet');g.style.transform=`translate(${(p[0]*innerWidth).toFixed(1)}px,${(p[1]*innerHeight).toFixed(1)}px)`}}}:undefined;
 const back3=()=>{if(T3.inside)T3.leave();else T3.home()};
