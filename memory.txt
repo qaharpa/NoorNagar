@@ -1,1 +1,2 @@
 10:21:48 free 72% swap 0.00M 
+10:21:54 free 72% swap 0.00M SimMetalHost 31MB 0.0% | SimMetalHost 31MB 0.0% | SimMetalHost 31MB 0.0% | SimRenderServer 34MB 0.0% | 
