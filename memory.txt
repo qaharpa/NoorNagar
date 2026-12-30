@@ -77,3 +77,4 @@
 14:08:04 free 48% swap 178.06M iOS 74MB 23.0% | SimMetalHost 17MB 8.0% | SimRenderServer 32MB 5.3% | iOS 502MB 1.5% | iOS 347MB 1.5% | NoorNagar 226MB 0.1% | SimMetalHost 10MB 0.0% | SimMetalHost 59MB 0.0% | 
 14:08:14 free 48% swap 178.06M iOS 74MB 27.7% | SimMetalHost 17MB 9.1% | iOS 501MB 8.3% | SimRenderServer 32MB 5.9% | iOS 345MB 3.0% | NoorNagar 226MB 0.4% | SimMetalHost 10MB 0.0% | SimMetalHost 59MB 0.0% | 
 14:08:22 free 48% swap 178.06M iOS 74MB 22.4% | SimRenderServer 40MB 8.4% | SimMetalHost 17MB 7.5% | iOS 323MB 1.2% | iOS 499MB 0.9% | SimMetalHost 10MB 0.0% | SimMetalHost 59MB 0.0% | NoorNagar 225MB 0.0% | 
+14:08:35 free 48% swap 178.06M iOS 74MB 18.9% | SimMetalHost 17MB 6.6% | SimRenderServer 40MB 4.3% | iOS 500MB 4.0% | iOS 311MB 2.2% | NoorNagar 225MB 0.5% | SimMetalHost 51MB 0.1% | SimMetalHost 10MB 0.0% | 
