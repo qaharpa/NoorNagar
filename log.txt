@@ -6,3 +6,4 @@ iPad mini (A17 Pro)
 10:22:43 0-start done
 10:22:58 1-town
 10:24:45 1-town done
+10:24:47 5-facts
