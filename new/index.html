@@ -406,7 +406,7 @@ header{padding:calc(8px + var(--st,env(safe-area-inset-top))) 10px 0;gap:6px;fle
   <div class="ask" id="ask" role="status"></div>
   <div id="stage"></div>
   <div id="dim"></div>
-  <div id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="box"><span id="wl"></span><h2 id="wt"></h2><p id="wp"></p><span id="wx" style="display:block"></span><div><button class="big" id="more"></button><button class="big alt" id="back"></button></div></div></div>
+  <div id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden><div class="box"><span id="wl"></span><h2 id="wt"></h2><p id="wp"></p><span id="wmore" style="display:block"></span><div><button class="big" id="more"></button><button class="big alt" id="back"></button></div></div></div>
 </main>
 
 <script>
@@ -726,21 +726,21 @@ function readClouds(h,now=Date.now()){
   if(v.length<3)return null;const mid=v[v.length>>1], top=(v[0]+v[1])/2;return mid>=.8?mid:Math.min(.78,top);
 }
 /** One forecast alone also invents showers. How many of them see rain in this hour, from 0 to 1, and how much; null when too few answer. */
-function readRain(h){const v=CLOUDY.map((m)=>h['precipitation_'+m]?.[1]).filter((q)=>q!==null&&q!==undefined);if(v.length<3)return null;const w=v.filter((q)=>q>=.1).sort((a,b)=>a-b);return {part:w.length/v.length,mm:w.length?w[w.length>>1]:0}}
+function readRain(h){const v=CLOUDY.map((m)=>h['precipitation_'+m]?.[1]).filter((q)=>q!==null&&q!==undefined);if(v.length<3)return null;const w=v.filter((q)=>q>=.1).sort((a,b)=>a-b);return {n:v.length,part:w.length/v.length,mm:w.length?w[w.length>>1]:0}}
 /** Rain only when at least half of the forecasts agree; and rain that the first one missed, when most of the others see it. */
-function agreed(w,q){if(!q)return w;if((w.rain||w.storm)&&q.part<.5)return {...w,rain:0,storm:false,after:false,cloud:Math.min(w.cloud,.7)};if(!w.rain&&!w.snow&&q.part>=.8&&q.mm>=.2)return {...w,rain:q.mm<.6?.3:q.mm<2.5?.5:.85,after:false,cloud:Math.max(w.cloud,.85)};return w}
+function agreed(w,q){if(!q)return w;if((w.rain||w.storm)&&(q.part<.5||q.mm<.2))return {...w,rain:0,storm:false,after:false,cloud:Math.min(w.cloud,.7)};if(!w.rain&&!w.snow&&q.part>=.8&&q.mm>=.2)return {...w,rain:q.mm<.6?.3:q.mm<2.5?.5:.85,after:false,cloud:Math.max(w.cloud,.85)};return w}
 async function askClouds(){try{
   const x=await fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),hourly:'cloud_cover,precipitation',forecast_hours:2,models:CLOUDY.join()}),{credentials:'omit',signal:AbortSignal.timeout?.(6000)});
   if(!x.ok)return null;const h=(await x.json()).hourly;return {c:readClouds(h),r:readRain(h)}}catch{return null}}
 async function askSky_(){
   if(TEST.wx){wx=TEST.wx;dress();return}
-  if(!KNOWN())return;const key=HERE.map((v)=>v.toFixed(1)).join()+'r2', old=store.get('wx',null);
+  if(!KNOWN())return;const key=HERE.map((v)=>v.toFixed(1)).join()+'r3', old=store.get('wx',null);
   if(old&&old.key===key&&Date.now()-old.w.at<6e5*1.5){wx=old.w;dress();return}
   if(old&&old.key===key&&Date.now()-old.w.at<72e5){wx=old.w;dress()}
   try{
-    const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),current:'weather_code,cloud_cover,wind_speed_10m,apparent_temperature,snow_depth',hourly:'precipitation',past_hours:3,forecast_hours:1});
+    const u='https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:HERE[0].toFixed(1),longitude:HERE[1].toFixed(1),current:'precipitation,weather_code,cloud_cover,wind_speed_10m,apparent_temperature,snow_depth',hourly:'precipitation',past_hours:3,forecast_hours:1});
     const more=askClouds();
-    const x=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout?.(8000)});if(!x.ok)throw 0;let w=readSky(await x.json());const m_=await more, c=m_?.c??null;w=agreed(w,m_?.r);if(c!==null&&!w.rain&&!w.snow&&!w.fog)w.cloud=c;wx=w;store.set('wx',{key,w});
+    const x=await fetch(u,{credentials:'omit',signal:AbortSignal.timeout?.(8000)});if(!x.ok)throw 0;const j_=await x.json();let w=readSky(j_);const m_=await more, c=m_?.c??null;const mm=j_.current.precipitation;w=agreed(w,m_?.r);if(m_?.r)w.see=[Math.round(m_.r.part*m_.r.n),m_.r.n];else if(w.rain&&!w.storm&&mm!==undefined&&mm!==null&&mm<.1)w={...w,rain:0,cloud:Math.min(w.cloud,.7)};if(c!==null&&!w.rain&&!w.snow&&!w.fog)w.cloud=c;wx=w;store.set('wx',{key,w});
   }catch{if(!(old&&old.key===key&&Date.now()-old.w.at<72e5))wx=FAIR}
   if(TEST.wx)wx=TEST.wx;dress();
 }
@@ -776,7 +776,7 @@ function dress(){
   }
   if(has===null||STILL||!kid?.who||!skyKnown||$('town').hidden||document.hidden)has=need();else if(need()!==has)plan();
   if(kid?.who){const o=outfit()+isGirl()+dressDay();if(o!==worn){worn=o;const im=new Image(), q=kidPic('wave');im.onload=()=>{if(kidPic('wave')!==q)return;$('hero').style.setProperty('--p',`url(${pic(q)})`);$('hero').classList.toggle('umb',outfit().startsWith('u'));place()};im.onerror=()=>{if(!q.includes('-n-'))$('hero').style.setProperty('--p',`url(${pic(q.replace(/-(k|j)-/,'-n-'))})`)};im.src=pic(q)}}
-  if($('wx').isConnected&&lang){$('wx').textContent=t(home?'wxHome':KNOWN()?'wxCity':'wxNone')+(wx.at?` (${home?'📍':CITY[zone]?.[0]??zone.split('/').pop().replace('_',' ')} ${TEST.wx?'🧪 ':''}${wx.storm?'⛈️':wx.rain?'🌧️':wx.snow?'🌨️':wx.fog?'🌫️':wx.cloud>.7?'☁️':wx.cloud>.35?'⛅':'☀️'}${wx.temp===null?'':' '+Math.round(wx.temp)+'°'}, ${new Date(wx.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})})`:'');$('home2').textContent=t(home?'endHome':'useHome');showPrayer()}
+  if($('wx').isConnected&&lang){$('wx').textContent=t(home?'wxHome':KNOWN()?'wxCity':'wxNone')+(wx.at?` (${home?'📍':CITY[zone]?.[0]??zone.split('/').pop().replace('_',' ')} ${TEST.wx?'🧪 ':''}${wx.storm?'⛈️':wx.rain?'🌧️':wx.snow?'🌨️':wx.fog?'🌫️':wx.cloud>.7?'☁️':wx.cloud>.35?'⛅':'☀️'}${wx.temp===null?'':' '+Math.round(wx.temp)+'°'}, ${new Date(wx.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}${wx.see?`, 🌧️ ${wx.see[0]}/${wx.see[1]}`:''})`:'');$('home2').textContent=t(home?'endHome':'useHome');showPrayer()}
   pour();
 }
 /** Rain and snow. Near drops are longer, faster and blurrier than far ones, they slant with the wind, and they splash where they land. */
@@ -1962,7 +1962,7 @@ function finish(extra='',more=''){
   const r=run;setTimeout(()=>{
     if(r!==run)return;
     stars[game+level]=1;mine.set('stars',stars);
-    $('wl').innerHTML=lantern(true,GAMES[game].c);$('wt').textContent=t('win');$('wp').textContent=t('won');$('wp').insertAdjacentHTML('beforeend',extra);$('wx').innerHTML=more;$('win').firstElementChild.classList.toggle('sc',!!more);$('more').textContent=t('more');$('back').textContent=t('home');
+    $('wl').innerHTML=lantern(true,GAMES[game].c);$('wt').textContent=t('win');$('wp').textContent=t('won');$('wp').insertAdjacentHTML('beforeend',extra);$('wmore').innerHTML=more;$('win').firstElementChild.classList.toggle('sc',!!more);$('more').textContent=t('more');$('back').textContent=t('home');
     $('win').hidden=false;$('more').focus();[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25));
     say(t('win'),lang,true);say(t('won'));confetti();
   },700);
