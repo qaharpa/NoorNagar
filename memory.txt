@@ -3,3 +3,4 @@
 10:12:49 free 65% swap 0.00M iOS 113MB 4.9% | SimMetalHost 37MB 4.3% | SimRenderServer 50MB 3.6% | SimMetalHost 28MB 0.0% | SimMetalHost 28MB 0.0% | 
 10:13:08 free 63% swap 0.00M iOS 113MB 4.4% | SimRenderServer 50MB 3.0% | SimMetalHost 37MB 2.9% | SimMetalHost 28MB 0.0% | SimMetalHost 28MB 0.0% | 
 10:13:27 free 61% swap 0.00M iOS 111MB 5.6% | SimRenderServer 50MB 3.5% | SimMetalHost 37MB 3.4% | SimMetalHost 28MB 0.0% | SimMetalHost 28MB 0.0% | 
+10:13:41 free 60% swap 0.00M iOS 108MB 6.4% | SimMetalHost 37MB 4.2% | SimRenderServer 50MB 4.1% | SimMetalHost 27MB 0.0% | SimMetalHost 28MB 0.0% | 
