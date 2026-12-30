@@ -625,12 +625,12 @@ function who(){
   p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('add' in b.dataset)return addKid();if(b.dataset.h)return scoresOf(kids[+b.dataset.h]);if(b.dataset.k){kid=kids[+b.dataset.k];store.set('kid',kid.id);loadKid();good();town(false);if(kid.who){greet()}}};
   say(t('who'));
 }
-function addKid(greet=false){
+function addKid(first=false){
   let face_=kids.length%FACES.length, hero='';
   const p=page(`<h2>${t('kidName')}</h2><form class="panel"><input type="text" id="kn" maxlength="20" dir="auto" autocomplete="off" aria-label="${t('kidName')}"><p style="margin-top:14px;font-weight:700">${t('which')}</p>${heroes('')}<p style="font-weight:700">${t('pickPic')}</p><div class="picks">${FACES.map((f,i)=>`<button type="button" data-p="${i}" aria-label="${t('pickPic')} ${i+1}">${face({pic:i})}</button>`).join('')}</div><button class="big">${t('go')}</button>${kids.length?`<div class="row"><button type="button" class="soft" data-back>${t('backTo')}</button></div>`:''}</form>`);
   const mark=()=>p.querySelectorAll('[data-p]').forEach((b)=>b.setAttribute('aria-pressed',+b.dataset.p===face_));mark();
   p.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;if('back' in b.dataset)who();else if(b.dataset.p){face_=+b.dataset.p;mark();tone(500+face_*60)}else if(b.dataset.who){hero=b.dataset.who;say(t(hero));p.querySelectorAll('[data-who]').forEach((x)=>x.setAttribute('aria-pressed',x===b));tone(620)}};
-  say(t(greet===true?'enterName':'kidName'));
+  say(t(first===true?'enterName':'kidName'));
   p.querySelector('form').onsubmit=(e)=>{
     e.preventDefault();const name=$('kn').value.trim();if(!name){shake($('kn'));$('kn').focus();return}if(!hero){shake(p.querySelector('.heroes'));p.querySelector('.heroes').scrollIntoView({block:'center'});return}
     const was=lang;kid={id:store.get('kidded',false)?'c'+Date.now():'p0',name,pic:face_,who:hero};kids.push(kid);store.set('kidded',true);store.set('kids',kids);store.set('kid',kid.id);loadKid();lang=was;mine.set('lang',lang);good();town(false);greet();
