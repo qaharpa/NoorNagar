@@ -1615,7 +1615,7 @@ const ready={};
 const fetchPic=(n)=>ready[n]??=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>ok(i));i.onerror=()=>{delete ready[n];no()};i.src=pic(n)});
 const noises={}, NOISES=['step0','step1','step2','step3','door-open','door-close'];
 const noise=(n)=>noises[n]??=fetch(`audio/${n}.mp3`).then((x)=>x.ok?x.arrayBuffer():Promise.reject()).then((b)=>new Promise((ok,no)=>audio().decodeAudioData(b,ok,no))).catch(()=>{delete noises[n]});
-async function sfx(n,vol=1,rate=1){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;o.connect(g).connect(x.destination);o.start()}catch{}}
+async function sfx(n,vol=1,rate=1,lp=0){if(!sound)return;const b=await noise(n);if(!b||!sound)return;try{const x=audio(),o=x.createBufferSource(),g=x.createGain();o.buffer=b;o.playbackRate.value=rate;g.gain.value=vol;if(lp){const f=x.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;o.connect(f).connect(g)}else o.connect(g);if(lp){const t=x.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012)}g.connect(x.destination);o.start()}catch{}}
 const snowed=()=>wx.lying?'s':'';
 const tripPics=(k)=>{const h=dark?'n':'h';return [kidPic('go'),'go-shade','lawn-'+h+snowed(),'path-'+h+snowed(),`r-${h}-${art(k)}${snowed()}`,`o-${h}-${art(k)}`,dark?'fullmoon':'cloud',...(k==='shop'?[`f-${h}-shop`]:[])]};
 /** Fetches the walking pictures quietly, once the town has settled. */
@@ -1896,7 +1896,7 @@ let at3=0;const sky3=()=>{if(!window.T3)return;T3.sky(sky_());if(!T3.busy&&lang&
 const houses3=()=>{const tent=TENT[occasion()], L=[...SETS[level]];return [...L.slice(0,3),'home',L[3],...NIGHT,...(tent?['tent']:[])]}, key3=(k)=>k==='tent'?TENT[occasion()]:k;
 const away3=(on)=>document.documentElement.classList.toggle('away',on);
 window.NN=D3?{base:'new/t3/',voice:VOICE,houses:houses3,name:(k)=>w(GAMES[key3(k)].name),won:(k)=>{const g=key3(k);return k!=='home'&&stars[g+(NIGHT.includes(g)?0:level)]?pic('lan'+Math.max(0,[...SETS[level],...NIGHT].indexOf(g))):null},
-  lang:()=>lang,who:()=>isGirl()?'girl':'boy',day:dressDay,feast:()=>feast()||'',sfx:(n,v,r)=>{if(!talking||!n.startsWith('a-'))sfx(n,v,r)},thunder:()=>thunder(),
+  lang:()=>lang,who:()=>isGirl()?'girl':'boy',day:dressDay,feast:()=>feast()||'',sfx:(n,v,r,lp)=>{if(!talking||!n.startsWith('a-'))sfx(n,v,r,lp)},thunder:()=>thunder(),
   step(n){last3=performance.now();if(n<100)$('wait3').textContent=w(WAIT3)},fail(){flat3()},
   boot({W,go}){const q=sky_();Object.assign(W,q);Object.assign(go,q)},ready(){town3();if(greet3){greet3=false;setTimeout(()=>{if(!$('town').hidden)greet()},900)}setInterval(()=>{if(T3.busy||T3.sal.ready||!prayT||!adhanOn())return;const n=Date.now();if(FIVE.some((k)=>prayT[k]-n>0&&prayT[k]-n<3*6e4))T3.sal.load()},15e3)},prayed(){praying=null;TEST.cut=null;wakeLock3(false);sky3();testBar()},
   tap(k){good();if(k==='home')return tapHome();if(T3.busy)return;++run;say('');quiet();for(const n of NOISES)noise(n);T3.visit(k)},
